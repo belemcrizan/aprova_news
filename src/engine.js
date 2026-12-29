@@ -1,0 +1,280 @@
+// Regras locais do piloto. A interface nunca envia uma nota para liberar um módulo.
+export const levels=['Fundacional','Básico','Intermediário','Avançado','Difícil','Especialista','Extremo']
+export const plans={
+  'Fundamental incompleto':[8,8,4],
+  'Fundamental completo':[8,8,4],
+  'Médio':[5,7,10,6,2],
+  'Técnico':[5,7,10,6,2],
+  'Superior':[5,5,5,5,4,4,2]
+}
+export const intervals=[1,3,7,14,30,60]
+export const formats=['5 alternativas','4 alternativas','Certo ou errado']
+export const fresh=()=>({version:1,profile:{school:'Médio',board:'Todas as bancas',format:formats[0],sphere:'Todas as esferas',body:'Qualquer órgão',name:'',dark:false,zoom:1},sessions:{},history:[],drafts:{},essays:[],studied:{},notes:{},last:'D01.M01',tabRevision:0})
+export function previous(id){
+ if(!/^D\d{2}\.M(0[1-9]|[1-9]\d)$/.test(id)) throw Error('Identificação de módulo inválida.')
+ const num=Number(id.slice(-2))
+ return num===1?null:id.slice(0,-2)+String(num-1).padStart(2,'0')
+}
+export function day(time=Date.now()){
+ const d=new Date(time)
+ return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')
+}
+export function plusDays(time,days){const d=new Date(time);d.setDate(d.getDate()+days);return d.getTime()}
+export function shuffle(items,seed) {
+ const a=[...items]
+ let z=seed|0
+ for(let i=a.length-1;i>0;i--){
+  z=(Math.imul(z,1664525)+1013904223)>>>0
+  const j=Math.floor(z/4294967296*(i+1))
+  ;[a[i],a[j]]=[a[j],a[i]]
+ }
+ return a
+}
+export function uid(){return globalThis.crypto?.randomUUID?.()??Date.now()+'-'+Math.random().toString(36).slice(2)}
+// A sequência de sementes da prova alterna entre par e ímpar.
+// Um passo de Mulberry32 usa a semente inteira para sortear o tipo de afirmação.
+function proposalFor(right,wrong,seed){
+ let x=(seed+0x6d2b79f5)|0
+ x=Math.imul(x^(x>>>15),x|1)
+ x^=x+Math.imul(x^(x>>>7),x|61)
+ const draw=((x^(x>>>14))>>>0)/4294967296
+ if(draw<0.5)return right
+ return wrong[Math.floor((draw-0.5)*2*wrong.length)]
+}
+export function makeItem(q,format,seed,legacy=false) {
+ const n=q.options.length
+ const all=q.options.map((v,k)=>({v:String(v),error:String(q.errors[k]||''),correct:k===q.answer}))
+ if(!q.prompt||!q.hint||!q.explanation||!q.skill||n!==5||!Number.isInteger(q.answer)||q.answer<0||q.answer>=5||new Set(all.map(o=>o.v.trim())).size!==5||all.some(o=>!o.v || (!o.correct&&!o.error)))throw Error('Uma questão está inconsistente e precisa de revisão.')
+ const right=all[q.answer]
+ // A explicação da quinta alternativa de saldos cita explicitamente cinco
+ // valores. Retire essa opção quando a lista oferecida tiver apenas quatro.
+ const shortBalances=!legacy&&format===formats[1]&&q.skill==='Ordem entre negativos'
+ const wrong=shuffle(all.filter((o,i)=>!o.correct&&!(shortBalances&&i===4)),seed)
+ const chosen=format===formats[2]?proposalFor(right,wrong,seed):null
+ const rows=chosen?[{v:'Certo',correct:chosen.correct,error:chosen.error},{v:'Errado',correct:!chosen.correct,error:'A resposta proposta é válida. Confira a resolução a seguir.'}]:shuffle([right,...wrong.slice(0,format===formats[1]?3:4)],seed^0xb31d)
+ return {prompt:q.prompt,proposal:chosen?.v??null,options:rows.map(x=>x.v),errors:rows.map(x=>x.correct?'':x.error),answer:rows.findIndex(x=>x.correct),right:right.v,hint:q.hint,explanation:q.explanation,skill:q.skill}
+}
+// D08.M01.T01. A versão 2 fixa a distribuição de objetivos antes do sorteio.
+// O índice de estrutura em math.js é o resto da divisão por quatro. A classificação
+// pelo nome da habilidade preserva a mesma família quando muda o nível do desafio.
+const pilot='D08.M01'
+const positionCheck='Composição e valor posicional'
+const objectives=[
+  ['Identificar o valor das casas decimais',1],
+  ['Escrever em algarismos um número lido por extenso',1],
+  ['Ordenar naturais e descobrir o sucessor',2],
+  ['Comparar inteiros negativos',3],
+  ['Distinguir posições e distâncias na reta',3],
+  ['Converter números romanos',4],
+  ['Arredondar e interpretar estimativas',5],
+  ['Combinar limites e transformações na numeração',6]
+]
+const families=[
+  ['Valor posicional',1],['Sucessor',3],['Dezenas e unidades',1],['Ordem dos naturais',3],
+  ['Leitura por extenso',2],['Ordem entre negativos',4],['Numerais romanos',6],['Arredondamento',7],
+  ['Distância na reta',5],['Ordens repetidas',1],['Estimativa direta',7],['Registros consecutivos',6],
+  ['Inverter um arredondamento',7],['Intervalo fechado',5],['Trajetos e sentidos',5],['Troca de algarismos',1],
+  ['Interseção de limites',8],['Mudança de ordem na numeração',8],['Efeito da troca de posições',8],
+  ['Limites e algarismo final',8],['Auditoria de contagens',8]
+]
+// A passagem de ordens sustenta a próxima aula de operações. Há cinco tarefas
+// distintas nos planos de 30 itens. O fundamental dispõe de quatro e não recebe
+// um corte crítico artificial baseado na repetição de uma família.
+const positionFamilies=[0,2,4,9,15]
+// Quando o comando pede escolher entre valores oferecidos, esses valores são
+// parte do enunciado. Em C/E a pessoa também precisa vê-los para julgar a proposta.
+const listedValues=new Set([
+ 'Ordem dos naturais','Ordem entre negativos','Múltiplos','Divisor exato',
+ 'Critério de 5','Paridade','Números primos','Critério de 9','Critério de 4',
+ 'Comparar porções','Irracionalidade'
+])
+const structures={
+  3:[[0,1,2,3,0,1,2,3],[0,1,2,3,0,1,2,3],[0,1,2,3]],
+  5:[[0,1,2,3,3],[0,1,2,3,1,2,3],[0,1,2,3,0,2,3,0,2,3],[0,1,2,3,0,2],[0,1]],
+  7:[[0,1,2,3,3],[0,1,2,3,1],[0,1,2,3,2],[0,1,2,3,1],[0,1,2,3],[0,1,2,3],[0,1]]
+}
+function pilotMetadata(skill){
+ const family=families.findIndex(([label])=>label===skill)
+ if(family<0)throw Error('Habilidade de numeração sem objetivo vinculado.')
+ const number=families[family][1]
+ const [objective,section]=objectives[number-1]
+ return {family:'D08.M01.F'+String(family+1).padStart(2,'0'),objectiveId:'D08.M01.T01.O0'+number,
+   objective,section,criticalSkill:positionFamilies.includes(family)?positionCheck:null}
+}
+// A repartição fixa por enunciado impede usar a mesma pergunta nos três
+// bancos, mesmo ao trocar o formato. As famílias ainda são compartilhadas.
+function bankOf(prompt){
+ let hash=2166136261
+ for(let i=0;i<prompt.length;i++)hash=Math.imul(hash^prompt.charCodeAt(i),16777619)
+ const bucket=(hash>>>0)%101
+ return bucket<25?'recovery':bucket<50?'practice':'exam'
+}
+function practiceStructures(group,level,skill,seed){
+ const choices=[0,1,2,3]
+ if(!skill)return [...choices,seed%4]
+ const focus=choices.find(index=>group.make(level,index,seed).skill===skill)
+ if(focus===undefined)throw Error('A habilidade não pertence ao nível escolhido.')
+ // Recuperação intercalada. Primeiro retome a dificuldade. Depois de dois
+ // exercícios vizinhos, verifique a mesma habilidade em um item inédito.
+ const [a,b,c]=choices.filter(i=>i!==focus)
+ return [focus,a,b,focus,c]
+}
+function checkPilot(s,plan){
+ const matrix=structures[plan.length]
+ const checks=plan.length>3?[positionCheck]:[]
+ if(JSON.stringify(s.critical)!==JSON.stringify(checks))throw Error('O requisito de valor posicional não confere.')
+ const groups=new Map()
+ let pos=0
+ for(const [level,indices] of matrix.entries())for(const slot of indices){
+   const q=s.items[pos++]
+   const metadata=pilotMetadata(q.skill)
+   if(q.level!==level+1||q.index%4!==slot||q.bank!=='exam'||bankOf(q.prompt)!=='exam'||
+      Object.entries(metadata).some(([k,v])=>q[k]!==v))throw Error('A questão saiu da matriz de numeração.')
+   if(!groups.has(q.objectiveId))groups.set(q.objectiveId,{id:q.objectiveId,title:q.objective,section:q.section,n:0,ok:0})
+   if(!q.void){
+     const group=groups.get(q.objectiveId)
+     group.n++
+     if(q.answer===s.answers[q.id])group.ok++
+   }
+ }
+ const summary=[...groups.values()]
+ if(summary.length!==(plan.length===3?7:8)||summary.some(row=>!row.n)||
+    plan.some((_,i)=>!s.items.some(q=>q.level===i+1&&!q.void))){
+   throw Error('Falta um objetivo ou nível na prova. Complete a avaliação antes de decidir.')
+ }
+ if(checks.length){
+   const evidence=s.items.filter(q=>q.criticalSkill===positionCheck)
+   if(evidence.length!==5||new Set(evidence.map(q=>q.family)).size!==5)throw Error('São necessárias cinco tarefas distintas de valor posicional.')
+ }
+ return summary
+}
+export function score(items,answers,critical=[]){
+ const valid=items.filter(q=>!q.void)
+ const correct=q=>Number.isInteger(answers[q.id])&&answers[q.id]===q.answer
+ const n=valid.length,ok=valid.filter(correct).length,blank=valid.filter(q=>!Number.isInteger(answers[q.id])).length
+ const checks=critical.map(skill=>{
+   const subset=valid.filter(q=>q.skill===skill||q.criticalSkill===skill)
+   return {skill,n:subset.length,ok:subset.filter(correct).length}
+ })
+ const enough=n>=15&&checks.every(x=>x.n>=5)
+ return {n,ok,blank,wrong:n-blank-ok,checks,enough,pass:enough&&ok*5>=n*4&&checks.every(x=>x.ok*5>=x.n*4)}
+}
+export function assess(s){
+ if(s.engineVersion!==undefined&&s.engineVersion!==2)throw Error('Versão da avaliação desconhecida.')
+ const plan=plans[s.school]
+ if(!plan||s.mode!=='exam'||s.items.length!==plan.reduce((a,b)=>a+b,0)||new Set(s.items.map(q=>q.id)).size!==s.items.length||new Set(s.items.map(q=>q.prompt)).size!==s.items.length)throw Error('A prova não tem a composição necessária.')
+ for(const [i,qty] of plan.entries()) if(s.items.filter(q=>q.level===i+1).length!==qty)throw Error('Faltam níveis da prova.')
+ if(s.items.some(q=>q.module!==s.module||!Number.isInteger(q.answer)||q.answer<0||q.answer>=q.options.length)) throw Error('Questão inválida.')
+ const result=score(s.items,s.answers,s.critical)
+ if(!result.enough)throw Error('Prova sem itens válidos suficientes. Nenhuma reprovação foi registrada.')
+ result.objectives=s.engineVersion===2&&s.module===pilot?checkPilot(s,plan):[]
+ return result
+}
+function passedAt(state,id,school,legacy){
+ // Só há equivalência automática quando a distribuição e os níveis coincidem.
+ // Registros v1 usavam progressão global. Reconstitua-os pela regra de origem.
+ return state.history.some(s=>s.mode==='exam'&&s.module===id&&s.finished&&
+   (legacy||plans[s.school].join()===plans[school].join())&&assess(s).pass)
+}
+export function passed(state,id){
+ return passedAt(state,id,state.profile.school,false)
+}
+function unlockedAt(state,id,contents,school,legacy){
+ if(!Object.hasOwn(contents,id))return false
+ for(let p=previous(id);p;p=previous(p)) if(!passedAt(state,p,school,legacy))return false
+ return true
+}
+export function unlocked(state,id,contents){
+ return unlockedAt(state,id,contents,state.profile.school,false)
+}
+function eligible(state,contents,id,school,legacy,mode,level,skill){
+ if(unlockedAt(state,id,contents,school,legacy))return true
+ // Uma mudança de perfil pode criar novos pré-requisitos. O erro anterior
+ // permanece disponível para revisão. O treino jamais libera dependências.
+ return Object.hasOwn(contents,id)&&mode==='practice'&&!!skill&&state.history.some(s=>
+   s.module===id&&s.finished&&s.items.some(q=>q.level===level&&q.skill===skill&&!q.void&&
+     (s.mode==='exam'||s.checked[q.id])&&s.answers[q.id]!==q.answer))
+}
+export function createSession(state,contents,id,mode,level=1,skill='',seed=1+Math.floor(Math.random()*99997)){
+ return buildSession(state,contents,id,mode,level,skill,seed,false)
+}
+export function replaySession(state,contents,s){
+ if(s.engineVersion!==undefined&&s.engineVersion!==2)throw Error('Versão da tentativa desconhecida.')
+ const frozen={...state,profile:{...state.profile,school:s.school,format:s.format},studied:{[s.module]:true}}
+ return buildSession(frozen,contents,s.module,s.mode,s.level,s.focus||'',s.seed,s.engineVersion===undefined)
+}
+function buildSession(state,contents,id,mode,level,skill,seed,legacy){
+ if(!eligible(state,contents,id,state.profile.school,legacy,mode,level,skill)||!state.studied[id])throw Error('Abra a aula de um módulo liberado antes de começar.')
+ if(!['exam','practice'].includes(mode)||!Number.isInteger(level)||level<1||level>7)throw Error('Treino inválido.')
+ const {school,format,board,sphere,body}=state.profile
+ const size=mode==='exam'?plans[school]:Array.from({length:level},(_,i)=>i===level-1?5:0)
+ if(!size||!formats.includes(format))throw Error('Perfil inválido.')
+ const group=contents[id], items=[], seen=new Set()
+ const isPilot=!legacy&&id===pilot
+ const bank=mode==='exam'?'exam':skill?'recovery':'practice'
+ const layout=isPilot?(mode==='exam'?structures[size.length]:{[level-1]:practiceStructures(group,level,skill,seed)}):null
+ const recent=state.history.filter(h=>h.module===id&&h.mode===mode).slice(isPilot?-2:-1)
+ const exclude=new Set(mode==='exam'||isPilot?recent.flatMap(h=>h.items.map(q=>q.prompt)):[])
+ const sid=uid()
+ for(const [i,n] of size.entries())for(let j=0;j<n;j++){
+   let item,other
+   for(let retry=0;retry<(isPilot?256:90);retry++){
+     const ix=isPilot?layout[i][j]+4*retry:j+retry*n
+     const v=isPilot?(seed+items.length*127+Math.floor(retry/64)*431)%100000+1:(seed+Math.floor(retry/3)*431)%100000+1
+     const raw=group.make(i+1,ix,v)
+     if(seen.has(raw.prompt)||exclude.has(raw.prompt))continue
+     if(isPilot&&bankOf(raw.prompt)!==bank)continue
+     const candidate={...makeItem(raw,format,((seed+items.length*911+retry)*7919)>>>0,legacy),id:sid+'-'+items.length,level:i+1,module:id,index:ix,seed:v}
+     if(!legacy&&candidate.proposal&&listedValues.has(raw.skill)){
+       candidate.context='Valores oferecidos — '+shuffle(raw.options,seed*3433+items.length*7171+retry).join(' · ')+'.'
+     }
+     if(isPilot)Object.assign(candidate,{bank,...pilotMetadata(raw.skill)})
+     if(skill&&raw.skill!==skill&&j===0){other=candidate;continue}
+     item=candidate;break
+   }
+   item??=other
+   if(!item)throw Error('Não há questões inéditas suficientes para esta forma. Seu histórico foi preservado.')
+   seen.add(item.prompt);items.push(item)
+ }
+ const res={id:sid,module:id,mode,level,school,format,board,sphere,body,seed,items,critical:group.critical||[],answers:{},marked:{},hints:{},confidence:{},notes:{},checked:{},pos:0,started:Date.now(),finished:null}
+ if(!legacy){res.engineVersion=2;res.focus=skill}
+ if(isPilot&&mode==='exam'&&size.length>3)res.critical=[positionCheck]
+ if(mode==='exam')assess(res)
+ return res
+}
+export function submit(state,s,contents){
+ if(state.history.some(h=>h.id===s.id))return
+ if(!eligible(state,contents,s.module,s.school,s.engineVersion===undefined,s.mode,s.level,s.focus)||s.finished||state.sessions[s.mode]?.id!==s.id)throw Error('Tentativa indisponível.')
+ if(s.mode==='exam')assess(s)
+ s.finished=Date.now()
+ state.history.push(s)
+ delete state.sessions[s.mode]
+}
+export function attempts(state){
+ const out=[]
+ const sessions=[...state.history,...(state.sessions.practice?[state.sessions.practice]:[])]
+ for(const s of sessions)for(const q of s.items){
+  if(q.void||(!s.finished&&!s.checked[q.id]))continue
+  const choice=s.answers[q.id]??null
+  out.push({s,q,choice,correct:choice===q.answer,when:s.checked[q.id]||s.finished,help:!!s.hints[q.id]})
+ }
+ return out.sort((a,b)=>b.when-a.when)
+}
+export function reviewPlan(rows){
+ const queue=new Map()
+ for(const r of [...rows].reverse()){
+  const key=r.s.module+'|'+r.q.skill,prev=queue.get(key)
+  if(!r.correct)queue.set(key,{...r,idx:0,due:plusDays(r.when,1)})
+  else if(prev&&!r.help&&r.q.prompt!==prev.q.prompt&&day(r.when)>=day(prev.due)){
+    if(prev.idx+1===intervals.length)queue.delete(key)
+    else {
+      // O calendário nominal é 1, 3, 7, 14, 30 e 60 dias após o erro.
+      // Se houver atraso, conte a distância entre etapas a partir do acerto real.
+      const gap=intervals[prev.idx+1]-intervals[prev.idx]
+      prev.idx++
+      prev.due=plusDays(r.when,gap)
+    }
+  }
+ }
+ return [...queue.values()].sort((a,b)=>a.due-b.due)
+}

@@ -1,0 +1,102 @@
+# Aprova Concursos
+
+Aplicação de estudo individual para concursos públicos brasileiros, com aulas, prática, prova de passagem, oficina de escrita e acompanhamento do aprendizado. Funciona localmente em português do Brasil, sem cadastro, API de IA ou dependência de rede para estudar.
+
+## Executar
+
+Use Node.js 20 ou superior e npm. O projeto não exige instalação de pacotes JavaScript. Na raiz, execute o comando abaixo.
+
+```sh
+npm start
+```
+
+Abra [http://127.0.0.1:4173](http://127.0.0.1:4173). Encerre o processo com Ctrl+C. O servidor atende apenas ao endereço local e gera o catálogo ao iniciar.
+
+Para produzir uma cópia autônoma, use `npm run build` e abra `Aprova_Concursos.html` em um navegador com JavaScript habilitado. Essa cópia incorpora a interface, fontes, catálogo e atividades. O catálogo JavaScript e o HTML são gerados, por isso ficam fora do controle de versão. Links para editais precisam de internet.
+
+> **Primeiro acesso.** No painel, abra **Por onde começo?** para uma orientação curta. Use **Ajustar leitura** para escolher o tamanho do texto, o espaçamento, a fonte alternativa, a velocidade da voz, o modo foco, o contraste, o tema ou a exibição da aula inteira. Nenhuma escolha exige informar diagnóstico.
+
+## Aprender no seu ritmo
+
+1. Em **Meu objetivo**, escolha a escolaridade do cargo e o formato das questões. O nome é opcional. Banca, esfera e instituição registram seu objetivo. Consulte o edital para conferir regras e pesos.
+2. Em **Matérias**, marque **Com aulas**. Escolha uma matéria, abra o primeiro módulo disponível e leia o objetivo. A indicação **Somente ementa** significa que o programa está disponível para consulta e a atividade ainda está em produção.
+3. Use **Passo a passo e exemplo rápido**. Leia o exemplo curto e abra **Palavras desta aula** se um termo for novo. A pergunta de aquecimento não vale nota. Teste outras respostas e confira os comentários.
+4. Leia uma parte de cada vez ou use **Ver aula inteira**. Experimente a seção interativa em **Matemática → Numeração**. Digite 99, some 1 e confira o que acontece com as casas. Na reta numérica, observe quantos movimentos são necessários para ir de −3 a 5.
+5. Comece com um treino de cinco questões. Selecione uma faixa de dificuldade e consulte a descrição do que ela exige. Pode usar dica, rascunho e leitura em voz alta. Em Português, use **Soletrar opções** quando duas grafias parecerem iguais ao ouvido.
+6. Quando se sentir pronto, faça a prova. Pode pausar e voltar depois. Marque uma questão para revê-la antes da entrega. As respostas e a correção aparecem após a confirmação. Não há cronômetro obrigatório.
+7. Entre em **Minha evolução** para ver o desempenho, a última dificuldade e os resultados por módulo e nível. Abra o **Caderno de erros** para revisar cada resposta, anotar dúvidas e tentar novamente. Na prova atual de Numeração, erros podem levar diretamente à parte relevante da aula.
+
+## Como avançar
+
+Os treinos são formativos. A aprovação objetiva exige pelo menos 80% dos itens válidos em uma prova de passagem. Brancos e erros valem zero. O motor usa aritmética inteira, sem arredondar o corte em favor do candidato.
+
+| Perfil | Composição da prova | Total | Mínimo global |
+| --- | --- | ---: | ---: |
+| Fundamental incompleto ou completo | 8 de L1, 8 de L2, 4 de L3 | 20 | 16 |
+| Médio ou técnico | 5 de L1, 7 de L2, 10 de L3, 6 de L4, 2 de L5 | 30 | 24 |
+| Superior | 5 de cada L1 a L4, 4 de L5, 4 de L6, 2 de L7 | 30 | 24 |
+
+**Regra adicional do piloto de Numeração.** Nas novas provas de 30 questões desse módulo, cinco itens já incluídos no total avaliam composição e valor posicional. É preciso acertar pelo menos quatro desses cinco, além do mínimo global. A tela explica o critério antes da prova e mostra os dois resultados ao final. As provas de 20 itens do fundamental não recebem esse corte adicional. As versões antigas mantêm os critérios de origem.
+
+O motor não concede aprovação com menos de 15 itens válidos. Nenhuma competência crítica pode ser concluída com menos de cinco itens válidos. A revisão posterior não retira uma aprovação anterior da mesma matriz. Ao trocar a escolaridade, os resultados são preservados. A progressão automática leva em consideração matrizes de níveis equivalentes.
+
+Há três formatos objetivos, com cinco alternativas, quatro alternativas ou julgamento de resposta proposta. São questões autorais. O acompanhamento usa intervalos de 1, 3, 7, 14, 30 e 60 dias, ajustados quando uma revisão atrasa. A repetição no mesmo dia não elimina várias revisões de uma vez.
+
+## Discursivas
+
+Abra a oficina, estude a aula e leia a proposta. Consulte os critérios e a faixa de palavras. Escreva uma versão, peça a correção e confira as evidências de cada quesito, as sugestões e uma resposta possível. Você pode reescrever e baixar o relatório.
+
+O corretor local usa padrões de texto. Ele pode falhar diante de paráfrases, argumentação complexa ou uso incorreto de palavras esperadas. A aprovação pedagógica exige pelo menos 80 pontos de 100 e ausência de alertas de revisão. Se houver uma pendência, reescreva ou leve o relatório a um revisor de confiança. Não há envio automático a serviço ou corretor humano.
+
+## Cobertura atual
+
+O [inventário por módulo](docs/COBERTURA.md) acompanha a [matriz curricular](data/MASTER_CURRICULUM_CONCURSOS_BRASIL.md). Há 364 módulos catalogados e 14 com atividades. Os 350 restantes têm ementas. Cada aula ativa inclui um guia de entrada, três passos, vocabulário, exemplo e pergunta opcional. Os 14 exemplos de entrada complementam os 61 exemplos do conteúdo principal.
+
+| Área | Módulos disponíveis | Atividade |
+| --- | --- | --- |
+| Língua Portuguesa | D01.M01 a D01.M03 | Treino e prova |
+| Interpretação e compreensão textual | D02.M01 e D02.M02 | Treino e prova |
+| Redação, dissertação e discursivas | D05.M01 a D05.M05 | Proposta, rubrica e reescrita |
+| Matemática fundamental | D08.M01 a D08.M04 | Treino e prova, com piloto por objetivos em Numeração |
+
+O catálogo reúne 32 perfis iniciais de organizadoras e comissões, além de 28 referências. A aplicação não reproduz automaticamente todos os editais. A equivalência editorial de cada questão às provas reais exige curadoria. O uso pedagógico individual não oferece certificação oficial. Os gabaritos ficam no próprio aplicativo offline.
+
+## Dados e cópias de segurança
+
+As preferências, tentativas, anotações e respostas ficam no armazenamento deste navegador. O arquivo aberto do disco e o servidor local usam espaços separados. O navegador pode limitar a persistência de arquivos locais ou apagar dados de navegação privada.
+
+Em **Leitura e preferências → Dados locais**, use **Exportar** antes de trocar o endereço, o perfil do navegador ou o arquivo. Guarde a cópia JSON em local privado. Use **Restaurar** no destino e confira o resumo antes de substituir o histórico. Exporte a sessão atual primeiro. A exclusão local exige confirmação. Não compartilhe backups ou redações no repositório.
+
+Se a gravação for suspensa, exporte as alterações antes de fechar a aba. Se outra aba foi usada, compare as cópias antes de substituir qualquer versão. Uma mudança futura no gerador ou gabarito precisa de migração testada. Conserve uma cópia da versão usada para estudar.
+
+## Desenvolvimento e testes
+
+```sh
+npm test
+npm run build
+node scripts/coverage.mjs --check
+```
+
+Para atualizar o inventário depois de mudar as aulas, use `npm run coverage`. Edite as fontes. O catálogo compilado e o HTML serão substituídos ao gerar a próxima versão.
+
+Para os testes adicionais de interface, use Python com Playwright e Chromium. O executável pode ser indicado pela variável de ambiente `CHROMIUM_PATH`. O navegador de teste trabalha em contexto temporário com dados sintéticos. Os comandos abaixo verificam o HTML gerado. Acrescente o argumento `servidor` a cada comando para testar com `npm start` em execução.
+
+```sh
+python tests/navegacao.py
+python tests/acessibilidade.py
+```
+
+Para repetir a auditoria complementar, indique em `AXE_PATH` o caminho de uma cópia local confiável do arquivo `axe.min.js` do axe-core 4.14.1. Em seguida execute `python tests/axe.py`. A biblioteca de testes não integra o HTML do estudante.
+
+Consulte [o registro da versão](docs/EXECUCAO.md) e [o roteiro de acessibilidade](docs/ACESSIBILIDADE.md) antes de ampliar as atividades. Mantenha a versão do gerador, o vínculo às fontes e os IDs das tentativas antigas. Teste a leitura dos backups ao modificar o esquema.
+
+| Área do projeto | Responsabilidade |
+| --- | --- |
+| `src/app.js` e folhas de estilo | Fluxo de estudo, telas e preferências |
+| `src/support.js` e `src/guides.js` | Leitura, soletração, orientação inicial e aquecimento |
+| `src/numbers.js` | Quadro de valor posicional e reta numérica |
+| `src/engine.js` | Progressão, correção, retomada, revisão e regras do piloto |
+| `src/math.js`, `src/portuguese.js` e `src/reading.js` | Conteúdo principal e geradores objetivos |
+| `src/writing.js` | Oficina de escrita |
+| `assets/` e `src/icons.js` | Fontes DM Sans, ícones Lucide e licenças correspondentes |
+| `scripts/` e `tests/` | Geração, execução local e verificação |

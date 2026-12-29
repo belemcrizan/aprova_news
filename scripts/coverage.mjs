@@ -1,0 +1,201 @@
+// Gera apenas docs/COBERTURA.md. Execute o catálogo antes, se a matriz tiver mudado.
+import assert from 'node:assert/strict'
+import {existsSync, readFileSync, writeFileSync} from 'node:fs'
+import {catalog} from '../src/catalog.js'
+import {portuguese} from '../src/portuguese.js'
+import {math} from '../src/math.js'
+import {writing, writingLessons} from '../src/writing.js'
+import {levels, formats, makeItem} from '../src/engine.js'
+
+const at = path => new URL('../' + path, import.meta.url)
+const read = path => readFileSync(at(path), 'utf8')
+const checkOnly = process.argv.includes('--check')
+const output = at('docs/COBERTURA.md')
+const sources = {portuguese, math}
+const readingUrl = at('src/reading.js')
+const {axes, disciplines, modules} = catalog
+const unique = rows => new Set(rows.map(row => row.id)).size === rows.length
+const byModule = new Map(modules.map(m => [m.id, m]))
+const topics = modules.flatMap(m => m.topics)
+for (const group of [axes, disciplines, modules, topics]) assert.ok(unique(group), 'Há IDs repetidos no catálogo.')
+assert.equal(topics.length, catalog.topicCount)
+for (const d of disciplines) assert.ok(axes.some(a => a.id === d.axis), d.id)
+for (const m of modules) {
+  assert.ok(disciplines.some(d => d.id === m.discipline), m.id)
+  assert.ok(m.topics.length > 0 && m.topics.every(t => t.id.startsWith(m.id+'.')), m.id)
+}
+// Evita classificar material de um catálogo antigo após alteração da fonte.
+const curriculum = read('data/MASTER_CURRICULUM_CONCURSOS_BRASIL.md').replace(/\r/g, '').split('## 3. Perfis')[0].split('## 2. Mapa curricular granular').at(-1)
+const parsed = [...curriculum.matchAll(/^(?:### Eixo |#### |##### |- \*\*)([IVX]+|D\d\d(?:\.M\d\d(?:\.T\d\d)?)?)(?:\*\*)? — (.+)$/gm)]
+const indexed = new Map(parsed.map(([,id,title]) => [id,title.trim()]))
+const sourceRows = [...axes,...disciplines,...modules,...topics]
+assert.ok(parsed.length === sourceRows.length && sourceRows.every(x=>indexed.get(x.id)===x.title),
+  'O catálogo diverge da matriz. Execute npm run catalog antes de gerar a cobertura.')
+
+// Importar cada módulo não basta. Confira sua inclusão no registro usado pela interface.
+const app = read('src/app.js')
+const registry = (key) => {
+  const block = app.match(new RegExp(String.raw`\bconst\s+${key}\s*=\s*\{([^}]*)\}`))
+  assert.ok(block, `O registro ${key} mudou de formato. Atualize scripts/coverage.mjs.`)
+  return [...block[1].matchAll(/\.\.\.\s*([\w$]+)/g)].map(m => m[1])
+}
+const objectiveNames = registry('content')
+if (objectiveNames.includes('reading') && existsSync(readingUrl)) {
+  const {reading} = await import(readingUrl.href)
+  assert.ok(reading && typeof reading === 'object', 'Falta a exportação reading em src/reading.js')
+  sources.reading = reading
+}
+
+const lessonNames = registry('lessons')
+assert.ok(lessonNames.includes('content') && lessonNames.includes('writingLessons'), 'Revise o registro de aulas da interface.')
+const lessons = new Map()
+const notes = []
+function register(name, collection) {
+  for (const [id,lesson] of Object.entries(collection)) {
+    assert.ok(byModule.has(id), `Material sem vínculo curricular em ${name}, ${id}.`)
+    assert.ok(!lessons.has(id), `Dois materiais usam o mesmo ID, ${id}.`)
+    lessons.set(id, {lesson, name})
+  }
+}
+for (const name of objectiveNames) {
+  if (name==='reading' && !sources.reading) {
+    notes.push('O registro de leitura consta na interface, mas o arquivo de conteúdo ainda está ausente. A importação da interface precisa ser corrigida antes da execução.')
+    continue
+  }
+  assert.ok(Object.hasOwn(sources,name), `Inclua o registro ${name} em scripts/coverage.mjs.`)
+  register(name, sources[name])
+}
+for (const name of Object.keys(sources)) {
+  if (!objectiveNames.includes(name)) notes.push(`O arquivo src/${name}.js existe, mas o registro da interface ainda não o inclui. Suas aulas ficaram fora da contagem.`)
+}
+register('writing',writingLessons)
+for(const task of writing) assert.ok(byModule.has(task.moduleId), `Proposta sem módulo válido, ${task.id}.`)
+const hasText = text => typeof text === 'string' && text.trim().length > 0
+const complete = section => hasText(section.title) && hasText(section.body)
+const example = section => hasText(section.example) && hasText(section.solution)
+const safe = value => String(value).replaceAll('|','\\|').replace(/[\n\r]+/g,' ')
+const failures = []
+const records = modules.map(m => {
+  const {lesson, name}=lessons.get(m.id) || {}
+  const sections = Array.isArray(lesson?.sections) ? lesson.sections.filter(complete) : []
+  const examples = sections.filter(example).length
+  const hasLesson = sections.length>0 && hasText(lesson.objective)
+  const hasGenerator = typeof lesson?.make === 'function'
+  const proposal = writing.find(w=>w.moduleId===m.id)
+  const hasProposal = Boolean(hasLesson && hasText(proposal?.prompt) && proposal?.rubric?.length)
+  let sampled = false, explicitTopicIds = true
+  if(hasGenerator && hasLesson) {
+    try {
+      for (let level=1;level<=levels.length;level++) {
+        for(const [index, seed] of [[0,29],[1,127]]) {
+          const item=lesson.make(level,index,seed)
+          makeItem(item,formats[0],seed)
+          if(!m.topics.some(t=>t.id===item.topicId)) explicitTopicIds=false
+        }
+      }
+      sampled=true
+    } catch (error) {
+      failures.push(`${m.id} — ${safe(error.message)}`)
+    }
+  }
+  const kind = sampled ? 'Objetiva' : hasProposal ? 'Discursiva' :
+    hasGenerator ? 'Revisar gerador' : proposal ? 'Revisar proposta' : '—'
+  const status = hasLesson ? 'Aula' : lesson ? 'Incompleta' : 'Ementa'
+  return { ...m, status, sections:sections.length, examples, hasLesson, sampled, hasProposal, kind, name,
+    tagged: sampled && explicitTopicIds, critical: Boolean(lesson?.critical?.length)}
+})
+const sum = (rows, fn) => rows.reduce((s,x)=>s+Number(fn(x)),0)
+const stats = rows => [
+  rows.length, sum(rows,m=>m.topics.length), sum(rows,m=>m.hasLesson),
+  sum(rows,m=>m.examples),sum(rows,m=>m.sampled),sum(rows,m=>m.hasProposal),sum(rows,m=>m.status==='Ementa')
+]
+const tally = stats(records)
+const [n,nt,nl,ne,no,nw,nc] = tally
+const byDiscipline = d => records.filter(m=>m.discipline===d.id)
+const byAxis = a => disciplines.filter(d=>d.axis===a.id)
+const objective = records.filter(m=>m.sampled)
+const prose = records.filter(m=>m.hasProposal)
+const countSource = rows => sum(rows,m=>m.topics.length)
+const ementas = records.filter(m=>m.status==='Ementa')
+const ids = rows => rows.map(r=>r.id).join(', ')
+const join = values => '| '+values.map(safe).join(' | ')+' |'
+const report = []
+const write = (...lines) => report.push(...lines)
+const start = '<!-- NOTAS-AUTOR-INICIO -->'
+const end = '<!-- NOTAS-AUTOR-FIM -->'
+let manual = '\n\nRegistre aqui o ID do módulo, a decisão editorial, o responsável e a próxima revisão. Este trecho é preservado a cada geração.\n\n'
+const old = existsSync(output) ? readFileSync(output, 'utf8') : ''
+if(old){
+  assert.ok(old.split(start).length===2 && old.split(end).length===2 && old.indexOf(start)<old.indexOf(end),
+    'Os marcadores das notas do autor foram alterados. Restaure-os para preservar as edições existentes.')
+  manual=old.slice(old.indexOf(start)+start.length,old.indexOf(end))
+}
+
+write('# Cobertura editorial do Aprova Concursos','',
+  `A versão local reúne **${nl} módulos com aula** entre ${n} módulos do catálogo. Há ${ne} exemplos resolvidos nas aulas, ${no} módulos com atividade objetiva e ${nw} com proposta discursiva. Os **${nc} módulos somente com ementa** ainda precisam de material didático.`,'',
+  `O inventário acompanha os ${axes.length} eixos e as ${disciplines.length} disciplinas da [matriz curricular](../data/MASTER_CURRICULUM_CONCURSOS_BRASIL.md), versão ${catalog.version}. Seus ${nt} registros de subtópicos descrevem o programa. Um registro pode reunir várias habilidades. Os números abaixo indicam o que foi localizado nos arquivos do projeto. A cobertura pedagógica de cada subtópico permanece por verificar.`,'',
+  '## Como usar o inventário','',
+  '- **Aula** exige objetivo e pelo menos uma seção com título e explicação. A coluna de exemplos conta seções que contêm um problema e sua solução. O texto-modelo da oficina fica fora dessa contagem.',
+  `- **Objetiva** indica que o gerador produziu dois itens por nível em ${levels.length} níveis e o motor aceitou a estrutura das alternativas no formato de cinco opções. Treino e prova usam o mesmo gerador. A amostra não certifica o gabarito ou a dificuldade.`,
+  '- **Discursiva** indica uma proposta vinculada à aula, com enunciado e rubrica. A correção automática é estimativa e requer revisão de conteúdo.',
+  '- **Ementa** identifica módulos sem aula no registro da interface. O traço na atividade indica ausência de atividade disponível. Os números de subtópicos vêm do catálogo, inclusive quando há somente ementa.',
+  '- A disponibilidade se refere ao código-fonte local. O acesso de cada estudante depende da progressão na disciplina. Este inventário não consulta dados de estudo, resultados individuais ou editais externos.','',
+  '## Resumo por eixo','',
+  join(['Eixo','Módulos','Subtópicos','Com aula','Exemplos','Objetiva','Discursiva','Só ementa']),
+  '| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |')
+for(const a of axes) write(join([`${a.id} — ${a.title}`,...stats(byAxis(a).flatMap(byDiscipline))]))
+write(join(['**Total**',...tally]),'','## Materiais disponíveis para revisão','',
+  join(['Módulo','Aula','Arquivo-fonte','Seções','Exemplos','Atividade']),
+  '| --- | --- | --- | ---: | ---: | --- |')
+for (const m of records.filter(m=>m.hasLesson)) write(join([m.id,m.title,`[${m.name}.js](../src/${m.name}.js)`,m.sections,m.examples,m.kind]))
+if(prose.length) {
+  write('','### Oficina de escrita','')
+  for(const m of prose) {
+    const w=writing.find(t=>t.moduleId===m.id)
+    write(`- **${m.id}** · ${w.title} · ${w.genre} · ${w.minWords} a ${w.maxWords} palavras.`)
+  }
+}
+write('','## Pendências para o autor','')
+if(failures.length || notes.length) {
+  for(const message of [...notes,...failures]) write(`- **Verificar integração.** ${message}`)
+}
+const noActivity=records.filter(m=>m.hasLesson && !(m.sampled || m.hasProposal))
+if(noActivity.length) write(`- **Concluir as atividades.** Há aulas sem atividade utilizável em ${ids(noActivity)}.`)
+const missingExamples = records.filter(m=>m.hasLesson && m.sections>m.examples)
+if(missingExamples.length) write(`- **Completar exemplos.** Há seções sem exemplo resolvido em ${ids(missingExamples)}.`)
+const untouched=disciplines.filter(d=>byDiscipline(d).every(m=>m.status==='Ementa'))
+const partial=disciplines.filter(d=>byDiscipline(d).some(m=>m.hasLesson) && byDiscipline(d).some(m=>m.status==='Ementa'))
+if(nc) write(`- **Produzir aulas e atividades.** As ${nc} ementas sem aula reúnem ${countSource(ementas)} registros curriculares. Há ${untouched.length} disciplinas inteiras nessa situação. Priorize a sequência prevista no edital de interesse.`)
+if(partial.length) write(`- **Dar continuidade às disciplinas iniciadas.** Próximas aulas por sequência — ${partial.map(d=>{const m=byDiscipline(d).find(x=>x.status==='Ementa');return `${m.id} — ${m.title}`}).join(' • ')}.`)
+write(`- **Revisar cada objetivo.** Os ${nl} módulos com aula correspondem a ${countSource(records.filter(m=>m.hasLesson))} registros de subtópicos no catálogo. Desdobre cada registro em objetivos e vincule a cada objetivo uma explicação, um exemplo resolvido, um exercício de treino e uma questão independente de prova. Só então registre a revisão editorial.`)
+const untagged=objective.filter(m=>!m.tagged)
+if(untagged.length) write(`- **Vincular os itens ao currículo.** Em ${ids(untagged)}, a amostra incluiu itens sem identificador de subtópico válido do próprio módulo. Confira o vínculo no gerador e sua preservação nas tentativas.`)
+if(no) {
+  const ncq = sum(objective,m=>m.critical)
+  write(`- **Revisar as provas.** ${ncq ? `Há listas de competências críticas em ${ncq} dos ${no} módulos com questões objetivas.` : `Os ${no} módulos com questões objetivas ainda não identificam competências críticas no material.`} Defina quais competências exigem corte próprio e confira a quantidade de itens por competência em cada escolaridade. Audite duas formas independentes de cada prova, as justificativas e os distratores.`)
+}
+if(nw) write(`- **Revisar as discursivas.** Confronte as ${nw} propostas com exemplos de textos completos, incompletos e com paráfrases. Registre divergências entre a rubrica aplicada por uma pessoa e a estimativa automática.`)
+write('','## Registro do autor','',start+manual+end,'',
+  '## Regenerar ou conferir','',
+  'Na raiz do projeto, atualize o catálogo se a matriz tiver mudado. Gere o relatório e verifique se a cópia salva acompanha os arquivos atuais.','',
+  '```sh','npm run catalog','node scripts/coverage.mjs','node scripts/coverage.mjs --check','```','',
+  'Edite as aulas nos arquivos-fonte. Para registrar decisões duradouras neste documento, escreva entre os dois comentários HTML da seção “Registro do autor”. O gerador substitui as demais linhas. A opção `--check` compara o inventário sem regravar o arquivo. Após mudar as aulas, execute também `npm test` e `npm run build` para testar o projeto e atualizar o HTML distribuído.','',
+  '## Inventário por disciplina','')
+for(const a of axes) {
+  write(`### Eixo ${a.id} — ${a.title}`,'')
+  for(const d of byAxis(a)) {
+    const rows=byDiscipline(d), total=sum(rows,m=>m.hasLesson)
+    write(`#### ${d.id} — ${d.title}`,'',
+      `Módulos com aula — ${total} de ${rows.length}. Registros de subtópicos — ${countSource(rows)}.`,'',
+      join(['ID','Módulo','Subtópicos','Material','Seções','Exemplos','Atividade']),
+      '| --- | --- | ---: | --- | ---: | ---: | --- |')
+    for(const m of rows)write(join([m.id,m.title,m.topics.length,m.status,m.sections,m.examples,m.kind]))
+    write('')
+  }
+}
+const out=report.join('\n')
+if(checkOnly) assert.ok(out===old,'O inventário mudou. Execute node scripts/coverage.mjs e confira as diferenças.')
+else if (old!==out) writeFileSync(output,out,'utf8')
+console.log(`${n} módulos, ${nt} subtópicos, ${nl} aulas, ${ne} exemplos, ${no} geradores objetivos, ${nw} propostas e ${nc} ementas sem aula.`)
+if(failures.length || notes.length) console.warn([...notes, ...failures].join('\n'))
+if(failures.length) process.exitCode=1

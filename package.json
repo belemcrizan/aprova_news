@@ -1,0 +1,15 @@
+{
+  "name":"aprova-news",
+  "version":"0.2.0",
+  "type":"module",
+  "private":true,
+  "description":"Aprova Concursos — catálogo, aulas, prática, provas e evolução local",
+  "scripts": {
+    "catalog":"node scripts/catalog.mjs",
+    "build":"node scripts/catalog.mjs && node scripts/build.mjs",
+    "test":"node scripts/catalog.mjs && node --test tests/*.test.js",
+    "coverage":"node scripts/catalog.mjs && node scripts/coverage.mjs",
+    "start":"node scripts/catalog.mjs && node scripts/serve.mjs"
+  },
+  "engines":{"node":">=20"}
+}

@@ -1,0 +1,152 @@
+/* Personalização por preferência. Cada ajuste funciona isoladamente. */
+:root{--focus-ring:#006990;--dim:#52645d}
+.dark{--focus-ring:#ffdd8b;--dim:#becfc7}
+.contrast:not(.dark){--bg:#fff;--fg:#0b1210;--dim:#172823;--border:#475d54;--primary:#004533;--muted:#eff3f2;--orange:#713000;--peach:#fff1d1;--soft:#e6f8eb}
+.dark.contrast{--bg:#000;--fg:#fff;--base:#0a0c0c;--dim:#fff;--primary:#91ffd4;--on:#030806;--border:#b8c7c1;--muted:#252d2a;--soft:#123428;--orange:#ffdf9a}
+.contrast progress{outline:1px solid var(--dim)}
+.contrast .hero{background:var(--base);border:2px solid var(--fg)}
+.contrast .hero :is(p,h2,.kicker){color:var(--fg);text-shadow:none}
+.contrast #scene,.focusMode #scene{display:none}
+.contrast .hero>div,.focusMode .hero>div{max-width:none}
+.contrast .bright{background:var(--primary);color:var(--on)}
+.contrast :is(.card,.worked,.callout,.btn,.option){border:1px solid var(--dim)}
+.contrast .btn:not(.ghost){border:1px solid var(--primary)}
+.plainFont,.plainFont body{font-family:Verdana,Arial,sans-serif}
+.spacious :is(.prose,.studybox,.metric,.row,.question,.option,textarea,dialog p,legend,.sideGuide,.title p,summary),.sample.spacious{
+ letter-spacing:.035em;word-spacing:.12em;line-height:1.95
+}
+.spacious :is(.prose p,.guide li,.prose dd){margin-block:1em}
+.spacious :is(h1,h2,h3){letter-spacing:normal;line-height:1.45}
+.spacious .prose :is(p,li,dd,legend){max-width:60ch}
+.spacious .option{margin-block:18px}
+:focus-visible,.option:focus-within{outline:3px solid var(--focus-ring);outline-offset:3px}
+:is(a,input,button,textarea,select,summary,[tabindex]){scroll-margin-block:22px}
+:where(dialog,main) :is(input,select,textarea){accent-color:var(--primary)}
+input::placeholder,textarea::placeholder{color:var(--dim);opacity:1}
+input[type=radio]{margin:0}
+.btn,.icon,.inline,.navbtn,summary,.textlink,.check,.back{min-height:44px}
+summary,.check{align-content:center}
+.icon{width:44px}
+header .readButton{gap:6px;font-size:.88rem;width:auto;border-radius:10px;padding-inline:10px}
+.startLine,.startLine span,.sectionNav{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.startLine{justify-content:space-between;gap:4px 14px;margin-top:8px}
+.startLine+.block{margin-top:13px}
+.startLine span{gap:5px 22px}
+.startLine :is(.inline,span){font-weight:400}
+.draftLink{margin-bottom:16px}
+.quickTour,.miniSteps{padding-left:1.4em}
+.quickTour li,.miniSteps li{padding-left:.28em;margin:.75em 0}
+.quickTour li::marker,.miniSteps li::marker{color:var(--primary);font-weight:700}
+.switchLine{display:flex;align-items:flex-start;gap:12px;cursor:pointer;padding:12px 0}
+.switchLine+.switchLine{border-top:1px solid var(--border)}
+.switchLine small{font-weight:400;margin-top:2px}
+.switchLine input{flex:none;margin:2px 0;width:20px;height:20px}
+.sample{border:1px solid transparent;padding:12px;border-radius:12px;line-height:1.65}
+.sideGuide,.lessonInfo{border-top:1px solid var(--border);margin-top:18px;padding-top:15px}
+.studybox h2{font-size:1.15rem}
+.studybox h2+small{margin-top:8px}
+.sideGuide .actions,.lessonTools{display:grid;gap:4px;margin-top:10px}
+.sideGuide .actions{gap:10px}
+.lessonTools button{justify-content:flex-start}
+#guide{padding:0 17px;background:var(--muted);border-radius:12px}
+#guide>summary{padding-block:10px;margin:0}
+.guide{padding:7px 0 10px;font-size:1rem}
+.guide h2{font-size:1.1rem}
+.guide details{border-top:1px solid var(--border)}
+.guide summary{margin:0;padding-block:7px}
+.guide dt{font-weight:bold}
+.guide dd{margin-inline:0;margin-bottom:12px}
+.warmOption{background:var(--base);color:var(--fg);min-height:46px;width:100%;border-radius:10px;border:1px solid var(--border);padding:10px 15px;margin:7px 0;text-align:left}
+.warmOption[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--primary);background:var(--soft)}
+.warmFeedback:not(:empty){margin:10px 0;background:var(--base);border-left:4px solid var(--primary);padding:14px}
+.sectionNav{margin-top:21px;align-items:flex-end}
+.partPicker{flex:1;min-width:min(100%,260px)}
+.partPicker select{display:block;text-overflow:ellipsis}
+.partActions{margin:8px 0 22px}
+.unit h2:focus{outline-offset:5px}
+.lesson .unit{margin-top:20px;padding-top:20px}
+.breakdown .spread{border-top:1px solid var(--border);padding:8px 0;font-size:.95rem}
+.callout .actions{margin-top:10px}
+.option:has(input:checked)>span{text-decoration:underline;text-underline-offset:3px}
+.option:has(input:checked){box-shadow:inset 0 0 0 1px currentColor}
+.cell.selected::before{position:absolute;top:-4px;left:-2px;content:'✓';font-size:14px;font-weight:bold}
+.cell.marked::after{content:'★';top:-7px;right:-3px;background:var(--base);height:14px;width:14px;color:var(--orange);font-size:15px;line-height:14px}
+footer{line-height:1.5}
+#flash{width:max-content}
+#flash:not(.visible){visibility:hidden}
+:where(.largeType,.focusMode) .sidebar,:where(.largeType,.focusMode) .date{display:none}
+:where(.largeType,.focusMode) .shell{margin:0}
+:where(.largeType,.focusMode) .mobile{display:flex}
+:where(.largeType,.focusMode) .mobile .logo{font-size:1.35rem;align-items:center}
+.focusMode main{max-width:980px}
+.focusMode .reading,.largeType .reading{grid-template-columns:minmax(0,1fr)}
+.focusMode .studybox,.largeType .studybox{position:static}
+.focusMode .reading .prose{max-width:78ch;width:100%;margin:auto}
+.focusMode .reading .studybox{width:100%;max-width:82ch;margin:auto}
+.focusMode .lessonTools,.focusMode .sideGuide .actions,.largeType .lessonTools,.largeType .sideGuide .actions{display:flex;flex-wrap:wrap;gap:16px}
+.focusMode .dashboard{grid-template-columns:1fr}
+.focusMode .week{display:none}
+.focusMode .subjects{grid-template-columns:repeat(2,minmax(0,1fr))}
+.largeType .dashboard{grid-template-columns:1fr}
+.largeType :is(.cards,.two){grid-template-columns:1fr}
+.largeType .hero>div{max-width:100%}
+.largeType .hero canvas{mask-image:linear-gradient(90deg,transparent 30%,#0004 100%)}
+.largeType .title{flex-wrap:wrap}
+.largeType .title .btn{max-width:100%}
+.largeType .studybox,.largeType .prose{padding:16px}
+.largeType .dates span{max-width:9vw}
+.largeType .filters select,.largeType .spread select{max-width:100%}
+header .actions{justify-content:flex-end}
+@media(max-width:780px){
+ .studybox,.lessonTools,.sideGuide{position:static}
+ .lessonTools,.sideGuide .actions{display:flex;flex-wrap:wrap;gap:18px}
+ .lesson .studybox h2+small{margin-top:5px}
+ .studybox .actions .btn{flex-grow:1}
+ .hero p{max-width:100%}
+}
+@media(max-width:685px){
+ header .readButton span,header .searchBtn span{display:none}
+ header .readButton{padding:0;width:44px}
+ header .actions{flex-wrap:nowrap;gap:2px}
+ header .searchBtn{padding:0;width:44px;border:0}
+ .mobile{gap:3px}
+ .startLine{margin-top:6px}
+ .startLine span{flex-wrap:wrap}
+ .startLine+.block{margin-top:10px}
+ .startLine button{font-size:.86rem}
+ .partActions{gap:8px}
+ .partActions small{order:-1;flex-basis:100%}
+ .lesson .prose{padding:16px}
+ .guide{font-size:.95rem}
+ .studybox,.card.prose,dialog{overflow-wrap:anywhere}
+ .title .target span{white-space:normal}
+ .largeType .weekstats{grid-template-columns:1fr}
+ .largeType .weekstats>div+div{border:none}
+ .largeType .weekstats>div{padding:4px}
+ .largeType .dates span{font-size:.65rem}
+ .largeType .profile,.largeType .row{flex-wrap:wrap}
+ .largeType .mobile .logo{display:none}
+ .largeType .map{grid-template-columns:repeat(auto-fit,minmax(55px,1fr))}
+ .largeType .hero h2{font-size:1.25rem}
+ .largeType .course{display:flex}
+ .largeType .course .spread{margin-right:auto}
+ .largeType #guide,.largeType .worked,.largeType .callout{padding-inline:10px}
+ .largeType .row{padding-inline:10px}
+ .largeType label select,.largeType select{max-width:100%}
+ .largeType .answer,.largeType .option{flex-wrap:wrap}
+ .largeType .btn,.largeType .inline,.largeType .spread{flex-wrap:wrap}
+ .largeType .hero>div,.largeType .btn,.largeType button,.largeType .inline{min-width:0;max-width:100%}
+ .largeType .two{grid-template-columns:1fr}
+}
+@media(forced-colors:active){
+ :is(.btn,.option,.cell,.warmOption){border:1px solid ButtonText}
+ .warmOption[aria-pressed=true],.option:has(:checked),.cell.current{outline:3px solid Highlight}
+ .option input{clip-path:none;position:static;height:1em;width:1em}
+ .hero canvas{display:none}
+}
+.source a{text-decoration:underline;text-underline-offset:3px}
+.btn:disabled{opacity:1;background:var(--muted);color:var(--dim);border-color:var(--border)}
+.inline:disabled{color:var(--dim);opacity:1}
+@media(min-width:781px) and (max-height:815px){
+ .lesson .studybox{position:static}
+}
