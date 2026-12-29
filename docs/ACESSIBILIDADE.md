@@ -1,0 +1,48 @@
+# Acessibilidade e aprendizagem
+
+## Escolha do estudante
+
+Cada pessoa pode combinar os recursos. O sistema não pede informações sobre deficiência, transtorno, diagnóstico ou tratamento para liberar um ajuste. Os controles são voltados a necessidades de uso como acompanhar uma frase, localizar uma etapa, distinguir grafias, entender quantidades ou retomar um trabalho interrompido.
+
+| Se a pessoa quiser… | Onde experimentar | Verificação esperada |
+| --- | --- | --- |
+| Entender por onde começar | Início → Por onde começo? | Um roteiro curto apresenta o objetivo de cada tela e leva às matérias |
+| Reduzir distrações | Ajustar leitura → Modo foco | O menu lateral é recolhido, com navegação disponível pelo botão de menu |
+| Ler textos menores por vez | Aula → Parte da aula | A próxima parte recebe o foco e a posição é retomada ao voltar |
+| Alterar apresentação | Ajustar leitura | Fonte até 200%, alternativa tipográfica, espaçamento, contraste e tema podem ser combinados |
+| Conhecer palavras novas | Aula → Palavras desta aula | Cada termo recebe uma definição curta e adequada ao módulo |
+| Experimentar sem pressão | Aula → Experimentar sem valer nota | Cada escolha produz comentário. A experiência não registra uma reprovação |
+| Ouvir conteúdo | Ouvir esta parte, Ouvir questão, Ouvir proposta e Ouvir explicação | A voz é local e o ritmo é ajustável. O estudante pode interromper e repetir |
+| Distinguir grafias | Questões de Língua Portuguesa → Soletrar opções ou proposta | Letras, acentos e cedilha são pronunciados separadamente. Não há indicação de acerto enquanto a prova está aberta |
+| Entender a posição de cada algarismo | Matemática → Numeração | A decomposição de 4.036 inclui a casa das centenas. O texto explica por que o zero permanece |
+| Entender sinais e distância | Numeração → Reta numérica | Em −3 até 5 há oito movimentos. O percurso pode ser repetido e desfeito |
+| Retomar a atividade | Pausar e sair → Início | A prova mantém seleção, questão atual e marcações. O rascunho da escrita também é local |
+| Rever um erro | Caderno de erros → Treinar novamente | No piloto de Numeração, a habilidade volta em duas questões do treino de recuperação. A evolução separa respostas sem ajuda |
+
+## Roteiro de validação com pessoas
+
+Convidar estudantes com diferentes preferências, experiências de escolarização e formas de acesso. Incluir pessoas que convivam com dificuldades de leitura, atenção e processamento numérico, além de usuários de teclado e leitores de tela. Tornar a participação voluntária e dispensar a informação de diagnóstico. Usar dados de teste. Pedir autorização antes de qualquer gravação ou compartilhamento.
+
+1. Peça que a pessoa encontre a primeira aula sem explicar onde clicar. Observe o primeiro ponto de hesitação e o que ela esperava encontrar.
+2. Convide-a a ajustar o texto para uma leitura confortável. Peça que desfaça uma configuração e veja se consegue recuperar a anterior.
+3. Peça que explique o papel do zero em 4.036 usando o quadro interativo. Em seguida, use outro número para verificar transferência.
+4. Faça uma pausa entre dois passos. Peça que a pessoa retome a aula e descreva o que fará a seguir.
+5. Convide-a a responder uma questão, localizar a explicação e tentar um novo exemplo. Pergunte como ela soube o que errou.
+6. Antes de entregar uma prova, pergunte quais condições liberam a próxima aula e como voltar a uma questão em branco.
+7. Solicite a escrita de uma resposta curta e a localização do comentário de um critério. Pergunte como a nota foi obtida e o que a pessoa mudaria.
+8. Peça que exporte os dados de teste e identifique o aviso de privacidade. Apague os dados de teste no final.
+
+Registre se cada tarefa foi concluída com autonomia, com ajuda ou se foi interrompida. Anote a ação que gerou dúvida e a melhoria sugerida. Evite usar velocidade de leitura como medida isolada de aprendizagem. Valide as mudanças com as pessoas que encontraram cada dificuldade.
+
+## O que ainda exige validação
+
+- Verificar a experiência com NVDA, VoiceOver e TalkBack, em especial o mapa da prova, avisos de correção e as atualizações da reta numérica.
+- Conferir pronúncia de termos, sinais e notação em vozes disponíveis em diferentes sistemas. Preservar o texto original e a soletração opcional.
+- Validar contraste em ambientes variados, teclado físico, ampliação nativa do navegador, textos longos, reorientação da tela e a apresentação de alternativas.
+- Confirmar a facilidade de uso da versão móvel e da restauração de dados em navegadores que limitam armazenamento de arquivos locais.
+- Fazer revisão pedagógica dos exemplos, intervenções e distratores. Um relatório automatizado sem ocorrências não assegura conformidade integral ou adequação a todas as pessoas.
+
+## Referências para desenvolvimento
+
+- [W3C · Making Content Usable for People with Cognitive and Learning Disabilities](https://www.w3.org/TR/coga-usable/)
+- [W3C · Web Content Accessibility Guidelines 2.2](https://www.w3.org/TR/WCAG22/)
