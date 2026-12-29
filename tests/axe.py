@@ -26,11 +26,20 @@ with sync_playwright() as pw:
     k=issue+msg
     if k not in seen:
      print(' ',issue,target,msg[:310],flush=True);seen.add(k)
- for page in ['inicio','materias','materia/D08','aula/D08.M01','redacao','aula/D05.M01','texto/D05.M01','praticar','fontes','evolucao','erros']:
+ for page in ['inicio','materias','aula/D46.M01','aula/D34.M01','aula/D55.M01','materia/D08','aula/D08.M01','redacao','aula/D05.M01','texto/D05.M01','praticar','fontes','evolucao','erros']:
   go(page)
-  if page=='aula/D08.M01':
+  if page.startswith('aula/D'):
    p.evaluate("document.querySelectorAll('details').forEach(x=>x.open=true)")
   audit(page)
+ go('aula/D46.M01')
+ click('configure:D46.M01')
+ l('#trainForm [name=level]').select_option('7')
+ l('#trainForm button').click()
+ l('.option').first.wait_for()
+ audit('aplicação · L7')
+ l('.option').first.click()
+ click('check')
+ audit('aplicação · correção')
  click('settings')
  audit('settings')
  click('close')

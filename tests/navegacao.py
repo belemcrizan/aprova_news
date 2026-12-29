@@ -119,6 +119,67 @@ with sync_playwright() as pw:
      loc('#ready').check()
      assert loc('#results .row').count()>=4
 
+  go('praticar')
+  assert loc('#practiceSubject option').count()==59
+  loc('#practiceSubject').select_option('D46')
+  loc('a[href="#aula/D46.M01"]').first.click()
+  loc('#guide').wait_for()
+  assert loc('.unit').count()==5 and loc('.unit:visible').count()==1
+  loc('#warmup summary').click()
+  loc('.warmOption').first.press('Enter')
+  assert loc('.warmFeedback').inner_text()
+  click('part:2')
+  reload()
+  assert loc('#part-2').is_visible()
+  go('aula/D46.M02')
+  assert not loc('.unit').count()
+  go('aula/D46.M01')
+  click('exam:D46.M01')
+  click('startExam:D46.M01')
+  loc('.option').first.wait_for()
+  exam=state()['sessions']['exam']
+  assert len(exam['items'])==30 and any(q['family']=='D46.M01.C01' for q in exam['items'])
+  for i,q in enumerate(exam['items'][:24]):
+   loc('.option').nth(q['answer']).click()
+   click('next')
+   if i==12:reload()
+  click('confirmSubmit')
+  loc('[data-do^="finish:"]').click()
+  loc('.resultbig').wait_for()
+  assert 'aprovado' in loc('h1').inner_text()
+  reload()
+  assert len(state()['history'][-1]['layout'])==30
+  assert '80%' in loc('.resultbig').inner_text()
+  loc('.breakdown summary').click()
+  loc('.breakdown [data-do^="reviewPart:"]').first.click()
+  loc('#part-1').wait_for()
+  go('aula/D46.M02')
+  assert loc('.unit:visible').count()==1
+  click('settings')
+  with p.expect_download() as file:click('backup')
+  loc('#backupFile').set_input_files(file.value.path())
+  click('applyBackup')
+  reload()
+  go('aula/D46.M02')
+  assert loc('.unit:visible').count()==1
+  p.set_viewport_size({'width':320,'height':810})
+  go('aula/D46.M01')
+  click('configure:D46.M01')
+  loc('#trainForm [name=level]').select_option("7")
+  loc('#trainForm button').click()
+  loc('.option').first.wait_for()
+  assert p.evaluate('document.body.scrollWidth')<=320
+  for i in range(5):
+   loc('.option').first.click()
+   click('check')
+   assert loc('.callout .explanation').is_visible()
+   assert p.evaluate('document.body.scrollWidth')<=320
+   click('next')
+  loc('.resultbig').wait_for()
+  reload()
+  p.set_viewport_size({'width':1360,'height':840})
+  print("OK expansão · partes, bloqueio, 80%, retomada, backup compacto e L7 móvel",flush=True)
+
   go('aula/D02.M01')
   click('configure:D02.M01')
   loc('#trainForm [name=level]').select_option("7")

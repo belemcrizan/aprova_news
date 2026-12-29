@@ -168,6 +168,22 @@ export function assess(s){
  const result=score(s.items,s.answers,s.critical)
  if(!result.enough)throw Error('Prova sem itens válidos suficientes. Nenhuma reprovação foi registrada.')
  result.objectives=s.engineVersion===2&&s.module===pilot?checkPilot(s,plan):[]
+ if(s.items.some(q=>q.objectiveId?.startsWith(s.module+'.P'))){
+   const valid=s.items.filter(q=>!q.void)
+   if(plan.some((_,i)=>!valid.some(q=>q.level===i+1)))throw Error('Nível sem questão válida.')
+   result.objectives=Array.from({length:5},(_,i)=>{
+     const section=i+1
+     const part=valid.filter(q=>q.section===section&&q.objectiveId===s.module+'.P0'+section&&q.bank==='exam')
+     if(!part.length)throw Error('Faltam questões de uma parte da aula.')
+     return {title:part[0].skill,section,n:part.length,ok:part.filter(q=>q.answer===s.answers[q.id]).length}
+   })
+   const transfer=valid.filter(q=>q.objectiveId===s.module+'.C01'&&q.bank==='exam'&&q.level===3)
+   if(transfer.length===1){
+     const [q]=transfer
+     result.objectives.push({title:q.skill,section:null,n:1,ok:Number(q.answer===s.answers[q.id])})
+   }
+   if(result.objectives.reduce((sum,o)=>sum+o.n,0)!==valid.length)throw Error('Parte da aula inválida.')
+ }
  return result
 }
 function passedAt(state,id,school,legacy){
@@ -219,14 +235,19 @@ function buildSession(state,contents,id,mode,level,skill,seed,legacy){
  for(const [i,n] of size.entries())for(let j=0;j<n;j++){
    let item,other
    for(let retry=0;retry<(isPilot?256:90);retry++){
-     const ix=isPilot?layout[i][j]+4*retry:j+retry*n
-     const v=isPilot?(seed+items.length*127+Math.floor(retry/64)*431)%100000+1:(seed+Math.floor(retry/3)*431)%100000+1
-     const raw=group.make(i+1,ix,v)
+     const ix=group.expanded?j+5*retry:isPilot?layout[i][j]+4*retry:j+retry*n
+     const v=group.expanded?seed:isPilot?(seed+items.length*127+Math.floor(retry/64)*431)%100000+1:(seed+Math.floor(retry/3)*431)%100000+1
+     const special=group.transfer&&bank==='exam'&&i===2&&j===n-1&&retry===0
+     const raw=special?group.transfer:group.expanded?group.make(i+1,ix,v,bank,skill):group.make(i+1,ix,v)
      if(seen.has(raw.prompt)||exclude.has(raw.prompt))continue
      if(isPilot&&bankOf(raw.prompt)!==bank)continue
      const candidate={...makeItem(raw,format,((seed+items.length*911+retry)*7919)>>>0,legacy),id:sid+'-'+items.length,level:i+1,module:id,index:ix,seed:v}
      if(!legacy&&candidate.proposal&&listedValues.has(raw.skill)){
        candidate.context='Valores oferecidos — '+shuffle(raw.options,seed*3433+items.length*7171+retry).join(' · ')+'.'
+     }
+     if(group.expanded){
+       Object.assign(candidate,{bank,section:raw.section,objectiveId:raw.objectiveId,objective:raw.skill,family:raw.family})
+       if(raw.review)candidate.review=candidate.options.map(option=>raw.review[raw.options.indexOf(candidate.proposal??option)])
      }
      if(isPilot)Object.assign(candidate,{bank,...pilotMetadata(raw.skill)})
      if(skill&&raw.skill!==skill&&j===0){other=candidate;continue}

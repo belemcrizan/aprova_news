@@ -19,12 +19,12 @@ Para produzir uma cópia autônoma, use `npm run build` e abra `Aprova_Concursos
 ## Aprender no seu ritmo
 
 1. Em **Meu objetivo**, escolha a escolaridade do cargo e o formato das questões. O nome é opcional. Banca, esfera e instituição registram seu objetivo. Consulte o edital para conferir regras e pesos.
-2. Em **Matérias**, marque **Com aulas**. Escolha uma matéria, abra o primeiro módulo disponível e leia o objetivo. A indicação **Somente ementa** significa que o programa está disponível para consulta e a atividade ainda está em produção.
+2. Em **Matérias**, pesquise por nome ou assunto. **Com prova objetiva** filtra as matérias com questões de alternativas e julgamento. Expanda o primeiro módulo disponível e abra a aula.
 3. Use **Passo a passo e exemplo rápido**. Leia o exemplo curto e abra **Palavras desta aula** se um termo for novo. A pergunta de aquecimento não vale nota. Teste outras respostas e confira os comentários.
 4. Leia uma parte de cada vez ou use **Ver aula inteira**. Experimente a seção interativa em **Matemática → Numeração**. Digite 99, some 1 e confira o que acontece com as casas. Na reta numérica, observe quantos movimentos são necessários para ir de −3 a 5.
 5. Comece com um treino de cinco questões. Selecione uma faixa de dificuldade e consulte a descrição do que ela exige. Pode usar dica, rascunho e leitura em voz alta. Em Português, use **Soletrar opções** quando duas grafias parecerem iguais ao ouvido.
 6. Quando se sentir pronto, faça a prova. Pode pausar e voltar depois. Marque uma questão para revê-la antes da entrega. As respostas e a correção aparecem após a confirmação. Não há cronômetro obrigatório.
-7. Entre em **Minha evolução** para ver o desempenho, a última dificuldade e os resultados por módulo e nível. Abra o **Caderno de erros** para revisar cada resposta, anotar dúvidas e tentar novamente. Na prova atual de Numeração, erros podem levar diretamente à parte relevante da aula.
+7. Entre em **Minha evolução** para ver o desempenho, a última dificuldade e os resultados por módulo e nível. Abra o **Caderno de erros** para revisar cada resposta, anotar dúvidas e tentar novamente. Nas 350 aulas novas e em Numeração, erros podem levar diretamente à parte relevante da aula.
 
 ## Como avançar
 
@@ -50,20 +50,17 @@ O corretor local usa padrões de texto. Ele pode falhar diante de paráfrases, a
 
 ## Cobertura atual
 
-O [inventário por módulo](docs/COBERTURA.md) acompanha a [matriz curricular](data/MASTER_CURRICULUM_CONCURSOS_BRASIL.md). Há 364 módulos catalogados e 14 com atividades. Os 350 restantes têm ementas. Cada aula ativa inclui um guia de entrada, três passos, vocabulário, exemplo e pergunta opcional. Os 14 exemplos de entrada complementam os 61 exemplos do conteúdo principal.
+O [inventário por módulo](docs/COBERTURA.md) acompanha a [matriz curricular](data/MASTER_CURRICULUM_CONCURSOS_BRASIL.md). A versão 0.3.0 permite estudar **364 de 364 módulos**, em 60 disciplinas. São 359 módulos com prova objetiva e cinco oficinas discursivas. Há 1.811 exemplos resolvidos nas partes principais.
 
-| Área | Módulos disponíveis | Atividade |
-| --- | --- | --- |
-| Língua Portuguesa | D01.M01 a D01.M03 | Treino e prova |
-| Interpretação e compreensão textual | D02.M01 e D02.M02 | Treino e prova |
-| Redação, dissertação e discursivas | D05.M01 a D05.M05 | Proposta, rubrica e reescrita |
-| Matemática fundamental | D08.M01 a D08.M04 | Treino e prova, com piloto por objetivos em Numeração |
+Cada uma das 350 aulas novas tem cinco partes com explicação, caso, resolução e análise de erro típico. O aquecimento com três alternativas não vale nota. Em **Questões**, escolha uma das 59 matérias objetivas. Para praticar a escrita, use a oficina.
+
+**Como interpretar as provas novas**. Um caso autoral de aplicação por módulo é reservado à prova. Os demais itens combinam as cinco situações, regras e erros estudados. As formas alternam os enunciados em relação à tentativa imediatamente anterior. A mesma situação pode retornar com outra pergunta. O resultado orienta o estudo individual. Há revisão editorial, ampliação dos bancos independentes e calibração de dificuldade pendentes. Veja [o estado por módulo](docs/COBERTURA.csv) e [o guia de autoria](content/README.md).
 
 O catálogo reúne 32 perfis iniciais de organizadoras e comissões, além de 28 referências. A aplicação não reproduz automaticamente todos os editais. A equivalência editorial de cada questão às provas reais exige curadoria. O uso pedagógico individual não oferece certificação oficial. Os gabaritos ficam no próprio aplicativo offline.
 
 ## Dados e cópias de segurança
 
-As preferências, tentativas, anotações e respostas ficam no armazenamento deste navegador. O arquivo aberto do disco e o servidor local usam espaços separados. O navegador pode limitar a persistência de arquivos locais ou apagar dados de navegação privada.
+As preferências, tentativas, anotações e respostas ficam no armazenamento deste navegador. As tentativas concluídas dos novos módulos usam formato compacto. Ao restaurar, o aplicativo reconstrói os itens na ordem do histórico e compara versão, composição e gabarito. O arquivo aberto do disco e o servidor local usam espaços separados. O navegador pode limitar a persistência de arquivos locais ou apagar dados de navegação privada.
 
 Em **Leitura e preferências → Dados locais**, use **Exportar** antes de trocar o endereço, o perfil do navegador ou o arquivo. Guarde a cópia JSON em local privado. Use **Restaurar** no destino e confira o resumo antes de substituir o histórico. Exporte a sessão atual primeiro. A exclusão local exige confirmação. Não compartilhe backups ou redações no repositório.
 
@@ -95,6 +92,8 @@ Consulte [o registro da versão](docs/EXECUCAO.md) e [o roteiro de acessibilidad
 | `src/app.js` e folhas de estilo | Fluxo de estudo, telas e preferências |
 | `src/support.js` e `src/guides.js` | Leitura, soletração, orientação inicial e aquecimento |
 | `src/numbers.js` | Quadro de valor posicional e reta numérica |
+| `content/` e `scripts/compile.mjs` | Aulas, estudos de caso e validação das fontes editoriais |
+| `src/expansion.js` e `src/progress.js` | Operações de treino, avaliação e histórico compacto |
 | `src/engine.js` | Progressão, correção, retomada, revisão e regras do piloto |
 | `src/math.js`, `src/portuguese.js` e `src/reading.js` | Conteúdo principal e geradores objetivos |
 | `src/writing.js` | Oficina de escrita |

@@ -1,6 +1,8 @@
-// Gera apenas docs/COBERTURA.md. Execute o catálogo antes, se a matriz tiver mudado.
+// Gera o inventário Markdown e CSV. Execute o catálogo antes, se a matriz tiver mudado.
 import assert from 'node:assert/strict'
 import {existsSync, readFileSync, writeFileSync} from 'node:fs'
+import {courseData} from '../src/courseData.js'
+import {materialize} from '../src/expansion.js'
 import {catalog} from '../src/catalog.js'
 import {portuguese} from '../src/portuguese.js'
 import {math} from '../src/math.js'
@@ -11,7 +13,7 @@ const at = path => new URL('../' + path, import.meta.url)
 const read = path => readFileSync(at(path), 'utf8')
 const checkOnly = process.argv.includes('--check')
 const output = at('docs/COBERTURA.md')
-const sources = {portuguese, math}
+const sources = {portuguese, math, expanded:materialize(courseData)}
 const readingUrl = at('src/reading.js')
 const {axes, disciplines, modules} = catalog
 const unique = rows => new Set(rows.map(row => row.id)).size === rows.length
@@ -131,9 +133,24 @@ if(old){
   manual=old.slice(old.indexOf(start)+start.length,old.indexOf(end))
 }
 
+const fileNames=Object.fromEntries(Object.entries(courseData).map(([id,row])=>[id,row.source]))
+const lessonLink=m=>m.name==='expanded'?`[${fileNames[m.id]}](../content/${fileNames[m.id]})`:`[${m.name}.js](../src/${m.name}.js)`
+const csvField=x=>'"'+String(x).replaceAll('"','""')+'"'
+const csv=[
+ ['modulo','assunto','registros_curriculares','arquivo','partes','exemplos','atividade','casos_exclusivos','origem_caso','estado','revisao_independente','mapa_integral'],
+ ...records.map(m=>[m.id,m.title,m.topics.map(t=>t.id).join(' '),fileNames[m.id]||m.name+'.js',
+   m.sections,m.examples,m.kind,Number(!!courseData[m.id]?.transfer),courseData[m.id]?.caseSource||'',
+   m.hasLesson?'pilot_available':'catalogued','blocked_review','pendente'])
+].map(row=>row.map(csvField).join(',')).join('\n')+'\n'
+const csvPath=at('docs/COBERTURA.csv')
+if(checkOnly)assert.ok(existsSync(csvPath)&&readFileSync(csvPath,'utf8')===csv,'Inventário CSV desatualizado.')
+else writeFileSync(csvPath,csv)
+const newCount=Object.keys(courseData).length
+const exclusive=Object.values(courseData).filter(row=>row.transfer).length
 write('# Cobertura editorial do Aprova Concursos','',
-  `A versão local reúne **${nl} módulos com aula** entre ${n} módulos do catálogo. Há ${ne} exemplos resolvidos nas aulas, ${no} módulos com atividade objetiva e ${nw} com proposta discursiva. Os **${nc} módulos somente com ementa** ainda precisam de material didático.`,'',
+  `A versão local reúne **${nl} módulos com aula** entre ${n} módulos do catálogo. Há ${ne} exemplos resolvidos nas aulas, ${no} módulos com atividade objetiva e ${nw} com proposta discursiva. Restam **${nc} módulos somente com ementa**.`,'',
   `O inventário acompanha os ${axes.length} eixos e as ${disciplines.length} disciplinas da [matriz curricular](../data/MASTER_CURRICULUM_CONCURSOS_BRASIL.md), versão ${catalog.version}. Seus ${nt} registros de subtópicos descrevem o programa. Um registro pode reunir várias habilidades. Os números abaixo indicam o que foi localizado nos arquivos do projeto. A cobertura pedagógica de cada subtópico permanece por verificar.`,'',
+  `O incremento inclui ${newCount} aulas em estado de piloto com ${exclusive} casos reservados à prova. O [CSV por módulo](COBERTURA.csv) indica os arquivos de autoria e os registros curriculares associados ao módulo. O [registro de execução](EXECUCAO.md) explicita as pendências. As recombinações dos casos não contam como novas questões editoriais independentes.`,'',
   '## Como usar o inventário','',
   '- **Aula** exige objetivo e pelo menos uma seção com título e explicação. A coluna de exemplos conta seções que contêm um problema e sua solução. O texto-modelo da oficina fica fora dessa contagem.',
   `- **Objetiva** indica que o gerador produziu dois itens por nível em ${levels.length} níveis e o motor aceitou a estrutura das alternativas no formato de cinco opções. Treino e prova usam o mesmo gerador. A amostra não certifica o gabarito ou a dificuldade.`,
@@ -147,7 +164,7 @@ for(const a of axes) write(join([`${a.id} — ${a.title}`,...stats(byAxis(a).fla
 write(join(['**Total**',...tally]),'','## Materiais disponíveis para revisão','',
   join(['Módulo','Aula','Arquivo-fonte','Seções','Exemplos','Atividade']),
   '| --- | --- | --- | ---: | ---: | --- |')
-for (const m of records.filter(m=>m.hasLesson)) write(join([m.id,m.title,`[${m.name}.js](../src/${m.name}.js)`,m.sections,m.examples,m.kind]))
+for (const m of records.filter(m=>m.hasLesson)) write(join([m.id,m.title,lessonLink(m),m.sections,m.examples,m.kind]))
 if(prose.length) {
   write('','### Oficina de escrita','')
   for(const m of prose) {
@@ -169,7 +186,7 @@ if(nc) write(`- **Produzir aulas e atividades.** As ${nc} ementas sem aula reún
 if(partial.length) write(`- **Dar continuidade às disciplinas iniciadas.** Próximas aulas por sequência — ${partial.map(d=>{const m=byDiscipline(d).find(x=>x.status==='Ementa');return `${m.id} — ${m.title}`}).join(' • ')}.`)
 write(`- **Revisar cada objetivo.** Os ${nl} módulos com aula correspondem a ${countSource(records.filter(m=>m.hasLesson))} registros de subtópicos no catálogo. Desdobre cada registro em objetivos e vincule a cada objetivo uma explicação, um exemplo resolvido, um exercício de treino e uma questão independente de prova. Só então registre a revisão editorial.`)
 const untagged=objective.filter(m=>!m.tagged)
-if(untagged.length) write(`- **Vincular os itens ao currículo.** Em ${ids(untagged)}, a amostra incluiu itens sem identificador de subtópico válido do próprio módulo. Confira o vínculo no gerador e sua preservação nas tentativas.`)
+if(untagged.length) write(`- **Vincular os itens ao currículo.** Em ${untagged.length} módulos, a amostra incluiu itens sem identificador de subtópico válido do próprio módulo. Confira o vínculo no gerador e sua preservação nas tentativas.`)
 if(no) {
   const ncq = sum(objective,m=>m.critical)
   write(`- **Revisar as provas.** ${ncq ? `Há listas de competências críticas em ${ncq} dos ${no} módulos com questões objetivas.` : `Os ${no} módulos com questões objetivas ainda não identificam competências críticas no material.`} Defina quais competências exigem corte próprio e confira a quantidade de itens por competência em cada escolaridade. Audite duas formas independentes de cada prova, as justificativas e os distratores.`)

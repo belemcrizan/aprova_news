@@ -34,6 +34,13 @@ Convidar estudantes com diferentes preferências, experiências de escolarizaç�
 
 Registre se cada tarefa foi concluída com autonomia, com ajuda ou se foi interrompida. Anote a ação que gerou dúvida e a melhoria sugerida. Evite usar velocidade de leitura como medida isolada de aprendizagem. Valide as mudanças com as pessoas que encontraram cada dificuldade.
 
+## Ampliação para 350 aulas novas
+
+- Abra **Questões**, selecione uma das 59 matérias objetivas com o teclado e confira se o foco continua no seletor. A oficina escrita tem um link separado.
+- Abra a aula D46.M01. Experimente o aquecimento com Enter, avance até a segunda parte e recarregue. A leitura deve voltar à parte escolhida. Use “Onde posso me confundir?” e confira se a afirmação incorreta é identificada em texto.
+- Na tela de 320 pixels, resolva o nível 7. As proposições devem ficar separadas em linhas e as opções devem quebrar sem rolagem horizontal. A correção indica a primeira divergência da sequência. O botão de revisão leva ao trecho correspondente.
+- Em uma prova de 30 questões, confira 23 e 24 acertos em tentativas consecutivas. Verifique o bloqueio, a liberação e o histórico depois de exportar e restaurar a cópia. Teste também o anúncio de uma atualização por voz e a navegação por teclado do mapa da prova.
+
 ## O que ainda exige validação
 
 - Verificar a experiência com NVDA, VoiceOver e TalkBack, em especial o mapa da prova, avisos de correção e as atualizações da reta numérica.

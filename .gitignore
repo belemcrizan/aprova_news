@@ -14,3 +14,4 @@ Thumbs.db
 /docs/MASTER_PROMPT*.md
 *.zip
 *.bak
+/src/courseData.js
