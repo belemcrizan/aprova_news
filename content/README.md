@@ -43,3 +43,24 @@ Essas faixas descrevem operações e carga de comparação. É preciso medir dif
 3. Faça o percurso de teclado, voz e zoom de [acessibilidade](../docs/ACESSIBILIDADE.md). Confirme também o fluxo de exportar, recarregar, importar e retomar.
 4. Preserve o contrato das tentativas antigas. Ao alterar os campos, a ordem das opções, as fontes de uma questão ou o gerador, mantenha a edição anterior para reconstituição ou ofereça migração validada. A versão compacta atual referencia o conteúdo da edição 0.3.0.
 5. Não promova uma aula a publicação editorial apenas porque compilou. Registre no inventário a revisão de objetivos, fontes, independência dos itens e acessibilidade. A versão atual mantém a sinalização de piloto.
+
+## Aprofundamentos e banco de simulados
+
+A pasta `trilhas/` usa UTF-8 e uma linha por registro. O separador é `|`. Não use esse caractere dentro de um campo. Os arquivos de texto seguem a ordem abaixo.
+
+```text
+id do subtópico|objetivo|explicação|caso 1|solução 1|caso 2|solução 2|enunciado|correta|distrator 1|distrator 2|distrator 3|distrator 4|resolução|nível
+```
+
+Os arquivos `.extra` acrescentam problemas aos registros existentes.
+
+```text
+id do subtópico|enunciado|correta|distrator 1|distrator 2|distrator 3|distrator 4|resolução|nível
+```
+
+- O ID inicial é `.Q1`. Nesta edição, cada problema adicional recebe o sufixo `.X` seguido pelo nível. Ao ampliar para mais de um extra do mesmo nível no mesmo registro, crie um ID explícito e preserve os anteriores.
+- A família inicial coincide com o registro. Uma mesma questão em outra ordem, outro formato ou outra banca continua a ser o mesmo item. Registre uma alteração de gabarito ou conteúdo como nova revisão, com estratégia de leitura das tentativas antigas.
+- A explicação precisa fazer sentido com cinco, quatro ou duas opções. Evite mencionar a posição na lista. No julgamento pode aparecer apenas um dos distratores como proposta. Informe a norma, o recorte temporal, as unidades e os pressupostos indispensáveis no próprio enunciado.
+- O primeiro exercício associa uma solução ao caso correspondente. Os casos precisam tratar de situações suficientemente diferentes para distinguir as respostas. A segunda resolução deve explicar os passos para quem tenta resolver sozinho.
+- O compilador valida os campos, o vínculo com a matriz, os IDs, a distinção entre alternativas, a presença das referências de formato e os enunciados repetidos. A distinção de maiúsculas e minúsculas é preservada nas alternativas, pois há exercícios de ortografia.
+- Gere os índices com `npm run coverage`. Confira as alterações em `docs/SUBTOPICOS.csv`, `docs/COBERTURA.csv` e `docs/BANCAS.md`. Execute os testes e o empacotamento descritos no [README](../README.md). A revisão de conteúdo continua necessária.

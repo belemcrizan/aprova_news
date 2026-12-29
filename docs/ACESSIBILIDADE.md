@@ -53,3 +53,11 @@ Registre se cada tarefa foi concluída com autonomia, com ajuda ou se foi interr
 
 - [W3C · Making Content Usable for People with Cognitive and Learning Disabilities](https://www.w3.org/TR/coga-usable/)
 - [W3C · Web Content Accessibility Guidelines 2.2](https://www.w3.org/TR/WCAG22/)
+
+## Aprofundamentos e simulados da versão 0.4.0
+
+A aula mantém o modo por partes. O botão de aprofundamento move o foco para a lista de assuntos. Cada registro tem título descritivo, estimativa de tempo sem limite, leitura do conteúdo visível, identificação de um caso e uma segunda solução que pode ser aberta no momento escolhido. As preferências de leitura integral também abrem as resoluções. As anotações são locais.
+
+Nas atividades de leitura, experimente a primeira escolha, peça uma pista e mude a resposta usando apenas o teclado. Nos cálculos, teste a vírgula decimal, o separador de milhar, mais de duas casas, a marcação de campo inválido e o retorno ao exemplo. No simulado, confira a pergunta lida em voz alta, a soletração, os estados em branco e respondido, a tela de confirmação e a leitura das correções abertas. Verifique também o foco após pausar ou retornar.
+
+`tests/aprofundamento.py` percorre as novas telas com dados sintéticos e os controles das três atividades, incluindo larguras de 320, 390, 768 e 1.280 pixels com preferências de fonte, espaçamento, alto contraste, modo escuro, foco e ampliação a 200%. O teste de interface usa aprovação real no motor local antes de abrir as aulas posteriores. `tests/axe.py` amplia a inspeção automática. Esses ensaios não reproduzem a experiência completa de quem usa leitores de tela, linha braille ou outras tecnologias assistivas. O roteiro com participantes permanece em aberto.

@@ -1,3 +1,9 @@
+import {studyUI} from './study.js'
+import {createCalibration} from './calibration.js'
+import {blueprints} from './blueprints.js'
+import {depthData,depthItems} from './depthData.js'
+import {proportionLab,bindProportion} from './proportion.js'
+import {textLab,bindTextLab} from './textlab.js'
 import {sizes,readingPreferences,applyReading,readingForm,previewReading,starterGuide,explainChoice,localReader,spell,difficultyHelp,recoverySummary} from './support.js'
 import {guides} from './guides.js'
 import {numberLab,bindNumbers} from './numbers.js'
@@ -12,7 +18,7 @@ import {reading} from './reading.js'
 import {math} from './math.js'
 import {portuguese} from './portuguese.js'
 import {writing,writingLessons,review} from './writing.js'
-import {levels,plans,formats,fresh,uid,day,previous,attempts,reviewPlan,passed,unlocked,assess,score,submit,createSession,replaySession} from './engine.js'
+import {shuffle,levels,plans,formats,fresh,uid,day,previous,attempts,reviewPlan,passed,unlocked,assess,score,submit,createSession,replaySession} from './engine.js'
 
 const $=q=>document.querySelector(q)
 const root=$('#app'),modal=$('#modal'),storageKey='aprova.news.estudos.v1'
@@ -52,6 +58,9 @@ function notify(message){
 }
 const boardLabel=()=>state.profile.board==='Outra banca'&&state.profile.custom?.trim()?state.profile.custom.trim():state.profile.board
 const reader=localReader(notify,icon)
+const calibration=createCalibration(catalog,blueprints,depthItems,plans,shuffle)
+const study=studyUI({calibration,depthData,catalog,blueprints,byId,subjects,levels,difficultyHelp,
+ esc,back,link,button,row,badge,title,icon,dt,pct,readingList,openable,shuffle,getState:()=>state,save,go,pop,render,notify})
 let partToFocus=0
 function validData(x){
  const cleanId=id=>typeof id==='string'&&/^[a-z0-9-]{8,80}$/i.test(id)
@@ -104,6 +113,7 @@ function validData(x){
   e.score=check.score;e.pending=check.needsReview
   test.essays.push(e)
  }
+ study.validate(x)
  return x
 }
 try{stored=localStorage.getItem(storageKey)||'';if(stored)state=validData(JSON.parse(stored))}catch{blocked=true}
@@ -123,11 +133,11 @@ function pop(heading,body){
  modal.innerHTML=`<div class="spread"><h2 id="modalTitle">${esc(heading)}</h2>${close()}</div>${body}`
  modal.setAttribute('aria-labelledby','modalTitle');modal.showModal()
 }
-const pages=[['inicio','House','Início'],['materias','LibraryBig','Matérias'],['praticar','ListChecks','Questões'],['redacao','NotebookPen','Discursivas'],['evolucao','TrendingUp','Minha evolução'],['erros','BookMarked','Caderno de erros'],['fontes','FileText','Editais e fontes']]
+const pages=[['inicio','House','Início'],['materias','LibraryBig','Matérias'],['praticar','ListChecks','Questões'],['redacao','NotebookPen','Discursivas'],['simulados','Target','Simulados'],['evolucao','TrendingUp','Minha evolução'],['erros','BookMarked','Caderno de erros'],['fontes','FileText','Editais e fontes']]
 function nav(page){
- const active=({aula:'materias',materia:'materias',prova:'praticar',treino:'praticar',resultado:'evolucao',texto:'redacao'})[page]||page
+ const active=({topico:'materias',simulado:'simulados',balanco:'simulados',aula:'materias',materia:'materias',prova:'praticar',treino:'praticar',resultado:'evolucao',texto:'redacao'})[page]||page
  return `<div class="brand">${link('inicio','<span class="mark">'+icon('BookOpenCheck',25)+'</span>Aprova','logo')}<small>CONCURSOS</small></div>
- <nav>${pages.map(([url,ic,name],i)=>`${i===0?'<small>ESTUDOS</small>':i===4?'<small>ACOMPANHAMENTO</small>':''}<a href="#${url}" ${active===url?'aria-current="page"':''}>${icon(ic)}${name}${i===5&&rows.some(r=>!r.correct)?'<em>'+(rows.filter(r=>!r.correct).length>99?'99+':rows.filter(r=>!r.correct).length)+'</em>':''}</a>`).join('')}</nav>
+ <nav>${pages.map(([url,ic,name],i)=>`${i===0?'<small>ESTUDOS</small>':url==='evolucao'?'<small>ACOMPANHAMENTO</small>':''}<a href="#${url}" ${active===url?'aria-current="page"':''}>${icon(ic)}${name}${url==='erros'&&rows.some(r=>!r.correct)?'<em>'+(rows.filter(r=>!r.correct).length>99?'99+':rows.filter(r=>!r.correct).length)+'</em>':''}</a>`).join('')}</nav>
  <div class="sidefoot">${button('settings',icon('Settings2')+'Preferências','navbtn')}${button('profile',row('<span class="avatar">'+(esc(state.profile.name[0]?.toUpperCase())||icon('UserRound'))+'</span>',state.profile.name||'Meu perfil','Nível '+state.profile.school.toLowerCase(),icon('ChevronRight',17)),'profile')}</div>`
 }
 function activity(){
@@ -231,6 +241,7 @@ function lesson(id){
  `<div class="reading lesson">
  <article class="card prose" id="listen">
    <p class="lead">${esc(g?.goal||l.objective)}</p>
+   ${button('depthJump',icon('BookOpen',17)+(m.topics.length===1?'Ver aprofundamento':'Ver '+m.topics.length+' aprofundamentos'),'inline')}
    ${g?`<details id="guide" ${part===1&&!whole?'open':''}><summary>Passo a passo e exemplo rápido</summary>${starterGuide(g,esc,button)}</details>`:''}
    <div class="sectionNav">${index}${button('whole',whole?'Uma parte por vez':'Ver aula inteira','inline')}</div>
    ${l.sections.map((x,i)=>`<section class="unit" id="part-${i+1}" ${!whole&&part!==i+1?'hidden':''}>
@@ -244,7 +255,8 @@ function lesson(id){
     <small role="status">Parte ${part} de ${total}</small>
     ${part<total?button('part:'+(part+1),'Próxima parte '+icon('ArrowRight',16)):button('part:1','Voltar ao início','btn ghost')}
    </div>`:''}
-   ${id==='D08.M01'?numberLab():''}
+   ${id==='D08.M01'?numberLab():id==='D08.M07'?proportionLab():textLab(id)}
+   ${study.links(m)}
    ${whole||part===total?`<div class="callout amber"><b>${icon('Lightbulb')} Atenção na prova</b><p>${esc(l.trap)}</p></div>
    <h2>Agora é sua vez</h2><p>${task?'Faça uma primeira versão. Você poderá reescrever depois.':'Comece pelo treino para receber dicas. Quando se sentir pronto, faça a prova. Você pode pausar e retornar.'}</p>
    <div class="actions">${actions}</div>`:''}
@@ -289,7 +301,8 @@ function readSection(q,trigger){
  }else if($('.lesson')){
    text=Array.from(document.querySelectorAll('.lesson .lead,.guide li,.guide details[open] p,.guide details[open] dl,.unit:not([hidden]),.lesson .callout'))
     .filter(el=>el.getClientRects().length).map(el=>el.innerText).join('\n')
- }else if($('#essayPrompt'))text=$('#essayPrompt').innerText
+ }else if($('#depthListen'))text=$('#depthListen').innerText
+ else if($('#essayPrompt'))text=$('#essayPrompt').innerText
  else if($('#essayReview'))text=$('#essayReview').innerText
  reader.play(trigger,text,state.profile.rate||1)
 }
@@ -328,6 +341,7 @@ function practice(){
  const selected=practiceSubject||byId[state.last]?.discipline||'D01'
  const choices=catalog.disciplines.filter(d=>listModules(d.id).some(m=>content[m.id]))
  return title('Questões','Escolha uma aula para praticar ou fazer a prova de passagem.',button('profile',icon('Settings2',17)+'Formato','btn ghost'))+
+ link('simulados',row(badge('Target'),'Simulados por banca','Dificuldade ajustável e correção comentada'),'card row continuation')+
  Object.values(state.sessions).map(s=>link(s.mode==='exam'?'prova':'treino',row(badge('Play'),'Retomar '+(s.mode==='exam'?'prova':'treino'),byId[s.module].title),'card row continuation')).join('')+
  `<div class="card prose"><label>Matéria do treino
  <select id="practiceSubject">${choices.map(d=>`<option value="${d.id}" ${selected===d.id?'selected':''}>${d.id} · ${esc(d.title)}</option>`).join('')}</select></label>
@@ -452,6 +466,7 @@ function evolution(){
  const labels=[['Acertos',pct(good,all),good+' de '+all],['Sem dica',rows.filter(r=>r.correct&&!r.help).length,'acertos independentes de dica'],['Provas',exams.length,exams.filter(s=>assess(s).pass).length+' aprovações']]
  return title('Minha evolução','Resultados deste dispositivo, desde o início.',link('erros',icon('BookMarked',18)+'Caderno de erros','btn ghost'))+
  `<section class="cards">${labels.map(([l,v,sub])=>`<div class="card kpi"><small>${l}</small><strong>${v}</strong><small>${sub}</small></div>`).join('')}</section>
+ ${study.tracking()}
  ${all<5?'<p class="muted">Ainda há poucos dados para estimar tendências.</p>':''}
  ${!all?empty('TrendingUp','Sua evolução começa no treino','Responda às primeiras questões para descobrir o que revisar.',link('praticar','Escolher treino')):`<section class="block"><h2>Desempenho por módulo</h2><div class="card rows">${groups.map(id=>{
  const group=rows.filter(x=>x.s.module===id),ok=group.filter(x=>x.correct).length
@@ -471,7 +486,7 @@ function evolution(){
 function notebook(){
  const mistakes=rows.filter(r=>!r.correct)
  const tags=[...new Set(mistakes.map(r=>r.s.module))]
- return title('Caderno de erros','Reveja a resposta, entenda o motivo e treine outra questão.')+(!mistakes.length?empty('BookMarked','Sem erros registrados','Suas respostas incorretas e em branco aparecerão aqui após a correção.',link('praticar','Ir para questões')):`
+ return title('Caderno de erros','Reveja a resposta, entenda o motivo e treine outra questão.')+study.tracking(true)+(!mistakes.length?empty('BookMarked','Sem erros em treinos e provas de passagem','Suas respostas incorretas e em branco aparecerão aqui após a correção.',link('praticar','Ir para questões')):`
  ${due.length?`<div class="card rows"><div class="metric">${cardhead('Revisões programadas','<small>'+due.length+' habilidades</small>')}</div>${due.slice(0,4).map(r=>button('retry:'+r.s.id+':'+r.s.items.indexOf(r.q),row(badge('History','jade'),r.q.skill,day(r.due)<=day()?'Revisar hoje':'Próxima revisão · '+dt(r.due)),'row')).join('')}</div>`:''}
  <section class="block">${cardhead(mistakes.length+' registros',`<select id="errFilter" aria-label="Filtrar erros"><option value="">Todos os módulos</option>${tags.map(t=>'<option value="'+t+'">'+esc(byId[t].title)+'</option>').join('')}</select>`)}
  <div class="card rows">${mistakes.map(({q,s,choice,when})=>`<details class="module" data-module="${s.module}"><summary class="row">${row(badge('Lightbulb','orange'),q.skill,dt(when)+' · '+byId[s.module].title+' · L'+q.level+(choice==null?' · Em branco':''),icon('ChevronDown'))}</summary>
@@ -532,6 +547,10 @@ function render(keep=false){
    body=lesson(id)
   } else body=discipline(subjects[m.discipline])
  }
+ else if(view==='topico'&&Object.hasOwn(depthData,id))body=openable(id.slice(0,7))?study.topic(id):discipline(subjects[id.slice(0,3)])
+ else if(view==='simulados')body=study.hub(Object.hasOwn(depthData,id)&&openable(id.slice(0,7))?id:'')
+ else if(view==='simulado')body=study.running()
+ else if(view==='balanco'&&/^\d+$/.test(id))body=study.result(id)
  else if(view==='praticar')body=practice()
  else if(['prova','treino'].includes(view))body=session()?question(session()):practice()
  else if(view==='resultado'){const s=state.history.find(h=>h.id===id);body=s?result(s):evolution()}
@@ -552,6 +571,9 @@ function render(keep=false){
  ${body}<footer>${button('tour',icon('CircleHelp',16)+'Como estudar','inline')}<br>Estudo individual · Dados neste dispositivo</footer></main></div>`
  landscape($('#scene'))
  bindNumbers(root)
+ bindProportion(root)
+ bindTextLab(root)
+ study.bind()
  document.title=($('#main h1')?.textContent||'Estudos')+' · Aprova'
  if(!keep){
    window.scrollTo(0,0)
@@ -569,7 +591,9 @@ let candidate,restoreAction=''
 function act(action,trigger){
  const [key,id,idx]=action.split(':'),s=session(),q=s?.items[s.pos]
  const next=()=>{save();render()}
+ if(key.startsWith('mock')||key==='spellMock')return study.action(key,id,item=>reader.play(trigger,item.proposal?spell(item.proposal):item.options.map((x,i)=>'Opção '+String.fromCharCode(65+i)+'. '+spell(x)).join('\n'),state.profile.rate||1))
  switch(key){
+ case 'depthJump':$('.depthList h2')?.focus();break
  case 'focus':state.profile.focusMode=!state.profile.focusMode;save();restoreAction='focus';render(true);notify(state.profile.focusMode?'Modo foco ativado. Use o menu no topo para navegar.':'Modo foco desativado.');break
  case 'whole':state.profile.wholeLesson=!state.profile.wholeLesson;save();restoreAction='whole';render(true);focusPart(state.readingAt?.[route()[1]]||1);break
  case 'part':movePart(route()[1],Number(id));break
@@ -640,6 +664,7 @@ document.addEventListener('submit',e=>{
  e.preventDefault()
  const f=e.target, val=Object.fromEntries(new FormData(f))
  try{
+ if(f.id==='mockForm'){study.begin(f);return}
  if(f.id==='trainForm'){start(f.dataset.id,'practice',Number(val.level),'',val.format);return}
  if(f.id==='profile'){
   if(val.board==='Outra banca'&&!val.custom.trim()){const input=f.elements.custom;input.required=true;input.value='';input.reportValidity();return}
@@ -660,6 +685,7 @@ document.addEventListener('input',e=>{
 })
 document.addEventListener('change',async e=>{
  const el=e.target
+ study.change(el)
  if(el.name==='level'&&$('#levelInfo'))$('#levelInfo').textContent=difficultyHelp[Number(el.value)-1]
  if(el.id==='practiceSubject'){
    practiceSubject=el.value

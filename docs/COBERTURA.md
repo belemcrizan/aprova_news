@@ -2,6 +2,20 @@
 
 A versão local reúne **364 módulos com aula** entre 364 módulos do catálogo. Há 1811 exemplos resolvidos nas aulas, 359 módulos com atividade objetiva e 5 com proposta discursiva. Restam **0 módulos somente com ementa**.
 
+Há **594 aprofundamentos** com **1188 exemplos adicionais**. O total com as seções principais é **2999 exemplos**. Os 690 itens do simulado têm enunciados próprios. Mudar a ordem ou o formato em uma das [32 bancas](BANCAS.md) não aumenta a contagem. Consulte [o mapa por subtópico](SUBTOPICOS.csv) e [os critérios de revisão](REVISAO.md).
+
+## Distribuição editorial do simulado
+
+| Nível | Demanda planejada | Itens |
+| --- | --- | ---: |
+| L1 | Fundacional | 43 |
+| L2 | Básico | 105 |
+| L3 | Intermediário | 210 |
+| L4 | Avançado | 192 |
+| L5 | Difícil | 65 |
+| L6 | Especialista | 42 |
+| L7 | Extremo | 33 |
+
 O inventário acompanha os 10 eixos e as 60 disciplinas da [matriz curricular](../data/MASTER_CURRICULUM_CONCURSOS_BRASIL.md), versão 1.0.0. Seus 594 registros de subtópicos descrevem o programa. Um registro pode reunir várias habilidades. Os números abaixo indicam o que foi localizado nos arquivos do projeto. A cobertura pedagógica de cada subtópico permanece por verificar.
 
 O incremento inclui 350 aulas em estado de piloto com 350 casos reservados à prova. O [CSV por módulo](COBERTURA.csv) indica os arquivos de autoria e os registros curriculares associados ao módulo. O [registro de execução](EXECUCAO.md) explicita as pendências. As recombinações dos casos não contam como novas questões editoriais independentes.
@@ -409,7 +423,7 @@ O incremento inclui 350 aulas em estado de piloto com 350 casos reservados à pr
 
 ## Pendências para o autor
 
-- **Revisar cada objetivo.** Os 364 módulos com aula correspondem a 594 registros de subtópicos no catálogo. Desdobre cada registro em objetivos e vincule a cada objetivo uma explicação, um exemplo resolvido, um exercício de treino e uma questão independente de prova. Só então registre a revisão editorial.
+- **Revisar cada objetivo.** Os 364 módulos com aula correspondem a 594 registros de subtópicos no catálogo. Cada registro tem um foco novo. Confira conceitos ainda agrupados e distribua-os entre objetivos adicionais com exercícios e provas independentes. Só então registre a revisão editorial.
 - **Vincular os itens ao currículo.** Em 355 módulos, a amostra incluiu itens sem identificador de subtópico válido do próprio módulo. Confira o vínculo no gerador e sua preservação nas tentativas.
 - **Revisar as provas.** Os 359 módulos com questões objetivas ainda não identificam competências críticas no material. Defina quais competências exigem corte próprio e confira a quantidade de itens por competência em cada escolaridade. Audite duas formas independentes de cada prova, as justificativas e os distratores.
 - **Revisar as discursivas.** Confronte as 5 propostas com exemplos de textos completos, incompletos e com paráfrases. Registre divergências entre a rubrica aplicada por uma pessoa e a estimativa automática.

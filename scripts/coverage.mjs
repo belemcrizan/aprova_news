@@ -1,6 +1,8 @@
 // Gera o inventário Markdown e CSV. Execute o catálogo antes, se a matriz tiver mudado.
 import assert from 'node:assert/strict'
 import {existsSync, readFileSync, writeFileSync} from 'node:fs'
+import {blueprints} from '../src/blueprints.js'
+import {depthData,depthItems} from '../src/depthData.js'
 import {courseData} from '../src/courseData.js'
 import {materialize} from '../src/expansion.js'
 import {catalog} from '../src/catalog.js'
@@ -136,19 +138,50 @@ if(old){
 const fileNames=Object.fromEntries(Object.entries(courseData).map(([id,row])=>[id,row.source]))
 const lessonLink=m=>m.name==='expanded'?`[${fileNames[m.id]}](../content/${fileNames[m.id]})`:`[${m.name}.js](../src/${m.name}.js)`
 const csvField=x=>'"'+String(x).replaceAll('"','""')+'"'
+const byTopic=id=>depthItems.filter(q=>q.topicId===id)
+const depthExamples=sum(Object.values(depthData),t=>t.examples.length)
+const byLevel=levels.map((name,i)=>[i+1,name,depthItems.filter(q=>q.level===i+1).length])
+assert.deepEqual(Object.keys(depthData),topics.map(t=>t.id))
+assert.ok(topics.every(t=>byTopic(t.id).length&&depthData[t.id].examples.length===2))
 const csv=[
- ['modulo','assunto','registros_curriculares','arquivo','partes','exemplos','atividade','casos_exclusivos','origem_caso','estado','revisao_independente','mapa_integral'],
+ ['modulo','assunto','registros_curriculares','arquivo','partes','exemplos','atividade','casos_exclusivos','origem_caso','estado','revisao_independente','mapa_integral','objetivos_foco','exemplos_adicionais','itens_simulado','arquivos_aprofundamento'],
  ...records.map(m=>[m.id,m.title,m.topics.map(t=>t.id).join(' '),fileNames[m.id]||m.name+'.js',
    m.sections,m.examples,m.kind,Number(!!courseData[m.id]?.transfer),courseData[m.id]?.caseSource||'',
-   m.hasLesson?'pilot_available':'catalogued','blocked_review','pendente'])
+   m.hasLesson?'pilot_available':'catalogued','blocked_review','pendente',
+   m.topics.length,sum(m.topics,t=>depthData[t.id].examples.length),sum(m.topics,t=>byTopic(t.id).length),
+   [...new Set(m.topics.map(t=>depthData[t.id].source))].join(' ')])
 ].map(row=>row.map(csvField).join(',')).join('\n')+'\n'
 const csvPath=at('docs/COBERTURA.csv')
 if(checkOnly)assert.ok(existsSync(csvPath)&&readFileSync(csvPath,'utf8')===csv,'Inventário CSV desatualizado.')
 else writeFileSync(csvPath,csv)
+const topicCsv=[
+ ['registro','ementa','objetivo','foco','origem','exemplos','itens_simulado','niveis','arquivos_questoes','revisao_independente'],
+ ...topics.map(t=>{
+   const a=depthData[t.id],items=byTopic(t.id)
+   return [t.id,t.title,t.id+'.O1',a.goal,a.source,a.examples.length,items.map(q=>q.id).join(' '),items.map(q=>'L'+q.level).join(' '),items.map(q=>q.source).join(' '),'pendente']
+ })
+].map(row=>row.map(csvField).join(',')).join('\n')+'\n'
+const boardDoc=[
+ '# Referências dos simulados por banca','',
+ 'Um recorte documental por perfil. O link permite conferir a regra de apresentação. Outros certames da mesma organizadora podem variar. Os casos da plataforma são autorais. A duração, o peso por disciplina e a nota de corte do concurso real não são reproduzidos.','',
+ 'A pontuação local vale +1 por acerto e zero em branco. Os perfis de julgamento descontam um ponto por erro. Nos demais cada erro vale zero. A orientação de nível usa blocos individuais de dez casos elegíveis. Consulte [a metodologia](REVISAO.md).','',
+ join(['ID','Perfil','Documento de referência','Formato','Pontuação por erro']),
+ '| --- | --- | --- | --- | ---: |',
+ ...blueprints.map(b=>join([b.id,b.name,'['+b.reference+'](<'+b.url+'>)',b.choices===2?'Certo ou errado':b.choices+' opções',b.penalty?'−1':'0'])),''
+].join('\n')
+for(const [name,body] of [['SUBTOPICOS.csv',topicCsv],['BANCAS.md',boardDoc]]){
+ const path=at('docs/'+name)
+ if(checkOnly)assert.ok(existsSync(path)&&readFileSync(path,'utf8')===body,name+' desatualizado.')
+ else writeFileSync(path,body)
+}
 const newCount=Object.keys(courseData).length
 const exclusive=Object.values(courseData).filter(row=>row.transfer).length
 write('# Cobertura editorial do Aprova Concursos','',
   `A versão local reúne **${nl} módulos com aula** entre ${n} módulos do catálogo. Há ${ne} exemplos resolvidos nas aulas, ${no} módulos com atividade objetiva e ${nw} com proposta discursiva. Restam **${nc} módulos somente com ementa**.`,'',
+  `Há **${Object.keys(depthData).length} aprofundamentos** com **${depthExamples} exemplos adicionais**. O total com as seções principais é **${ne+depthExamples} exemplos**. Os ${depthItems.length} itens do simulado têm enunciados próprios. Mudar a ordem ou o formato em uma das [${blueprints.length} bancas](BANCAS.md) não aumenta a contagem. Consulte [o mapa por subtópico](SUBTOPICOS.csv) e [os critérios de revisão](REVISAO.md).`,'',
+  '## Distribuição editorial do simulado','',
+  join(['Nível','Demanda planejada','Itens']), '| --- | --- | ---: |',
+  ...byLevel.map(([i,name,n])=>join(['L'+i,name,n])),'',
   `O inventário acompanha os ${axes.length} eixos e as ${disciplines.length} disciplinas da [matriz curricular](../data/MASTER_CURRICULUM_CONCURSOS_BRASIL.md), versão ${catalog.version}. Seus ${nt} registros de subtópicos descrevem o programa. Um registro pode reunir várias habilidades. Os números abaixo indicam o que foi localizado nos arquivos do projeto. A cobertura pedagógica de cada subtópico permanece por verificar.`,'',
   `O incremento inclui ${newCount} aulas em estado de piloto com ${exclusive} casos reservados à prova. O [CSV por módulo](COBERTURA.csv) indica os arquivos de autoria e os registros curriculares associados ao módulo. O [registro de execução](EXECUCAO.md) explicita as pendências. As recombinações dos casos não contam como novas questões editoriais independentes.`,'',
   '## Como usar o inventário','',
@@ -184,7 +217,7 @@ const untouched=disciplines.filter(d=>byDiscipline(d).every(m=>m.status==='Ement
 const partial=disciplines.filter(d=>byDiscipline(d).some(m=>m.hasLesson) && byDiscipline(d).some(m=>m.status==='Ementa'))
 if(nc) write(`- **Produzir aulas e atividades.** As ${nc} ementas sem aula reúnem ${countSource(ementas)} registros curriculares. Há ${untouched.length} disciplinas inteiras nessa situação. Priorize a sequência prevista no edital de interesse.`)
 if(partial.length) write(`- **Dar continuidade às disciplinas iniciadas.** Próximas aulas por sequência — ${partial.map(d=>{const m=byDiscipline(d).find(x=>x.status==='Ementa');return `${m.id} — ${m.title}`}).join(' • ')}.`)
-write(`- **Revisar cada objetivo.** Os ${nl} módulos com aula correspondem a ${countSource(records.filter(m=>m.hasLesson))} registros de subtópicos no catálogo. Desdobre cada registro em objetivos e vincule a cada objetivo uma explicação, um exemplo resolvido, um exercício de treino e uma questão independente de prova. Só então registre a revisão editorial.`)
+write(`- **Revisar cada objetivo.** Os ${nl} módulos com aula correspondem a ${countSource(records.filter(m=>m.hasLesson))} registros de subtópicos no catálogo. Cada registro tem um foco novo. Confira conceitos ainda agrupados e distribua-os entre objetivos adicionais com exercícios e provas independentes. Só então registre a revisão editorial.`)
 const untagged=objective.filter(m=>!m.tagged)
 if(untagged.length) write(`- **Vincular os itens ao currículo.** Em ${untagged.length} módulos, a amostra incluiu itens sem identificador de subtópico válido do próprio módulo. Confira o vínculo no gerador e sua preservação nas tentativas.`)
 if(no) {
@@ -213,6 +246,6 @@ for(const a of axes) {
 const out=report.join('\n')
 if(checkOnly) assert.ok(out===old,'O inventário mudou. Execute node scripts/coverage.mjs e confira as diferenças.')
 else if (old!==out) writeFileSync(output,out,'utf8')
-console.log(`${n} módulos, ${nt} subtópicos, ${nl} aulas, ${ne} exemplos, ${no} geradores objetivos, ${nw} propostas e ${nc} ementas sem aula.`)
+console.log(`${n} módulos, ${nt} subtópicos, ${nl} aulas, ${ne} exemplos principais e ${depthExamples} adicionais, ${depthItems.length} questões de simulado, ${no} geradores objetivos, ${nw} propostas e ${nc} ementas sem aula.`)
 if(failures.length || notes.length) console.warn([...notes, ...failures].join('\n'))
 if(failures.length) process.exitCode=1

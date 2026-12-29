@@ -24,7 +24,17 @@ Para produzir uma cópia autônoma, use `npm run build` e abra `Aprova_Concursos
 4. Leia uma parte de cada vez ou use **Ver aula inteira**. Experimente a seção interativa em **Matemática → Numeração**. Digite 99, some 1 e confira o que acontece com as casas. Na reta numérica, observe quantos movimentos são necessários para ir de −3 a 5.
 5. Comece com um treino de cinco questões. Selecione uma faixa de dificuldade e consulte a descrição do que ela exige. Pode usar dica, rascunho e leitura em voz alta. Em Português, use **Soletrar opções** quando duas grafias parecerem iguais ao ouvido.
 6. Quando se sentir pronto, faça a prova. Pode pausar e voltar depois. Marque uma questão para revê-la antes da entrega. As respostas e a correção aparecem após a confirmação. Não há cronômetro obrigatório.
-7. Entre em **Minha evolução** para ver o desempenho, a última dificuldade e os resultados por módulo e nível. Abra o **Caderno de erros** para revisar cada resposta, anotar dúvidas e tentar novamente. Nas 350 aulas novas e em Numeração, erros podem levar diretamente à parte relevante da aula.
+7. Entre em **Minha evolução** para ver o desempenho, a última dificuldade e os resultados por módulo e nível. Abra o **Caderno de erros** para revisar cada resposta, anotar dúvidas e tentar novamente. Nas 350 aulas da expansão anterior e em Numeração, erros podem levar diretamente à parte relevante da aula.
+
+## Estudar um assunto e treinar por banca
+
+Na aula, escolha **Ver aprofundamento** e selecione a habilidade. Leia a ideia central, relacione uma resolução ao caso correspondente e resolva o segundo exemplo no seu ritmo. Abra o comentário para conferir. A opção **Quero revisar** coloca o assunto em **Minha evolução** e no **Caderno de erros**. Para tentar uma questão do mesmo assunto, escolha **Praticar este assunto**. Isso não exige registrar uma autoavaliação.
+
+Há três laboratórios adicionais. Em Português, identifique a sílaba tônica em **Acentuação**. Em **D02.M01**, destaque a evidência que sustenta uma leitura e confira por que o trecho responde à pergunta. Em **Matemática → Proporcionalidade**, estime o efeito de dois percentuais antes de calcular. Um aumento de 20% em R$ 10.000 leva a R$ 12.000. O desconto de 20% incide sobre os R$ 12.000, reduzindo o total para R$ 9.600.
+
+Em **Simulados**, escolha organizadora, eixo, nível e quantidade. Confira a referência e a distribuição dos níveis disponíveis. Use **Ajuste individual** ou escolha manualmente de L1 a L7. Se faltarem questões no recorte, diminua a quantidade ou amplie a seleção. Repetições só entram quando você permitir. Uma prática dirigida usa um único assunto.
+
+É possível pausar, retomar, limpar uma escolha e enviar com respostas em branco. Ao terminar, veja acertos, erros, brancos, nota líquida e resultados por matéria. Em cada erro, compare sua escolha com o gabarito, leia a resolução e volte ao aprofundamento. A pontuação do simulado é separada da passagem. Consulte [o recorte de cada perfil](docs/BANCAS.md) e [como o ajuste funciona](docs/REVISAO.md).
 
 ## Como avançar
 
@@ -50,13 +60,13 @@ O corretor local usa padrões de texto. Ele pode falhar diante de paráfrases, a
 
 ## Cobertura atual
 
-O [inventário por módulo](docs/COBERTURA.md) acompanha a [matriz curricular](data/MASTER_CURRICULUM_CONCURSOS_BRASIL.md). A versão 0.3.0 permite estudar **364 de 364 módulos**, em 60 disciplinas. São 359 módulos com prova objetiva e cinco oficinas discursivas. Há 1.811 exemplos resolvidos nas partes principais.
+O [inventário por módulo](docs/COBERTURA.md) acompanha a [matriz curricular](data/MASTER_CURRICULUM_CONCURSOS_BRASIL.md). A versão 0.4.0 permite estudar **364 de 364 módulos**, em 60 disciplinas. São 359 módulos com prova objetiva e cinco oficinas discursivas. Há 1.811 exemplos resolvidos nas partes principais e mais 1.188 nos [594 aprofundamentos](docs/SUBTOPICOS.csv), totalizando 2.999. O banco específico de simulados reúne 690 questões autorais e 594 famílias agrupadas por registro curricular. O total não inclui mudanças de ordem, formato ou banca.
 
-Cada uma das 350 aulas novas tem cinco partes com explicação, caso, resolução e análise de erro típico. O aquecimento com três alternativas não vale nota. Em **Questões**, escolha uma das 59 matérias objetivas. Para praticar a escrita, use a oficina.
+Cada uma das 350 aulas da expansão anterior tem cinco partes com explicação, caso, resolução e análise de erro típico. O aquecimento com três alternativas não vale nota. Em **Questões**, escolha uma das 59 matérias objetivas. Para praticar a escrita, use a oficina.
 
-**Como interpretar as provas novas**. Um caso autoral de aplicação por módulo é reservado à prova. Os demais itens combinam as cinco situações, regras e erros estudados. As formas alternam os enunciados em relação à tentativa imediatamente anterior. A mesma situação pode retornar com outra pergunta. O resultado orienta o estudo individual. Há revisão editorial, ampliação dos bancos independentes e calibração de dificuldade pendentes. Veja [o estado por módulo](docs/COBERTURA.csv) e [o guia de autoria](content/README.md).
+**Como interpretar as provas novas**. Um caso autoral de aplicação por módulo é reservado à prova. Os demais itens combinam as cinco situações, regras e erros estudados. As formas alternam os enunciados em relação à tentativa imediatamente anterior. A mesma situação pode retornar com outra pergunta. O resultado orienta o estudo individual. Faltam revisão editorial independente, validação empírica de dificuldade e novas formas independentes para as avaliações de passagem. Veja [o estado por módulo](docs/COBERTURA.csv) e [o guia de autoria](content/README.md).
 
-O catálogo reúne 32 perfis iniciais de organizadoras e comissões, além de 28 referências. A aplicação não reproduz automaticamente todos os editais. A equivalência editorial de cada questão às provas reais exige curadoria. O uso pedagógico individual não oferece certificação oficial. Os gabaritos ficam no próprio aplicativo offline.
+O catálogo original preserva 28 referências. Os 32 perfis de organizadoras e comissões ganharam um exemplo documental de formato por perfil. A aplicação não reproduz automaticamente todos os editais. A equivalência editorial de cada questão às provas reais exige curadoria. O uso pedagógico individual não oferece certificação oficial. Os gabaritos ficam no próprio aplicativo offline.
 
 ## Dados e cópias de segurança
 
@@ -80,7 +90,7 @@ Para os testes adicionais de interface, use Python com Playwright e Chromium. O 
 
 ```sh
 python tests/navegacao.py
-python tests/acessibilidade.py
+python tests/acessibilidade.py\npython tests/aprofundamento.py
 ```
 
 Para repetir a auditoria complementar, indique em `AXE_PATH` o caminho de uma cópia local confiável do arquivo `axe.min.js` do axe-core 4.14.1. Em seguida execute `python tests/axe.py`. A biblioteca de testes não integra o HTML do estudante.

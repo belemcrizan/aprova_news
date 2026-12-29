@@ -26,9 +26,9 @@ with sync_playwright() as pw:
     k=issue+msg
     if k not in seen:
      print(' ',issue,target,msg[:310],flush=True);seen.add(k)
- for page in ['inicio','materias','aula/D46.M01','aula/D34.M01','aula/D55.M01','materia/D08','aula/D08.M01','redacao','aula/D05.M01','texto/D05.M01','praticar','fontes','evolucao','erros']:
+ for page in ['inicio','materias','aula/D46.M01','aula/D34.M01','aula/D02.M01','topico/D08.M01.T01','topico/D05.M01.T01','simulados','aula/D55.M01','materia/D08','aula/D08.M01','redacao','aula/D05.M01','texto/D05.M01','praticar','fontes','evolucao','erros']:
   go(page)
-  if page.startswith('aula/D'):
+  if page.startswith(('aula/D','topico/D','simulados')):
    p.evaluate("document.querySelectorAll('details').forEach(x=>x.open=true)")
   audit(page)
  go('aula/D46.M01')
@@ -64,6 +64,24 @@ with sync_playwright() as pw:
  audit('dark')
  go('inicio')
  audit('darkHome')
+ go('simulados')
+ audit('simulados · escuro')
+ l('#beginMock').click()
+ l('.mockMap').wait_for()
+ audit('simulado · julgamento')
+ l('.option').first.click()
+ click('mockConfirm')
+ audit('simulado · confirmação')
+ click('mockSend')
+ l('.mockReview').first.wait_for()
+ audit('simulado · devolutiva')
+ go('erros')
+ audit('simulado · erros')
+ go('simulados')
+ l('[name=organizer]').select_option('B02')
+ l('#beginMock').click()
+ l('.mockMap').wait_for()
+ audit('simulado · alternativas')
  b.close()
  assert not errors, errors
  assert not seen, 'O axe-core identificou problemas de acessibilidade.'

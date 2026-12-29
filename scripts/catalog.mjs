@@ -1,3 +1,4 @@
+import {deepen} from './deepen.mjs'
 import {compile} from './compile.mjs'
 import {readFileSync,writeFileSync} from 'node:fs'
 import {strict as assert} from 'node:assert'
@@ -37,4 +38,4 @@ assert(disciplines.every(d=>d.goal))
 writeFileSync('src/catalog.js','// Gerado por scripts/catalog.mjs. Edite a fonte em data/.\nexport const catalog = '+JSON.stringify(catalog,null,1)+'\n')
 console.log(axes.length,'eixos,',disciplines.length,'disciplinas,',modules.length,'módulos,',topicCount,'registros,',boards.length,'perfis e',sources.length,'referências.')
 
-compile(modules)
+deepen(catalog,compile(modules))
