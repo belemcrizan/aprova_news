@@ -1,0 +1,221 @@
+// A interface recebe os mesmos controles, preferências e bloqueios das aulas.
+export function studyUI({calibration:cal,depthData,catalog,blueprints,byId,subjects,levels,difficultyHelp,
+ esc,back,link,button,row,badge,title,icon,dt,pct,readingList,openable,shuffle,getState,save,go,pop,render,notify}){
+ const $=s=>document.querySelector(s)
+ const rounds=()=>getState().mocks||[]
+ const active=()=>rounds().find(s=>!s.finished)
+ const voices=label=>button('voice',icon('Volume2',17)+label,'btn ghost')
+ const statuses=['Ainda vou estudar','Quero revisar','Consigo explicar']
+ const status=id=>getState().topicReview?.[id]||0
+ function validate(x){
+   cal.validate(x.mocks)
+   if(x.topicReview!==undefined&&(!x.topicReview||typeof x.topicReview!=='object'||Array.isArray(x.topicReview)||
+    !Object.entries(x.topicReview).every(([t,n])=>Object.hasOwn(depthData,t)&&[0,1,2].includes(n))))throw Error('Revisões de subtópicos inválidas.')
+ }
+ function links(m){
+   return `<section class="depthList"><h2 tabindex="-1">Aprofunde por assunto</h2>
+   <p>Escolha uma habilidade para ver dois exemplos resolvidos. Volte à aula quando quiser.</p>
+   ${m.topics.map((t,i)=>link('topico/'+t.id,row(`<span class="num jade">${i+1}</span>`,depthData[t.id].goal,statuses[status(t.id)]),'row')).join('')}</section>`
+ }
+ function topic(id){
+   const t=depthData[id],m=byId[id.slice(0,7)],d=subjects[m.discipline]
+   const index=m.topics.findIndex(x=>x.id===id)
+   const [first,second]=t.examples,all=getState().profile.wholeLesson
+   const note=getState().notes[id]||''
+   const options=shuffle(t.examples.map(([text],i)=>({text,i})),Math.imul(Number(id.replace(/\D/g,'')),2654435761))
+   const length=(t.lesson+' '+t.examples.flat().join(' ')).split(/\s+/).length
+   return back('aula/'+m.id,m.title)+title(t.goal,'Assunto '+(index+1)+' de '+m.topics.length+' · Cerca de '+(3+Math.ceil(length/120))+' min, sem limite',voices('Ouvir conteúdo visível'))+
+    `<div class="reading"><article class="card prose" id="depthListen">
+    <h2>Ideia central</h2><p>${esc(t.lesson)}</p>
+    <details class="lessonInfo"><summary>Antes de resolver</summary><p>${esc(d.pre)}</p><p>Leia o primeiro caso e explique com suas palavras o que ele pede. Se tiver dúvida, consulte a ideia central.</p></details>
+    <section class="worked"><h2>1. Reconheça o raciocínio</h2><p>Leia esta resolução.</p><p>${esc(first[1])}</p>
+    <fieldset><legend>A qual destes casos a resolução se aplica?</legend>${options.map((o,i)=>`<label class="option"><input type="radio" name="matchExample" value="${o.i}"><span>${i?'B':'A'}</span>${esc(o.text)}</label>`).join('')}</fieldset>
+    <p role="status" id="matchMessage"></p><details ${all?'open':''}><summary>Ver o primeiro exemplo completo</summary><p>${esc(first[0])}</p><p>${esc(first[1])}</p></details></section>
+    <h2>2. Resolva por conta própria</h2><p>${esc(second[0])}</p>
+    <label>Meu raciocínio em etapas <small>Opcional · Fica neste dispositivo e pode ser editado.</small>
+    <textarea rows="4" data-note="${id}" maxlength="2000">${esc(note)}</textarea></label>
+    <details class="lessonInfo" ${all?'open':''}><summary>Conferir o segundo exemplo</summary><p>${esc(second[1])}</p></details>
+    <h2>3. Explique sem consultar</h2>
+    <p>Que palavra ou dado mudou entre os exemplos? Explique por que cada resposta se aplica ao seu caso. Depois, volte às resoluções para conferir.</p>
+    <label>Como foi para você?<select id="topicReview" data-topic="${id}">${statuses.map((s,i)=>`<option value="${i}" ${status(id)===i?'selected':''}>${s}</option>`).join('')}</select></label>
+    <small>Esta escolha organiza sua revisão em Minha evolução. Só a avaliação do módulo permite avançar.</small>
+    <div class="actions">${active()?link('simulado','Continuar simulado'):link('simulados/'+id,'Praticar este assunto '+icon('ArrowRight',16))}</div>
+    <div class="actions">${index?link('topico/'+m.topics[index-1].id,'Assunto anterior','btn ghost'):''}
+    ${index+1<m.topics.length?link('topico/'+m.topics[index+1].id,'Próximo assunto'):link('aula/'+m.id,'Voltar à aula','btn ghost')}</div></article>
+    <aside class="card studybox" aria-label="Sobre o assunto"><h2>Na ementa</h2><small>${id}</small><p>${esc(m.topics[index].title)}</p>
+    ${link('aula/'+m.id,'Estudar a aula','inline')}
+    <details><summary>Programa e referências</summary>${readingList(m)}</details>
+    <p>Material autoral em revisão. Confira a versão do edital que vale para você.</p></aside></div>`
+ }
+ function tracking(onlyErrors=false){
+   const reviewed=Object.entries(getState().topicReview||{}).filter(([,v])=>v)
+   const marked=reviewed.filter(([,v])=>v===1)
+   const tests=rounds().filter(s=>s.finished)
+   const errors=tests.map((s,i)=>[s,i,cal.score(s).rows.filter(r=>!r.correct)]).filter(a=>a[2].length)
+   return `<section class="card prose depthReport"><h2>Assuntos e simulados</h2>
+   ${reviewed.length?`<p>Autoavaliação · ${reviewed.length-marked.length} assuntos que consigo explicar. ${marked.length} para revisar.</p>`:''}
+   ${marked.length?`<details><summary>Assuntos que marquei para revisar</summary>${marked.map(([id])=>`<p>${revisit(id)}</p>`).join('')}</details>`:''}
+   ${tests.length?`<p>${tests.length} simulado(s) concluído(s). Essas notas ficam separadas das provas de passagem.</p>`:''}
+   ${errors.length?`<details ${onlyErrors?'open':''}><summary>Erros e questões em branco nos simulados</summary>${errors.reverse().map(([s,i,wrong])=>`<p>${link('balanco/'+i,esc(cal.profiles.get(s.board).name)+' · '+dt(s.finished)+' · Rever '+wrong.length+' questões','inline')}</p>`).join('')}</details>`:''}
+   ${link('simulados',active()?'Continuar simulado':'Ver simulados por banca','inline')}</section>`
+ }
+ function revisit(id){
+   return openable(id.slice(0,7))?link('topico/'+id,esc(depthData[id].goal),'inline'):link('materia/'+id.slice(0,3),'Ver pré-requisitos · '+esc(depthData[id].goal),'inline')
+ }
+ const format=b=>b.choices===2?'Certo ou errado':b.choices+' alternativas'
+ const source=b=>`<a class="inline" href="${esc(b.url)}" target="_blank" rel="noreferrer">${esc(b.reference)} ${icon('ExternalLink',14)}<span class="sr"> (abre em outra aba)</span></a>`
+ const rules=b=>format(b)+' · +1 por acerto, '+(b.penalty?'−1':'zero')+' por erro e zero em branco.'
+ function distribution(ids){
+   const list=levels.map((_,i)=>ids.filter(id=>cal.bank.get(id).level===i+1).length)
+   return list.map((n,i)=>n?'L'+(i+1)+' × '+n:'').filter(Boolean).join(' · ')
+ }
+ function params(form){
+   const data=new FormData(form)
+   const board=data.get('organizer'),school=getState().profile.school,area=data.get('area')
+   const suggestion=cal.recommend(rounds(),board,school)
+   const target=Number(data.get('target'))||suggestion.target
+   return {board,school,area,target,focus:form.dataset.focus,repeat:data.has('repeat'),size:Number(data.get('size')),suggestion}
+ }
+ let seed
+ function preview(form){
+   const paramsNow=params(form),{board,target,size,suggestion:r}=paramsNow
+   const b=cal.profiles.get(board)
+   const ids=cal.select(rounds(),paramsNow,openable,seed)
+   const canStart=ids.length===size
+   $('#beginMock').disabled=!canStart
+   $('#adaptiveRule').textContent='A cada 10 casos elegíveis, '+r.up+' ou mais acertos sobem um nível, até '+r.down+' reduzem um e os demais mantêm. No julgamento certo ou errado pedimos um acerto a mais, pois há mais chance de acertar ao acaso. Essa escolha editorial afeta apenas a sugestão de treino.'
+   const first=r.levels.reduce((n,b)=>n+b.count,0)
+   $('#boardStats').innerHTML=first?`<p>Primeiro contato por assunto · ${first} em ${esc(b.name)} no nível ${esc(paramsNow.school)}. Contamos também as práticas dirigidas, separadas do ajuste.</p>
+    <ul>${r.levels.map((bin,i)=>bin.count?`<li>L${i+1} · ${bin.correct} de ${bin.count} acertos · ${bin.blanks} em branco</li>`:'').join('')}</ul>
+    <p>Os resultados são individuais e dependem dos assuntos escolhidos. Amostras pequenas podem variar muito.</p>`:'<p>Ainda não há respostas para esta banca e escolaridade.</p>'
+   $('#boardInfo').innerHTML=`<p><b>${esc(b.name)} · ${rules(b)}</b></p><p>Referência de formato · ${source(b)}</p>
+   <p>${b.penalty?'O formato de julgamento foi adaptado para avaliar respostas propostas.':'Usamos pontos iguais para treinar. O edital pode atribuir pesos diferentes.'}</p>
+   <p>Sugestão individual · L${r.target}. ${r.previous?'Último bloco em L'+r.previous.target+' com '+r.previous.hits+' de 10 acertos.':'Ponto de partida pela escolaridade.'} Bloco atual com ${r.n} de 10 questões elegíveis.</p>
+   ${paramsNow.focus?'<p>Por ser uma prática dirigida, esta resposta fica fora do ajuste de nível.</p>':''}
+   <p><strong>Alvo L${target} · ${levels[target-1]}</strong><br>${esc(difficultyHelp[target-1])}</p>
+   ${canStart?`<p>Distribuição disponível · ${distribution(ids)}</p>`:`<p>Há ${ids.length} questões disponíveis para esta escolha. ${paramsNow.focus?'Permita repetições para refazer este assunto.':'Reduza a quantidade, mude o eixo ou permita repetições.'}</p>`}`
+ }
+ function hub(focus=''){
+   const current=active(),profile=getState().profile
+   const preferred=blueprints.find(b=>b.name===profile.board)||cal.profiles.get(rounds().at(-1)?.board)||blueprints[0]
+   seed=1+Math.floor(Math.random()*2147483646)
+   const tests=rounds().filter(s=>s.finished)
+   return title('Simulados por banca','Treine com questões autorais dos módulos liberados. A aprovação continua em 80% na avaliação de cada módulo.')+
+   (current?link('simulado',row(badge('Play'),'Continuar simulado · '+cal.profiles.get(current.board).name,'Questão '+(current.pos+1)+' de '+current.ids.length),'card row continuation'):
+    `<div class="reading"><form id="mockForm" class="card prose" data-focus="${focus}">
+    ${focus?`<h2>Uma questão sobre o assunto</h2><p>${esc(depthData[focus].goal)}</p>${link('simulados','Usar todos os assuntos','inline')}`:'<h2>Monte seu simulado</h2>'}<p>${esc(profile.school)} · ${button('profile','Ajustar perfil','inline')}</p>
+    <label>Organizadora<select name="organizer">${blueprints.map(b=>`<option value="${b.id}" ${b===preferred?'selected':''}>${esc(b.name)}</option>`).join('')}</select></label>
+    <label ${focus?'hidden':''}>Eixo de estudo<select name="area"><option value="">Todos os eixos</option>${catalog.axes.map(a=>`<option value="${a.id}">${esc(a.title)}</option>`).join('')}</select></label>
+    <div class="mockPick"><label>Nível de referência<select name="target"><option value="0">Ajuste individual</option>${levels.map((l,i)=>`<option value="${i+1}">L${i+1} · ${l}</option>`).join('')}</select></label>
+    <label ${focus?'hidden':''}>Questões<select name="size">${focus?'<option value="1">1</option>':optSizes()}</select></label></div>
+    <label class="check"><input type="checkbox" name="repeat"> Permitir questões já vistas</label>
+    <div class="worked" role="status" id="boardInfo"></div>
+    <button type="submit" class="btn" id="beginMock">Iniciar simulado ${icon('ArrowRight',16)}</button></form>
+    <aside class="card studybox" aria-label="Critérios do simulado"><h2>Como funciona</h2>
+    <p>Sem limite de tempo. Você pode pausar. O gabarito só aparece após o envio.</p>
+    <p>A dificuldade é uma estimativa editorial. Usamos um recorte documental por banca. Outros concursos podem adotar regras diferentes.</p>
+    <details><summary>Como o nível muda?</summary>
+    <p>O início é L2 no fundamental, L3 no médio ou técnico e L4 no superior. Cada banca e escolaridade têm um histórico pessoal.</p>
+    <p>Contamos o primeiro contato com cada assunto neste banco, mesmo em branco, quando o alvo coincide com a sugestão e o nível real fica a até um nível dela.</p>
+    <p id="adaptiveRule"></p></details>
+    <details><summary>Meus acertos nesta banca</summary><div id="boardStats"></div></details>
+    <details><summary>Como as questões são escolhidas?</summary><p>Buscamos questões próximas ao alvo, com revisão e desafio. Se faltarem, usamos os níveis disponíveis e mostramos a distribuição antes do início. Cada assunto aparece uma vez por rodada.</p></details>
+    </aside></div>`)+
+    (tests.length?`<section class="block"><h2>Histórico e correções</h2><div class="card rows">${tests.map((s,i)=>{
+     const score=cal.score(s)
+     return link('balanco/'+i,row(badge('ListChecks'),cal.profiles.get(s.board).name+' · '+dt(s.finished),score.correct+' de '+s.ids.length+' acertos · '+s.school+' · Alvo L'+s.target),'row')
+    }).reverse().join('')}</div></section>`:'')
+ }
+ function optSizes(){return [1,5,10,20,30].map(n=>`<option value="${n}" ${n===10?'selected':''}>${n}</option>`).join('')}
+ function prompt(q){
+   return esc(q.item.prompt)+(q.proposal?`<span class="proposition">Julgue se esta resposta atende ao enunciado — “${esc(q.proposal)}”.</span>`:'')
+ }
+ function running(){
+   const s=active()
+   if(!s)return hub()
+   const i=s.pos,total=s.ids.length,q=cal.question(s.board,s.seed,s.ids[i]),b=cal.profiles.get(s.board)
+   return back('simulados','Pausar e sair')+title('Simulado · '+b.name,s.school+' · '+rules(b),voices('Ouvir questão'))+
+    `<div class="reading"><article class="card prose question">
+    <strong>Questão ${i+1} de ${total}</strong>
+    <progress value="${i+1}" max="${total}" aria-label="Posição no simulado"></progress>
+    <div id="depthListen"><fieldset><legend>${prompt(q)}</legend>${q.options.map((o,j)=>`<label class="option"><input type="radio" name="mockAnswer" value="${j}" ${s.answers[i]===j?'checked':''}><span>${String.fromCharCode(65+j)}</span>${esc(o)}</label>`).join('')}</fieldset></div>
+    <div class="actions">${button('mockClear','Limpar escolha','inline')}${button('spellMock','Soletrar '+(q.proposal?'proposta':'opções'),'inline')}</div>
+    <details><summary>Rascunho da questão</summary><label>Minhas anotações<textarea rows="4" maxlength="2000" data-note="mock-${rounds().length}-${i}">${esc(getState().notes['mock-'+rounds().length+'-'+i])}</textarea></label></details>
+    <div class="spread bottom">${button('mockGo:'+(i-1),'Anterior','btn ghost',i?'':'disabled')}
+    ${i+1<total?button('mockGo:'+(i+1),'Próxima '+icon('ArrowRight',17)):button('mockConfirm','Revisar e enviar')}</div></article>
+    <aside class="card studybox" aria-label="Navegação do simulado"><h2>Meu progresso</h2>
+    <p id="mockCount" role="status">${s.answers.filter(v=>v!==null).length} de ${total} respondidas</p>
+    <div class="mockMap">${s.ids.map((_,j)=>button('mockGo:'+j,String(j+1),'cell'+(s.answers[j]!=null?' selected':''),'aria-label="Questão '+(j+1)+(s.answers[j]!=null?', respondida':', em branco')+'" '+(i===j?'aria-current="step"':''))).join('')}</div>
+    ${button('mockConfirm','Revisar envio','btn ghost')}</aside></div>`
+ }
+ function result(index){
+   const s=rounds()[index]
+   if(!s?.finished)return hub()
+   const b=cal.profiles.get(s.board),{rows,correct,wrong,blank,net}=cal.score(s)
+   const before=new Set(rounds().slice(0,index).flatMap(r=>r.ids))
+   const breakdown=Array.from(new Set(rows.map(r=>r.item.module.slice(0,3)))).map(id=>{
+    const part=rows.filter(r=>r.item.module.startsWith(id))
+    return `<li>${esc(subjects[id].title)} · ${part.filter(r=>r.correct).length} de ${part.length}</li>`
+   }).join('')
+   return back('simulados','Meus simulados')+title('Correção · '+b.name,s.school+' · '+dt(s.finished)+' · Alvo L'+s.target,voices('Ouvir correções abertas'))+
+   `<section class="card prose"><h2>${correct} de ${rows.length} acertos · ${pct(correct,rows.length)}</h2>
+   <p>Erros · ${wrong} &nbsp; Em branco · ${blank} &nbsp; Pontuação líquida · ${net} de ${rows.length}</p>
+   <p>${rules(b)} ${source(b)}</p>
+   <p>Esta nota orienta seus estudos. Para avançar, faça a avaliação do módulo.</p>
+   <details><summary>Acertos por matéria e níveis praticados</summary><ul>${breakdown}</ul><p>${distribution(s.ids)}</p></details></section>
+   <section class="block" id="depthListen"><h2>Confira seu raciocínio</h2>
+   ${rows.map((q,i)=>{
+    const {item,correct,blank,choice,options,answer}=q
+    return `<details class="card prose mockReview" ${!correct?'open':''}>
+     <summary>Questão ${i+1} · ${correct?'Acerto':blank?'Em branco':'Revisar'} · L${item.level}${before.has(item.id)?' · Repetida':''}</summary>
+     <p>${prompt(q)}</p><p><b>Sua escolha</b> · ${blank?'Em branco':esc(options[choice])}</p>
+     <p><b>Gabarito</b> · ${esc(options[answer])}${q.proposal?' · '+esc(item.options[0]):''}</p>
+     <div class="worked"><b>Como resolver</b><p>${esc(item.reason)}</p></div>
+     <details><summary>Alternativas e anotações</summary><ol type="A">${options.map(o=>'<li>'+esc(o)+'</li>').join('')}</ol>
+     <p>${esc(getState().notes['mock-'+(Number(index)+1)+'-'+i]||'Sem anotações.')}</p></details>
+     <small>${item.id} · Revisão ${item.revision}</small><p>Rever o assunto · ${revisit(item.topicId)}</p>
+     ${!active()&&openable(item.module)?link('simulados/'+item.topicId,'Praticar o assunto','btn ghost'):''}</details>`
+   }).join('')}</section>${link('simulados','Voltar aos simulados')}`
+ }
+ function begin(form){
+   const s=cal.make(rounds(),params(form),openable,seed)
+   ;(getState().mocks??=[]).push(s)
+   save();go('simulado')
+ }
+ function change(el){
+   if(el.closest('#mockForm'))preview($('#mockForm'))
+   if(el.name==='matchExample'){
+    $('#matchMessage').textContent=el.value==='0'?'Isso mesmo. Compare seu raciocínio com o segundo caso.':'Esse é o caso que você vai resolver a seguir. Compare o que ele pede com os dados usados na resolução acima.'
+   }
+   if(el.id==='topicReview'){
+    ;(getState().topicReview??={})[el.dataset.topic]=Number(el.value)
+    save();notify('Autoavaliação registrada.')
+   }
+   if(el.name==='mockAnswer'){
+    const s=active()
+    s.answers[s.pos]=Number(el.value);save()
+    $('#mockCount').textContent=s.answers.filter(v=>v!==null).length+' de '+s.ids.length+' respondidas'
+    const cell=$('.mockMap [aria-current]')
+    cell.classList.add('selected');cell.setAttribute('aria-label','Questão '+(s.pos+1)+', respondida')
+   }
+ }
+ function action(key,id,read){
+   const s=active()
+   if(!s)return
+   if(key==='mockGo'&&s.ids[Number(id)]){s.pos=Number(id);save();render()}
+   if(key==='mockClear'){s.answers[s.pos]=null;save();render()}
+   if(key==='spellMock')read(cal.question(s.board,s.seed,s.ids[s.pos]))
+   if(key==='mockConfirm'){
+    const blanks=s.answers.flatMap((v,i)=>v===null?[i+1]:[])
+    pop('Enviar o simulado?',`<p>${blanks.length?'Em branco · '+blanks.join(', ')+'. Essas questões valem zero.':'Todas as questões foram respondidas.'}</p>
+     <p>Depois de enviar, você poderá consultar o gabarito. As respostas enviadas não poderão ser alteradas.</p>
+     <div class="actions">${button('close','Voltar','btn ghost')}${button('mockSend','Enviar e corrigir')}</div>`)
+   }
+   if(key==='mockSend'){
+    s.finished=Math.max(s.started,Date.now());save()
+    go('balanco/'+(rounds().length-1))
+   }
+ }
+ function bind(){if($('#mockForm'))preview($('#mockForm'))}
+ return {validate,links,topic,hub,running,result,tracking,action,begin,change,bind}
+}

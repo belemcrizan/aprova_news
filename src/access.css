@@ -151,3 +151,30 @@ header .actions{justify-content:flex-end}
  .lesson .studybox{position:static}
 }
 .question legend{white-space:pre-line;overflow-wrap:anywhere}
+
+/* Aprofundamento e simulados. Os controles acompanham a escala de leitura. */
+.depthList{border-top:1px solid var(--border);padding-top:1.2rem;margin:1.5rem 0}
+.depthList .row{border:1px solid var(--border);padding:.85rem 1rem;border-radius:14px;margin:.6rem 0;line-height:1.5}
+.depthList .row:hover,.depthList .row:focus-visible{background:var(--soft)}
+.depthList .num{flex-shrink:0}
+#depthListen .option,.question .option,.mockReview,.depthReport,#mockForm,.mockPick>*{min-width:0;overflow-wrap:anywhere}
+#depthListen textarea,#depthListen select,#mockForm select{display:block;width:100%;margin:.4rem 0 1rem}
+.mockPick{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:1rem}
+.mockMap{display:grid;grid-template-columns:repeat(auto-fit,minmax(2.75rem,1fr));gap:.5rem;margin:1rem 0}
+.mockMap .cell{min-height:2.75rem}
+.mockMap .cell[aria-current]{outline:2px solid var(--primary);outline-offset:2px}
+.mockMap .selected{text-decoration:underline;font-weight:bold}
+.card.mockReview,.card.depthReport{margin:1rem 0}
+.mockReview summary,#depthListen summary{cursor:pointer;min-height:2.75rem;padding-block:.35rem}
+#depthListen .worked h2{margin-top:0}
+#depthListen p:empty{margin:0}
+#mockForm .check{line-height:1.5}
+#boardInfo{overflow-wrap:anywhere}
+#boardInfo .inline,.mockReview .inline,.depthReport .inline,.prose a.inline{white-space:normal;display:inline}
+#mockForm button:disabled{opacity:1;background:var(--muted);color:var(--dim)}
+@media (max-width:640px){
+ .mockPick{display:block}
+ .depthList .row{gap:.5rem;padding:.85rem .55rem}
+ .depthList .row>svg{display:none}
+ #depthListen .option{gap:.5rem;padding:.7rem}
+}

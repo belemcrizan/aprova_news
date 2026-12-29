@@ -53,4 +53,5 @@ export function compile(modules){
  const ordered=Object.fromEntries(modules.filter(m=>data[m.id]).map(m=>[m.id,data[m.id]]))
  writeFileSync('src/courseData.js','// Gerado a partir de content/.\nexport const courseData = '+JSON.stringify(ordered)+'\n')
  console.log(Object.keys(data).length,'aulas adicionais validadas')
+ return ordered
 }
