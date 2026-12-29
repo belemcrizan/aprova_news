@@ -1,3 +1,58 @@
+# Registro de execução · Aprova Concursos 0.4.0
+
+## Aprofundamento e simulados · 29 de dezembro de 2026
+
+A base remota é [8e58ef3](https://github.com/belemcrizan/aprova_news/commit/8e58ef3d0c6224cdc41e481d122993c813790473), com a PR anterior integrada. A implementação testada está em [0bcdbd1](https://github.com/belemcrizan/aprova_news/commit/0bcdbd10d7fdb8a70568a5041cac3fedd01bc371). O registro de execução e o roteiro de compatibilidade acompanham o código em um commit complementar. A revisão e a integração da nova PR são etapas distintas da validação local.
+
+| Indicador | 0.3.0 | 0.4.0 |
+| --- | ---: | ---: |
+| Eixos, disciplinas e módulos | 10 / 60 / 364 | 10 / 60 / 364 |
+| Módulos objetivos e oficinas de escrita | 359 / 5 | 359 / 5 |
+| Registros preservados | 594 | 594 |
+| Páginas de aprofundamento por registro | 0 | 594 |
+| Exemplos nas seções principais | 1.811 | 1.811 |
+| Exemplos nos aprofundamentos | 0 | 1.188 |
+| Casos exclusivos das provas da expansão | 350 | 350 |
+| Questões do banco separado de simulados | 0 | 690 |
+| Perfis de banca no catálogo | 32 | 32 |
+| Recortes de formato no simulado | 0 | 32 |
+| Testes de Node aprovados | 83 | 101 |
+| Estados examinados com axe-core | 25 | 35 |
+| HTML autônomo em bytes | 1.596.190 | 2.676.877 |
+
+O [inventário por módulo](COBERTURA.csv) preserva os IDs. O [mapa por registro](SUBTOPICOS.csv) identifica os 594 focos com sufixo O1 e seus itens. Há 594 itens de base e 96 adicionais, com 32 em cada um dos níveis L1, L6 e L7 entre os adicionais. Não foram contadas como novos itens as 22.080 combinações de apresentação testadas. A família inicial é o ID do registro. Os [32 documentos](BANCAS.md) sustentam recortes de apresentação, com 2 de julgamento, 12 de quatro alternativas e 18 de cinco.
+
+A revisão interna levou a correções em premissas de cálculo, base legal, datas, concordância entre razões e gabaritos e explicações dependentes da ordem. Em particular, D11.M02.T02 passou a exigir uma tarefa distinta por pessoa, D55.M03.T01 explicita a disponibilidade do equipamento e a depreciação linear, e D56.M06.T02 usa a verificação prévia, concomitante e subsequente da legalidade. Os itens continuam em piloto sujeito à revisão externa.
+
+### Evidências reproduzíveis
+
+Ambiente de teste com Node 24.24.0, npm 11.21.3, Playwright para Python 1.62.0, Chromium 149.0.7827.0 e axe-core 4.14.1. Todos os comandos de verificação final listados abaixo terminaram com código zero.
+
+| Comando ou roteiro | Resultado local |
+| --- | --- |
+| `npm test` | 101 passaram, zero falhas ou ignorados. Inclui as 10.500 montagens da expansão anterior, controle do banco, adaptação e os três laboratórios novos. |
+| `npm run coverage` e `node scripts/coverage.mjs --check` | Inventários, distribuição de níveis, referências por perfil e todos os vínculos conferidos. |
+| `npm run build` | Pacote local gerado com estilos, dados e fontes incorporados. |
+| `python tests/navegacao.py` | No arquivo e no servidor. 15/20 e 23/30 mantiveram bloqueio. 16/20 e 24/30 liberaram a sequência esperada. Escrita, recuperação e backup funcionaram. |
+| `python tests/acessibilidade.py` | Nos dois modos. Teclado, leitura por partes, retomada, contraste e ampliação a 200%. |
+| `python tests/aprofundamento.py` | Nos dois modos. Proteção de rota, foco, laboratório, seleção por banca e assunto, pausa, envio com brancos, pontuação, anotações e restauração. |
+| `python tests/axe.py` | 35 estados do arquivo local, zero violações automáticas detectadas nas regras executadas. |
+| `python tests/compatibilidade.py caminho/para/versao-0.3.0.html` | Cópia sintética exportada da versão anterior, com aprovação de 24/30 em D46.M01 e tentativa aberta em D46.M02. A versão nova restaurou o histórico compacto, desbloqueio, posição e respostas. |
+
+Os testes de servidor usam o mesmo processo local de `npm start`, em `127.0.0.1:4173`, após a geração dos dados. Para executar os roteiros com essa origem, acrescente o argumento `servidor` aos três comandos que verificam os dois modos. A versão de referência da compatibilidade é um HTML gerado pela base, sem perfis reais.
+
+Em um ensaio local de carregamento de D08.M01, após uma abertura de aquecimento e oito medições por versão, a mediana até o fim do evento DOMContentLoaded passou de 74,45 ms para 134,20 ms. A mediana para ir da parte 1 à 2 com atualização de layout passou de 5,40 ms para 5,45 ms. O HTML cresceu com a incorporação do acervo. Esses valores do Chromium neste ambiente não indicam o desempenho de celulares de entrada. A próxima medição deve incluir aparelhos físicos, memória, histórico longo e orçamento de carregamento antes de ampliar o banco novamente.
+
+### Limites e retomada
+
+A [fila de revisão](REVISAO.md) descreve a seleção de questões, os limites do ajuste pessoal, as lacunas por objetivo, as prioridades e a evidência necessária para mudar o estado editorial. Todos os módulos têm conteúdo adicional e passaram pela verificação estrutural. Nenhum recebeu, com esta alteração, certificação docente, validação com estudantes reais ou equivalência estatística com determinado edital. A revisão pedagógica deve começar pelos registros que agregam diversos conceitos. A distribuição entre níveis é desigual e há assuntos com apenas uma questão de simulado.
+
+As provas existentes, a regra crítica de Numeração e a rubrica da oficina foram preservadas. O banco de simulado não amplia o estoque exclusivo das provas de passagem. Ainda faltam duas formas somativas independentes por matriz. O ajuste de nível usa somente o histórico local e é explicável em tela. Não houve coleta de dados, serviço externo de correção, publicação em produção ou alteração automática de gabaritos.
+
+Para retomar, confirme a revisão do repositório, gere o catálogo e valide os inventários antes de editar. Para voltar de versão, preserve o HTML e o backup da edição correspondente. Nunca substitua o único histórico por uma cópia mais antiga. A compatibilidade validada foi da 0.3.0 para a 0.4.0.
+
+---
+
 # Registro de execução · Aprova Concursos 0.3.0
 
 ## Expansão de 29 de dezembro de 2026
