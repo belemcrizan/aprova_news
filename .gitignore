@@ -1,0 +1,16 @@
+node_modules/
+.env
+.env.*
+!.env.example
+*.log
+Aprova-*.json
+Revisao-*.txt
+__pycache__/
+.DS_Store
+Thumbs.db
+# Saídas reproduzíveis, instruções privadas e cópias de progresso
+/Aprova_Concursos*.html
+/src/catalog.js
+/docs/MASTER_PROMPT*.md
+*.zip
+*.bak
