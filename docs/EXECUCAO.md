@@ -1,4 +1,52 @@
-# Registro de execução · Aprova Concursos 0.2.0
+# Registro de execução · Aprova Concursos 0.3.0
+
+## Expansão de 29 de dezembro de 2026
+
+A [matriz](../data/MASTER_CURRICULUM_CONCURSOS_BRASIL.md) mantém os 364 IDs de módulos e os 594 registros de subtópicos da versão 1.0.0. Esta entrega acrescenta 350 aulas em estado `pilot_available`. O [inventário Markdown](COBERTURA.md) e o [arquivo CSV](COBERTURA.csv) distinguem material presente e revisão independente pendente.
+
+| Evidência | Base 0.2.0 | Versão 0.3.0 |
+| --- | ---: | ---: |
+| Módulos com atividade | 14 | 364 |
+| Exemplos resolvidos nas seções principais | 61 | 1.811 |
+| Módulos com prova objetiva | 9 | 359 |
+| Módulos com oficina escrita | 5 | 5 |
+| Módulos somente com ementa | 350 | 0 |
+
+Cada módulo novo tem cinco partes, cinco erros comentados, um aquecimento e um caso exclusivo de prova. O restante da avaliação usa as cinco situações e suas regras em operações diferentes. Veja o [contrato de autoria](../content/README.md). A primeira prova usa C01, que volta a ficar elegível após uma tentativa sem esse caso. A aprovação depende da escolaridade e dos itens válidos. Atingir exatamente 80% libera o próximo módulo da mesma matéria. O critério complementar de Numeração nas provas de 30 itens continua valendo.
+
+O perfil de banca registra a preferência do estudante e permite consultar orientações da organizadora. O formato e a escolaridade controlam o gerador. Não há calibração psicométrica nem reprodução dos pesos e das penalidades específicas de cada edital. Em atualidades e conteúdos locais, cenários simulados servem para exercitar raciocínio e não sustentam alegações sobre fatos atuais ou legislação de qualquer município.
+
+## Evidências desta entrega
+
+- `npm test` passou com 83 testes em Node.js 24.24.0. A matriz percorreu os 350 módulos, cinco escolaridades e três formatos com duas tentativas por combinação. As 10.500 montagens verificaram distribuição de níveis, ausência de repetição literal entre provas consecutivas com a mesma semente, limiar de 16/20 ou 24/30, bloqueio um acerto abaixo e avanço no limite. O número de montagens não representa quantidade de questões inéditas.
+- Todas as 350 aulas foram testadas nos sete níveis de treino. Foram conferidas a estrutura das opções, a recuperação direcionada, a presença de comentários e a separação do caso de prova. A suíte inclui a conferência independente de uma amostra de cálculos.
+- O teste de histórico completou uma prova por módulo objetivo, reconstruiu todas as 359 tentativas com os mesmos dados e confirmou um arquivo compacto com menos de 2,5 milhões de bytes no cenário sintético. Rascunhos, textos e tentativas adicionais consomem mais espaço. A capacidade depende do navegador.
+- `npm run coverage`, `node scripts/coverage.mjs --check` e `npm run build` passaram. O pacote é reproduzível, sem dependências externas para estudar.
+- Em Chromium com Playwright, os percursos de navegação e acessibilidade passaram no HTML offline e no servidor local. Incluíram bloqueio por URL, 80%, retomada na parte correta, troca de escolaridade, revisão por habilidade, cópia de segurança, ampliação de 200% e treino L7 em 320 pixels. O axe-core registrou zero ocorrências nos 25 estados amostrados. Testes com tecnologias assistivas e com pessoas continuam necessários.
+
+## Critérios de publicação e pendências
+
+| Critério | Evidência e limite |
+| --- | --- |
+| G01 · Preservação | Matriz inalterada em relação à base. Catálogo e inventário verificam IDs únicos e títulos. |
+| G02 · Objetivos | P01 a P05 são partes de aula. Falta desdobrar todos os conceitos dos 594 registros em objetivos revisados e mapear cada um. |
+| G03 · Ensino | Há aulas nos 364 módulos. Falta comprovar profundidade e cobertura integral dos subtópicos com revisão especializada. |
+| G04 · Prática | Treino e recuperação implementados. Falta certificar quantidade e independência dos itens por competência. |
+| G05 · Avaliação | Provas funcionais. Bloqueada a certificação de formas independentes, reserva e recuperação equivalentes por perfil. O número de variações não supre a necessidade editorial. |
+| G06 · Integridade | Casos autorais e validação estrutural. Gabaritos, distratores, termos técnicos, gramática e rubricas dependem de revisão independente. |
+| G07 · Editais | As referências são uma amostra. Nenhum edital foi declarado integralmente atendido. |
+| G08 · Fontes | Há referências por área, incluindo atos oficiais e manuais. Falta completar a rastreabilidade por afirmação, edição, jurisdição e data de corte. |
+| G09 · Produto | Percurso principal e regressões testados. Restam aceite humano e validação dos fluxos avançados. |
+| G10 · Acessibilidade | Automação em Chromium concluída. Restam leitores de tela em dispositivos reais e testes com estudantes. |
+| G11 · Dados | Há restauração, controle de versão, reprocessamento do gabarito e aviso de falha de armazenamento. Restam mais testes de cotas, privacidade e múltiplos dispositivos. |
+| G12 · Operação | Build e suíte locais. Faltam homologação, monitoramento editorial, teste de reversão e validação em outros navegadores. |
+
+Antes de trocar de arquivo, exporte o histórico na tela de preferências. Guarde a versão do HTML que produziu a cópia. O formato compacto depende do catálogo e das regras correspondentes. Para voltar à versão anterior, use o HTML e a cópia gerados naquela versão. A versão 0.2.0 não reconhece os novos módulos.
+
+---
+
+# Histórico da versão 0.2.0
+
 
 ## Entrega de 29 de dezembro de 2026
 

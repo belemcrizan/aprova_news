@@ -150,3 +150,4 @@ header .actions{justify-content:flex-end}
 @media(min-width:781px) and (max-height:815px){
  .lesson .studybox{position:static}
 }
+.question legend{white-space:pre-line;overflow-wrap:anywhere}
