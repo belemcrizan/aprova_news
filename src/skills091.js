@@ -876,7 +876,7 @@ function compareSamples(prior,current){
 }
 const paceNames={leve:'Leve',equilibrado:'Equilibrado',intensivo:'Intensivo'}
 const paceCost={leve:20,equilibrado:10,intensivo:5}
-export function skillsUI({getState,esc,link,title,subjects,byId,render,go,save,notify,dt,reader,download,documents:corpus,scope,units={},tribunalEditions=[]}){
+export function skillsUI({visual,getState,esc,link,title,subjects,byId,render,go,save,notify,dt,reader,download,documents:corpus,scope,units={},tribunalEditions=[]}){
  const documents=documentsForSkills(corpus,tribunalEditions)
  const allTopics=Object.values(byId).flatMap(m=>m.topics)
  const topicMap=new Map(allTopics.map(t=>[t.id,t.title]))
@@ -1006,7 +1006,7 @@ export function skillsUI({getState,esc,link,title,subjects,byId,render,go,save,n
      <p>${esc(q.why[q.answer])}</p>
      <ul>${q.options.map((v,i)=>i===q.answer?'':`<li><b>${i===pick?'Sua escolha · ':''}${esc(v)}</b> · ${esc(q.why[i])}</li>`).join('')}</ul>
      ${q.source?`<a class="inline" target="_blank" rel="noopener noreferrer" href="${esc(q.source)}">Consultar a fonte oficial em nova aba</a>`:''}
-     <p>${link('topico/'+q.topic,'Estudar este assunto','inline')} · ${esc(q.id)} · ${esc(q.origin)} · ${esc(q.review)}</p>
+     ${visual?.disclosure(q.topic)||''}<p>${link('topico/'+q.topic,'Estudar este assunto','inline')} · ${esc(q.id)} · ${esc(q.origin)} · ${esc(q.review)}</p>
    </details>`
  }
  function report(s,index){

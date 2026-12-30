@@ -91,7 +91,7 @@ export function reverseQueue(units,count,minutes=0){
  }
  return selected
 }
-export function reverseUI({bank,depthData={},getState,esc,link,back,button,title,icon,subjects,byId,render,go,save,notify,scope,errors,dt,reader}){
+export function reverseUI({visual,bank,depthData={},getState,esc,link,back,button,title,icon,subjects,byId,render,go,save,notify,scope,errors,dt,reader}){
  const $=s=>document.querySelector(s)
  const units=Object.values(bank)
  const topics=new Map(units.map(u=>[u.topic,u]))
@@ -220,7 +220,7 @@ export function reverseUI({bank,depthData={},getState,esc,link,back,button,title
     <p><b>O que a questão avalia</b> · ${esc(detail(u)?.goal||u.title)}</p>
     <details class="rvWhy" ${current(u)&&!getState().profile.quietScreen?'open':''}><summary>Comparar todas as opções</summary><ol type="A">${q.options.map((opt,i)=>`<li><b>${esc(opt)}</b> · ${i===q.answer?'Correta':'Incorreta'}${i===a.pick?' · sua escolha':''}<p>${esc(q.why[i])}</p></li>`).join('')}</ol></details>
     <details><summary>Ver o caminho em etapas</summary>${steps(u)}<p>${esc(u.example)}</p></details>
-    ${link('guia/'+u.topic,'Rever o fundamento desta questão','inline')}
+    ${visual?.disclosure(u.topic)||''}${link('guia/'+u.topic,'Rever o fundamento desta questão','inline')}
     ${a.notes?'<details><summary>Reler meu raciocínio</summary><p class="preserve">'+esc(a.notes)+'</p></details>':''}`
  }
  function learn(c,u){

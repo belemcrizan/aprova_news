@@ -1,0 +1,91 @@
+/* Ilustração e texto usam o tema atual. O texto sempre acompanha a figura. */
+.lx-lab{max-width:55rem;margin:1.25rem auto;padding:clamp(.875rem,3vw,1.8rem);line-height:1.62;overflow-wrap:anywhere}
+.lx-lab :where(h2,h3,p,figure,ol,form,fieldset){margin:0;max-width:72ch}
+.lx-lab h2{margin-block:.35em .5em}
+.lx-lab h3{font-size:1.07em;margin:1.3em 0 .6em}
+.lx-lab form{margin-block:1.1rem 0;max-width:none}
+.lx-lab :where(div,label,input,select,.actions){min-width:0}
+.lx-lab .actions{flex-wrap:wrap;gap:.4rem 1rem}
+.lx-lab :is(button,summary){max-width:100%;min-height:44px;white-space:normal;line-height:1.45}
+.lx-lab .inline{white-space:normal;text-align:left;overflow-wrap:anywhere}
+.lx-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,10rem),1fr));align-items:end;gap:.875rem}
+.lx-fields label{display:block;color:var(--fg);font-size:.95rem}
+.lx-range,.lx-note{display:block;color:var(--dim);font-size:.9em;font-weight:400}
+.lx-note{margin-top:.5rem}
+.lx-fields :is(input,select){max-width:100%;min-height:44px;font-size:1rem;font-variant-numeric:tabular-nums;text-overflow:ellipsis}
+.lx-fields label :is(input,select){border:1px solid var(--dim);color:var(--fg);background:var(--base)}
+.lx-lab :is(input,select)[aria-invalid=true]{outline:2px dashed currentColor;outline-offset:.16rem}
+.lx-lab form .actions{margin-top:1rem}
+.lx-lab .lx-status:not(:empty){margin-top:.75rem;font-size:.95rem;color:var(--primary)}
+.lx-lab .lx-status.lx-error:not(:empty){color:var(--fg);background:var(--peach);padding:.65rem .8rem;border-inline-start:.22rem solid var(--orange)}
+.lx-output{border-block-start:1px solid var(--border);margin-top:1rem}
+.lx-tools{justify-content:flex-end;padding-block:.2rem}
+.lx-model{--lx-width:32rem;font-variant-numeric:tabular-nums}
+.lx-model.lx-large{--lx-width:49rem;font-size:1.28em}
+.lx-model figure{max-width:none}
+.lx-model figcaption{font-size:1.16em;font-weight:700;line-height:1.4;color:var(--primary);margin-block:.4em .8em}
+.lx-lab .lx-desc{margin:.9rem 0 0}
+.lx-lab ol{padding-inline-start:1.4em}
+.lx-lab li{margin-block:.6em}
+.lx-lab li::marker{font-weight:bold;color:var(--primary)}
+.lx-lab .lx-clue{border-inline-start:.22rem solid var(--orange);padding:.6em 1em;background:var(--peach);margin-block:1rem}
+.lx-transfer{border-block-start:1px solid var(--border);margin-top:1.25rem}
+.lx-lab .lx-transfer summary{font-weight:700;color:var(--primary);cursor:pointer}
+.lx-lab .lx-transfer details{margin-top:.6rem}
+.lx-lab .lx-transfer details p{background:var(--soft);border-radius:.7rem;padding:1rem}
+.lx-data{margin:1.15em 0}
+.lx-data table{border-collapse:collapse;width:100%;table-layout:fixed;font-size:.95em;color:var(--fg)}
+.lx-data caption{font-weight:700;text-align:start;padding-bottom:.5em}
+.lx-data :is(th,td){padding:.55em .38em;text-align:start;border-block-end:1px solid var(--border);overflow-wrap:anywhere;white-space:normal;vertical-align:top}
+.lx-data th[scope=col]{background:var(--soft);color:var(--primary)}
+.lx-picture{max-width:var(--lx-width);margin:.75rem auto;padding:clamp(.55rem,2vw,1.15rem);border:1px solid var(--border);border-radius:1rem;background:var(--muted);color:var(--fg)}
+:is(.noVisual093,.tables093) .lx-picture{display:none}
+.lx-picture svg{display:block;max-width:100%;width:100%;height:auto;overflow:visible}
+.lx-grid{margin-inline:auto}
+.lx-grid svg{max-height:26rem}
+.lx-scale,.lx-pairs,.lx-place,.lx-dialog,.lx-sequence,.lx-symbols,.lx-link{display:flex;align-items:stretch;justify-content:space-between;flex-wrap:wrap;gap:.55rem}
+.lx-scale{font-weight:700;padding-inline:3%;line-height:1.4;font-size:.9em}
+.lx-scale.lx-ticks{display:grid;grid-template-columns:1fr 4fr 1fr;padding-inline:0;gap:0}
+.lx-ticks span{text-align:center}
+.lx-pairs,.lx-strips,.lx-dialog,.lx-place,.lx-sequence,.lx-symbols{font-size:.94em;text-align:center}
+.lx-strips svg+div{margin-top:1rem}
+.lx-strips div{font-weight:bold}
+.lx-pairs>div,.lx-dialog>div,.lx-sequence>div,.lx-symbols>div,.lx-place>div{background:var(--base);border:1px solid var(--border);border-radius:.7rem;padding:.58em;flex:1 1 7rem}
+.lx-pairs strong,.lx-dialog strong{display:block;font-size:1.15em;color:var(--primary)}
+.lx-pairs strong{margin-top:.15em}
+.lx-lab[data-lx^="D11"] .lx-pairs,.lx-lab[data-lx^="D18"] .lx-pairs,.lx-grid+.lx-pairs{margin-top:1rem}
+.lx-place>div{flex-basis:5.3rem}
+.lx-place strong{color:var(--primary);font-size:1.5em}
+.lx-place svg{margin:.4rem auto;max-width:4em}
+.lx-dialog>div,.lx-symbols>div{flex-basis:11rem}
+.lx-dialog svg{max-width:10em;margin:auto auto .65rem}
+.lx-dialog u{text-underline-offset:.18em;text-decoration-thickness:2px}
+.lx-dialog strong{margin-top:.4em}
+.lx-sequence>div{display:grid;gap:.45em;flex-basis:8rem}
+.lx-sequence .lx-missing,.lx-phrase .lx-missing{border:1px dashed var(--dim);background:transparent}
+.lx-phrase{display:grid;gap:.5em}
+.lx-phrase>div{background:var(--base);padding:.7em .85em;border-radius:.55em;border-left:.22rem solid var(--primary)}
+.lx-phrase b{display:block;color:var(--primary);font-size:.92em}
+.lx-link>*{flex:1 1 8em;align-content:center}
+.lx-link b{flex:0 1 auto;color:var(--on);background:var(--primary);border-radius:.6em;padding:.5em .75em;align-self:center;text-align:center}
+.lx-plan>div+div{margin-top:.8em}
+.lx-plan span{font-size:.92em}
+.lx-bars>div{display:flex;align-items:center;gap:.65em;flex-wrap:wrap;margin-block:.5em;font-size:.9em}
+.lx-bars b{flex:0 1 5.6em}
+.lx-bars strong{flex:0 1 3em;text-align:end}
+.lx-track,.lx-bars span{display:flex;box-sizing:content-box;background:var(--base);outline:1px solid var(--dim);height:1em}
+.lx-track{margin:.55em .1em;justify-content:space-between}
+.lx-bars span{flex:1 1 5em}
+.lx-track i,.lx-bars i{display:block;height:100%;background:var(--primary)}
+.lx-track em{display:block;background:repeating-linear-gradient(120deg,var(--orange) 0 4px,var(--peach) 4px 7px)}
+@media(max-width:36rem){
+ .lx-lab .actions{display:grid;grid-template-columns:minmax(0,1fr);gap:.4rem}
+ .lx-lab button{width:100%}
+ .lx-lab .lx-fields{grid-template-columns:minmax(0,1fr)}
+ .lx-link{display:grid;grid-template-columns:minmax(0,1fr)}
+ .lx-link b{justify-self:start}
+}
+@media(forced-colors:active){
+ .lx-lab :is(button,input,select,summary){border:1px solid ButtonText}
+ .lx-picture{display:none}
+}

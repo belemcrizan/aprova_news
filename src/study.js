@@ -95,7 +95,7 @@ const selected=on=>on?'selected':''
 const checked=on=>on?'checked':''
 
 // A interface recebe os mesmos controles, preferências e bloqueios das aulas.
-export function studyUI({calibration:cal,corpus,planner,studyOrigin,originMode,getErrors,depthData,catalog,blueprints,byId,subjects,levels,difficultyHelp,
+export function studyUI({visual,calibration:cal,corpus,planner,studyOrigin,originMode,getErrors,depthData,catalog,blueprints,byId,subjects,levels,difficultyHelp,
  esc,back,link,button,row,badge,title,icon,dt,pct,readingList,openable,shuffle,getState,save,go,pop,render,notify,download,humanize=()=>{},reverseShortcut,mockComments09={}}){
  const $=s=>document.querySelector(s)
  const rounds=()=>getState().mocks||[]
@@ -422,7 +422,7 @@ export function studyUI({calibration:cal,corpus,planner,studyOrigin,originMode,g
       <p>${esc(depthData[item.topicId].lesson)}</p><p>${esc(depthData[item.topicId].examples[0][0])}</p>
       <p>${esc(depthData[item.topicId].examples[0][1])}</p></details>
      ${doc?`<details><summary>Origem da questão</summary><p>Questão autoral · ${esc(doc.title)}. ${docLink(doc)}</p>${alignment?`<p>Assunto do concurso · ${esc(alignment.title)}. ${esc(alignment.locator)}</p>`:''}<p>Exigência de raciocínio · ${esc(item.levelReason)}</p></details>`:''}
-     <p>Rever o assunto · ${revisit(item.topicId)}</p>
+     ${visual?.disclosure(item.topicId)||''}<p>Rever o assunto · ${revisit(item.topicId)}</p>
      <div class="actions">${reverseShortcut?.(item.module)||link('reverso/'+item.module,'Estudo reverso','btn ghost')}${button('mockReviewTopic:'+item.topicId,status(item.topicId)===1?'Retirar da revisão':'Rever mais tarde','inline','aria-pressed="'+(status(item.topicId)===1)+'"')}</div>`
  }
  const noteField=(index,i)=>{

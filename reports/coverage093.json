@@ -1,0 +1,659 @@
+{
+  "edition": "0.9.3",
+  "axes": 10,
+  "subjects": 60,
+  "modules": 364,
+  "topics": 594,
+  "pairedTopics": 594,
+  "newExamItems": 0,
+  "newAssessmentStimuli": 0,
+  "subjectCovers": 60,
+  "axisCovers": 10,
+  "pictograms": 14,
+  "scenes": 60,
+  "labs": 19,
+  "newLabs": 18,
+  "specificTopics": 70,
+  "specificModules": 68,
+  "externalReview": false,
+  "svgBytes": {
+    "min": 1698,
+    "max": 8145,
+    "materialized": 222869,
+    "source": 38976
+  },
+  "byAxis": [
+    {
+      "id": "I",
+      "disciplines": 7,
+      "modules": 48,
+      "pairedTopics": 136,
+      "scenes": 7,
+      "labs": 3,
+      "specificTopics": 9
+    },
+    {
+      "id": "II",
+      "disciplines": 9,
+      "modules": 50,
+      "pairedTopics": 84,
+      "scenes": 9,
+      "labs": 9,
+      "specificTopics": 14
+    },
+    {
+      "id": "III",
+      "disciplines": 6,
+      "modules": 39,
+      "pairedTopics": 59,
+      "scenes": 6,
+      "labs": 2,
+      "specificTopics": 7
+    },
+    {
+      "id": "IV",
+      "disciplines": 8,
+      "modules": 44,
+      "pairedTopics": 56,
+      "scenes": 8,
+      "labs": 0,
+      "specificTopics": 8
+    },
+    {
+      "id": "V",
+      "disciplines": 6,
+      "modules": 27,
+      "pairedTopics": 37,
+      "scenes": 6,
+      "labs": 2,
+      "specificTopics": 7
+    },
+    {
+      "id": "VI",
+      "disciplines": 9,
+      "modules": 64,
+      "pairedTopics": 98,
+      "scenes": 9,
+      "labs": 0,
+      "specificTopics": 9
+    },
+    {
+      "id": "VII",
+      "disciplines": 7,
+      "modules": 37,
+      "pairedTopics": 42,
+      "scenes": 7,
+      "labs": 2,
+      "specificTopics": 8
+    },
+    {
+      "id": "VIII",
+      "disciplines": 5,
+      "modules": 29,
+      "pairedTopics": 40,
+      "scenes": 5,
+      "labs": 1,
+      "specificTopics": 5
+    },
+    {
+      "id": "IX",
+      "disciplines": 2,
+      "modules": 14,
+      "pairedTopics": 22,
+      "scenes": 2,
+      "labs": 0,
+      "specificTopics": 2
+    },
+    {
+      "id": "X",
+      "disciplines": 1,
+      "modules": 12,
+      "pairedTopics": 20,
+      "scenes": 1,
+      "labs": 0,
+      "specificTopics": 1
+    }
+  ],
+  "byDiscipline": [
+    {
+      "id": "D01",
+      "axis": "I",
+      "modules": 15,
+      "pairedTopics": 57,
+      "scenes": 1,
+      "labs": 1,
+      "specificTopics": 1
+    },
+    {
+      "id": "D02",
+      "axis": "I",
+      "modules": 8,
+      "pairedTopics": 21,
+      "scenes": 1,
+      "labs": 1,
+      "specificTopics": 2
+    },
+    {
+      "id": "D03",
+      "axis": "I",
+      "modules": 5,
+      "pairedTopics": 16,
+      "scenes": 1,
+      "labs": 0,
+      "specificTopics": 1
+    },
+    {
+      "id": "D04",
+      "axis": "I",
+      "modules": 5,
+      "pairedTopics": 11,
+      "scenes": 1,
+      "labs": 0,
+      "specificTopics": 1
+    },
+    {
+      "id": "D05",
+      "axis": "I",
+      "modules": 5,
+      "pairedTopics": 14,
+      "scenes": 1,
+      "labs": 1,
+      "specificTopics": 2
+    },
+    {
+      "id": "D06",
+      "axis": "I",
+      "modules": 5,
+      "pairedTopics": 10,
+      "scenes": 1,
+      "labs": 0,
+      "specificTopics": 1
+    },
+    {
+      "id": "D07",
+      "axis": "I",
+      "modules": 5,
+      "pairedTopics": 7,
+      "scenes": 1,
+      "labs": 0,
+      "specificTopics": 1
+    },
+    {
+      "id": "D08",
+      "axis": "II",
+      "modules": 8,
+      "pairedTopics": 12,
+      "scenes": 1,
+      "labs": 4,
+      "specificTopics": 4
+    },
+    {
+      "id": "D09",
+      "axis": "II",
+      "modules": 9,
+      "pairedTopics": 17,
+      "scenes": 1,
+      "labs": 0,
+      "specificTopics": 1
+    },
+    {
+      "id": "D10",
+      "axis": "II",
+      "modules": 5,
+      "pairedTopics": 10,
+      "scenes": 1,
+      "labs": 1,
+      "specificTopics": 1
+    },
+    {
+      "id": "D11",
+      "axis": "II",
+      "modules": 4,
+      "pairedTopics": 6,
+      "scenes": 1,
+      "labs": 1,
+      "specificTopics": 2
+    },
+    {
+      "id": "D12",
+      "axis": "II",
+      "modules": 5,
+      "pairedTopics": 8,
+      "scenes": 1,
+      "labs": 0,
+      "specificTopics": 1
+    },
+    {
+      "id": "D13",
+      "axis": "II",
+      "modules": 4,
+      "pairedTopics": 6,
+      "scenes": 1,
+      "labs": 1,
+      "specificTopics": 2
+    },
+    {
+      "id": "D14",
+      "axis": "II",
+      "modules": 5,
+      "pairedTopics": 11,
+      "scenes": 1,
+      "labs": 1,
+      "specificTopics": 1
+    },
+    {
+      "id": "D15",
+      "axis": "II",
+      "modules": 6,
+      "pairedTopics": 9,
+      "scenes": 1,
+      "labs": 0,
+      "specificTopics": 1
+    },
+    {
+      "id": "D16",
+      "axis": "II",
+      "modules": 4,
+      "pairedTopics": 5,
+      "scenes": 1,
+      "labs": 1,
+      "specificTopics": 1
+    },
+    {
+      "id": "D17",
+      "axis": "III",
+      "modules": 5,
+      "pairedTopics": 6,
+      "scenes": 1,
+      "labs": 1,
+      "specificTopics": 1
+    },
+    {
+      "id": "D18",
+      "axis": "III",
+      "modules": 9,
+      "pairedTopics": 12,
+      "scenes": 1,
+      "labs": 1,
+      "specificTopics": 2
+    },
+    {
+      "id": "D19",
+      "axis": "III",
+      "modules": 8,
+      "pairedTopics": 12,
+      "scenes": 1,
+      "labs": 0,
+      "specificTopics": 1
+    },
+    {
+      "id": "D20",
+      "axis": "III",
+      "modules": 6,
+      "pairedTopics": 9,
+      "scenes": 1,
+      "labs": 0,
+      "specificTopics": 1
+    },
+    {
+      "id": "D21",
+      "axis": "III",
+      "modules": 6,
+      "pairedTopics": 10,
+      "scenes": 1,
+      "labs": 0,
+      "specificTopics": 1
+    },
+    {
+      "id": "D22",
+      "axis": "III",
+      "modules": 5,
+      "pairedTopics": 10,
+      "scenes": 1,
+      "labs": 0,
+      "specificTopics": 1
+    },
+    {
+      "id": "D23",
+      "axis": "IV",
+      "modules": 6,
+      "pairedTopics": 8,
+      "scenes": 1,
+      "labs": 0,
+      "specificTopics": 1
+    },
+    {
+      "id": "D24",
+      "axis": "IV",
+      "modules": 6,
+      "pairedTopics": 6,
+      "scenes": 1,
+      "labs": 0,
+      "specificTopics": 1
+    },
+    {
+      "id": "D25",
+      "axis": "IV",
+      "modules": 5,
+      "pairedTopics": 5,
+      "scenes": 1,
+      "labs": 0,
+      "specificTopics": 1
+    },
+    {
+      "id": "D26",
+      "axis": "IV",
+      "modules": 5,
+      "pairedTopics": 6,
+      "scenes": 1,
+      "labs": 0,
+      "specificTopics": 1
+    },
+    {
+      "id": "D27",
+      "axis": "IV",
+      "modules": 5,
+      "pairedTopics": 6,
+      "scenes": 1,
+      "labs": 0,
+      "specificTopics": 1
+    },
+    {
+      "id": "D28",
+      "axis": "IV",
+      "modules": 4,
+      "pairedTopics": 4,
+      "scenes": 1,
+      "labs": 0,
+      "specificTopics": 1
+    },
+    {
+      "id": "D29",
+      "axis": "IV",
+      "modules": 7,
+      "pairedTopics": 11,
+      "scenes": 1,
+      "labs": 0,
+      "specificTopics": 1
+    },
+    {
+      "id": "D30",
+      "axis": "IV",
+      "modules": 6,
+      "pairedTopics": 10,
+      "scenes": 1,
+      "labs": 0,
+      "specificTopics": 1
+    },
+    {
+      "id": "D31",
+      "axis": "V",
+      "modules": 4,
+      "pairedTopics": 4,
+      "scenes": 1,
+      "labs": 1,
+      "specificTopics": 1
+    },
+    {
+      "id": "D32",
+      "axis": "V",
+      "modules": 5,
+      "pairedTopics": 9,
+      "scenes": 1,
+      "labs": 0,
+      "specificTopics": 1
+    },
+    {
+      "id": "D33",
+      "axis": "V",
+      "modules": 4,
+      "pairedTopics": 4,
+      "scenes": 1,
+      "labs": 0,
+      "specificTopics": 1
+    },
+    {
+      "id": "D34",
+      "axis": "V",
+      "modules": 4,
+      "pairedTopics": 5,
+      "scenes": 1,
+      "labs": 0,
+      "specificTopics": 1
+    },
+    {
+      "id": "D35",
+      "axis": "V",
+      "modules": 5,
+      "pairedTopics": 7,
+      "scenes": 1,
+      "labs": 1,
+      "specificTopics": 2
+    },
+    {
+      "id": "D36",
+      "axis": "V",
+      "modules": 5,
+      "pairedTopics": 8,
+      "scenes": 1,
+      "labs": 0,
+      "specificTopics": 1
+    },
+    {
+      "id": "D37",
+      "axis": "VI",
+      "modules": 12,
+      "pairedTopics": 16,
+      "scenes": 1,
+      "labs": 0,
+      "specificTopics": 1
+    },
+    {
+      "id": "D38",
+      "axis": "VI",
+      "modules": 11,
+      "pairedTopics": 17,
+      "scenes": 1,
+      "labs": 0,
+      "specificTopics": 1
+    },
+    {
+      "id": "D39",
+      "axis": "VI",
+      "modules": 6,
+      "pairedTopics": 9,
+      "scenes": 1,
+      "labs": 0,
+      "specificTopics": 1
+    },
+    {
+      "id": "D40",
+      "axis": "VI",
+      "modules": 6,
+      "pairedTopics": 8,
+      "scenes": 1,
+      "labs": 0,
+      "specificTopics": 1
+    },
+    {
+      "id": "D41",
+      "axis": "VI",
+      "modules": 6,
+      "pairedTopics": 8,
+      "scenes": 1,
+      "labs": 0,
+      "specificTopics": 1
+    },
+    {
+      "id": "D42",
+      "axis": "VI",
+      "modules": 6,
+      "pairedTopics": 8,
+      "scenes": 1,
+      "labs": 0,
+      "specificTopics": 1
+    },
+    {
+      "id": "D43",
+      "axis": "VI",
+      "modules": 5,
+      "pairedTopics": 9,
+      "scenes": 1,
+      "labs": 0,
+      "specificTopics": 1
+    },
+    {
+      "id": "D44",
+      "axis": "VI",
+      "modules": 5,
+      "pairedTopics": 6,
+      "scenes": 1,
+      "labs": 0,
+      "specificTopics": 1
+    },
+    {
+      "id": "D45",
+      "axis": "VI",
+      "modules": 7,
+      "pairedTopics": 17,
+      "scenes": 1,
+      "labs": 0,
+      "specificTopics": 1
+    },
+    {
+      "id": "D46",
+      "axis": "VII",
+      "modules": 5,
+      "pairedTopics": 6,
+      "scenes": 1,
+      "labs": 0,
+      "specificTopics": 1
+    },
+    {
+      "id": "D47",
+      "axis": "VII",
+      "modules": 5,
+      "pairedTopics": 5,
+      "scenes": 1,
+      "labs": 0,
+      "specificTopics": 1
+    },
+    {
+      "id": "D48",
+      "axis": "VII",
+      "modules": 5,
+      "pairedTopics": 6,
+      "scenes": 1,
+      "labs": 0,
+      "specificTopics": 1
+    },
+    {
+      "id": "D49",
+      "axis": "VII",
+      "modules": 6,
+      "pairedTopics": 8,
+      "scenes": 1,
+      "labs": 1,
+      "specificTopics": 1
+    },
+    {
+      "id": "D50",
+      "axis": "VII",
+      "modules": 6,
+      "pairedTopics": 7,
+      "scenes": 1,
+      "labs": 0,
+      "specificTopics": 1
+    },
+    {
+      "id": "D51",
+      "axis": "VII",
+      "modules": 5,
+      "pairedTopics": 5,
+      "scenes": 1,
+      "labs": 0,
+      "specificTopics": 1
+    },
+    {
+      "id": "D52",
+      "axis": "VII",
+      "modules": 5,
+      "pairedTopics": 5,
+      "scenes": 1,
+      "labs": 1,
+      "specificTopics": 2
+    },
+    {
+      "id": "D53",
+      "axis": "VIII",
+      "modules": 7,
+      "pairedTopics": 10,
+      "scenes": 1,
+      "labs": 0,
+      "specificTopics": 1
+    },
+    {
+      "id": "D54",
+      "axis": "VIII",
+      "modules": 6,
+      "pairedTopics": 7,
+      "scenes": 1,
+      "labs": 1,
+      "specificTopics": 1
+    },
+    {
+      "id": "D55",
+      "axis": "VIII",
+      "modules": 5,
+      "pairedTopics": 7,
+      "scenes": 1,
+      "labs": 0,
+      "specificTopics": 1
+    },
+    {
+      "id": "D56",
+      "axis": "VIII",
+      "modules": 6,
+      "pairedTopics": 8,
+      "scenes": 1,
+      "labs": 0,
+      "specificTopics": 1
+    },
+    {
+      "id": "D57",
+      "axis": "VIII",
+      "modules": 5,
+      "pairedTopics": 8,
+      "scenes": 1,
+      "labs": 0,
+      "specificTopics": 1
+    },
+    {
+      "id": "D58",
+      "axis": "IX",
+      "modules": 7,
+      "pairedTopics": 14,
+      "scenes": 1,
+      "labs": 0,
+      "specificTopics": 1
+    },
+    {
+      "id": "D59",
+      "axis": "IX",
+      "modules": 7,
+      "pairedTopics": 8,
+      "scenes": 1,
+      "labs": 0,
+      "specificTopics": 1
+    },
+    {
+      "id": "D60",
+      "axis": "X",
+      "modules": 12,
+      "pairedTopics": 20,
+      "scenes": 1,
+      "labs": 0,
+      "specificTopics": 1
+    }
+  ]
+}

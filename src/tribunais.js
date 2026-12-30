@@ -1323,7 +1323,7 @@ const judicial={
  'Parecer':['No cenário descrito, parecer é manifestação técnica ou opinativa. Seus efeitos dependem das normas aplicáveis e ele não substitui a decisão do colegiado.','O Ministério Público oferece parecer sobre a questão jurídica. O órgão julgador examina as razões e decide.'],
  'Decisão interlocutória':['O juiz resolve questão sem preencher os requisitos de sentença. É uma decisão, diferentemente do simples despacho.','Durante a instrução, o juiz decide a controvérsia sobre a produção de prova. O processo continua.']
 }
-export function tribunalUI({esc,link,title,getState,save,reader}){
+export function tribunalUI({visual,esc,link,title,getState,save,reader}){
  let filters={}
  const previous=id=>getState().courtTraining?.[id]
  function session(id){
@@ -1496,6 +1496,7 @@ export function tribunalUI({esc,link,title,getState,save,reader}){
     ${u?'<details><summary>A regra na prática</summary><p>'+esc(u.rule)+'</p><p>'+esc(u.example)+'</p></details>':''}
     ${tip?'<p><b>Ponto de atenção</b> · '+esc(tip)+'</p>':''}
     <p class="source">${u?external([u.source,u.url])+' · '+esc(u.articles):external(e.docs[0])+' · '+esc(q.section==='P'?e.languageSource:q.subject)+' · referência do programa'}</p>
+    ${visual?.disclosure(q.topic,'Comparar exemplos do objetivo')||''}
     <div class="actions">${final?link('guia/'+q.topic,'Rever o guia desta questão','btn ghost'):''}
      ${link(href,'Estudar o módulo '+q.topic.slice(0,7),'inline')+link('topico/'+q.topic,'Ver a habilidade','inline')}</div>
    </section>`
