@@ -89,6 +89,10 @@ test('Versão clássica e mudança de perfil não apagam nem reabrem o primeiro 
    s.studyMode='free'
    const prior=createSession(s,old,id,'exam')
    assert.equal(prior.formCode,undefined)
+   // Fixe a versão do cenário legado. A partir de 0.6 todos os módulos
+   // objetivos têm código, inclusive o banco clássico após esgotar A e B.
+   assert.throws(()=>replaySession(s,content,prior),/versão/)
+   prior.origin.edition='0.5.0'
    const replay=replaySession(s,content,prior)
    const discardIds=exam=>exam.items.map(({id,...fields})=>fields)
    assert.deepEqual(discardIds(replay),discardIds(prior))

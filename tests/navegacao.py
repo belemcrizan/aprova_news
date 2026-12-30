@@ -138,7 +138,9 @@ with sync_playwright() as pw:
   click('startExam:D46.M01')
   loc('.option').first.wait_for()
   exam=state()['sessions']['exam']
-  assert len(exam['items'])==30 and any(q['family']=='D46.M01.C01' for q in exam['items'])
+  assert exam['formCode']=='AP6-A' and len(exam['items'])==30
+  assert all(q['itemId'].startswith('D46.M01.AP6-A.') for q in exam['items'])
+  assert {q['section'] for q in exam['items']}==set(range(1,6))
   for i,q in enumerate(exam['items'][:24]):
    loc('.option').nth(q['answer']).click()
    click('next')
@@ -163,6 +165,25 @@ with sync_playwright() as pw:
   go('aula/D46.M02')
   assert loc('.unit:visible').count()==1
   p.set_viewport_size({'width':320,'height':810})
+  # A aplicação exclusiva C01 continua protegida no banco clássico.
+  # Entregue B antes de testar a tentativa seguinte, sem apagar o domínio.
+  for code in ('AP6-B','classic'):
+   go('aula/D46.M01')
+   click('exam:D46.M01')
+   click('startExam:D46.M01')
+   loc('.option').first.wait_for()
+   exam=state()['sessions']['exam']
+   assert exam['formCode']==code
+   if code=='classic':
+    assert len(exam['items'])==30 and any(q['family']=='D46.M01.C01' for q in exam['items'])
+   else:
+    assert len(exam['items'])==30 and all(q['itemId'].startswith('D46.M01.AP6-B.') for q in exam['items'])
+   click('confirmSubmit')
+   loc('[data-do^="finish:"]').click()
+   loc('.resultbig').wait_for()
+   reload()
+   go('aula/D46.M02')
+   assert loc('.unit:visible').count()==1
   go('aula/D46.M01')
   click('configure:D46.M01')
   loc('#trainForm [name=level]').select_option("7")

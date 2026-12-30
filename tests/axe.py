@@ -1,6 +1,6 @@
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-import os
+import os, sys
 
 # O script usa apenas a cópia local do axe-core indicada por quem executa o teste.
 axe_path = Path(os.environ['AXE_PATH']).resolve(strict=True)
@@ -10,7 +10,7 @@ with sync_playwright() as pw:
  p=b.new_page(viewport={'width':1280,'height':920})
  p.set_default_timeout(5000)
  p.on('pageerror',lambda e:errors.append(str(e)))
- p.goto(Path('Aprova_Concursos.html').absolute().as_uri())
+ p.goto('http://127.0.0.1:4173/' if 'servidor' in sys.argv else Path('Aprova_Concursos.html').absolute().as_uri())
  p.add_script_tag(path=axe_path)
  l=p.locator
  def click(act):l('[data-do="'+act+'"]:visible').first.click()

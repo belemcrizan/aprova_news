@@ -132,13 +132,13 @@ export const corpus=[
 
 // Exclusivo do compilador local. A origem associa a habilidade ao programa,
 // sem inferir que a questão tenha sido aplicada nem usar o gabarito da banca.
-export function documentaryItems(text){
+export function documentaryItems(text,registry=corpus,source='documental.banco'){
  const ids=new Set(),prompts=new Set(),items=[]
  for(const [n,line] of text.split(/\r?\n/).entries()){
   if(!line.trim())continue
   const fields=line.split('|').map(s=>s.trim())
   const [ref,topicId,lv,skill,levelReason,prompt,correct,a,b,c,d,reason,...distractions]=fields
-  const [corpusId,number]=ref.split('.'),exam=corpus.find(e=>e.id===corpusId)
+  const [corpusId,number]=ref.split('.'),exam=registry.find(e=>e.id===corpusId)
   const requirement=exam?.requirements.find(r=>r.topics.includes(topicId))
   const options=[correct,a,b,c,d],level=Number(lv)
   const key=prompt?.normalize('NFC').toLocaleLowerCase('pt-BR').replace(/\s+/g,' ')
@@ -146,10 +146,10 @@ export function documentaryItems(text){
   if(fields.length!==16||fields.some(x=>!x||/<\/script/i.test(x))||!requirement||
     !/^[A-Z]+\d{2}\.\d{2}$/.test(ref)||number==='00'||!/^[1-7]$/.test(lv)||
     ids.has(ref)||prompts.has(key)||new Set(options.map(s=>s.normalize('NFC'))).size!==5||
-    new Set(distractions).size!==4)throw Error('documental.banco linha '+(n+1)+' inválida ou repetida')
+    new Set(distractions).size!==4)throw Error(source+' linha '+(n+1)+' inválida ou repetida')
   ids.add(ref);prompts.add(key)
   items.push({id,topicId,module:topicId.slice(0,7),objective:topicId+'.O1',family:topicId,revision:1,
-   source:'documental.banco',corpusId,requirementId:requirement.id,skill,levelReason,level,prompt,
+   source,corpusId,requirementId:requirement.id,skill,levelReason,level,prompt,
    options,reason,distractions,bank:'simulado',review:'pending'})
  }
  return items

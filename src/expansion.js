@@ -110,12 +110,13 @@ function caseItem(id,fields){
 }
 
 export function materialize(data){
- return Object.fromEntries(Object.entries(data).map(([id,{intro,cards,transfer}])=>{
+ return Object.fromEntries(Object.entries(data).map(([id,{intro,cards,transfer,beforeEC142}])=>{
    const sections=cards.map(([title,body,example,solution,misconception],i)=>({
      id:label(id,i),title,body,example,solution,misconception
    }))
    return [id,{expanded:true,status:'pilot_available',objective:'Aplicar e distinguir '+cards.map(c=>c[0]).join(' · ')+'.',
      guide:buildGuide(intro,cards,id),sections,transfer:transfer&&caseItem(id,transfer),
+     ...(beforeEC142?{priorMake:(level,index,seed,bank,focus)=>compose(id,cards.with(2,beforeEC142),level,index,seed,bank,focus)}:{}),
      trap:'Evite esta conclusão sobre o último exemplo — “'+cards[4][4]+'” '+cards[4][3],
      make:(level,index,seed,bank='practice',focus='')=>compose(id,cards,level,index,seed,bank,focus)}]
  }))

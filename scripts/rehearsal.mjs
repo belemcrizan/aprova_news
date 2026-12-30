@@ -1,16 +1,9 @@
 // Ensaio sintético em memória. Não abre dados de estudantes nem grava backups.
 import assert from 'node:assert/strict'
-import {portuguese} from '../src/portuguese.js'
-import {math} from '../src/math.js'
-import {reading} from '../src/reading.js'
-import {courseData} from '../src/courseData.js'
-import {materialize} from '../src/expansion.js'
-import {passageForm,formModules} from '../src/forms.js'
+import {modules} from './registry.mjs'
 import {fresh,mastery,createSession,submit,replaySession,assess} from '../src/engine.js'
 import {serializeProgress,restoreItems} from '../src/progress.js'
 
-const modules={...portuguese,...math,...reading,...materialize(courseData)}
-for(const id of formModules)modules[id].passageForm=passageForm
 const s=fresh()
 s.studyMode='free'
 s.profile.school='Superior'

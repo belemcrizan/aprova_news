@@ -1,4 +1,4 @@
-# Simulados de prática · 0.5.0
+# Simulados de prática · 0.6.0
 
 ## Escolha a sessão
 
@@ -6,12 +6,12 @@
 | --- | --- | --- |
 | Todos os assuntos disponíveis | Banco elegível pelo modo de estudo, com filtros de eixo e matéria | O perfil de treino determina a apresentação. |
 | Meu foco | Assuntos do plano ativo na revisão selecionada | Pode incluir exercícios gerais vinculados aos temas e matérias extras inseridas pelo estudante. |
-| Recorte de prova real | Vinte questões autorais por recorte em FLORES24, IBGE25, CAMARA23 ou PRF18 | A organizadora e a escolaridade vêm do caderno. Não há reprodução da prova completa nem da classificação oficial. |
+| Recorte de prova real | Vinte questões autorais por recorte em cada um dos [dez concursos](EDITAIS_E_PROVAS.md) | A organizadora e a escolaridade vêm do caderno. Não há reprodução da prova completa nem da classificação oficial. |
 | Lacunas | Módulos com erros nos treinos e provas e assuntos errados ou em branco nos simulados | Um erro é um sinal de revisão. O histórico pode conter pontos já superados. |
 | Cumulativo | Módulos com aula consultada | Uma visita não comprova aprendizado. |
 | Praticar este assunto | Um registro específico do aprofundamento | A seleção automática prioriza o primeiro item ainda inédito do registro. |
 
-O conjunto inicial de 690 itens foi preservado. O arquivo [documental.banco](../content/trilhas/documental.banco) acrescenta 80 casos inéditos, com resolução e comentários para os quatro distratores de cada caso. Há **770 itens em 594 famílias** agrupadas por registro curricular. Os 168 itens das [provas reservadas](ASSESSMENT_SPEC.md) são independentes desse inventário de simulados. As demais propostas de escrita seguem na oficina.
+O conjunto inicial de 690 itens foi preservado. O arquivo [documental.banco](../content/trilhas/documental.banco) acrescenta 80 casos inéditos, com resolução e comentários para os quatro distratores de cada caso. O [novo banco](../content/trilhas/adicional.banco) acrescenta 120 itens nos [outros seis concursos](RECORTES_06.md). Há **890 itens em 594 famílias** agrupadas por registro curricular. As 30.156 tarefas possíveis das [provas reservadas](PROVAS_06.md) são independentes desse inventário de simulados. As demais propostas de escrita seguem na oficina.
 
 A sessão admite 1, 5, 10, 15, 20, 30, 40, 60, 80, 100 ou 120 questões, conforme o estoque. O filtro exige um item por família na sessão. Por padrão, exclui itens já usados. Permitir repetições inclui casos vistos em sessões anteriores. Isso nunca permite duplicar a mesma família na sessão atual. Quando a quantidade não cabe, o usuário vê a disponibilidade e pode reduzir o tamanho ou ampliar o recorte.
 

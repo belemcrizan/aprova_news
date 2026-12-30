@@ -45,7 +45,8 @@ export function focusUI({catalog,corpus,depthData,model,latestFocus,focusList,co
   <p>Essas condições descrevem o concurso. No Aprova, o simulado é um treino autoral e a prova do módulo exige ao menos 80%.</p>
   <ul>${d.documents.map(x=>`<li>${external(x.url,x.title)} · ${esc(x.locator)}</li>`).join('')}</ul>
   <p>${esc(d.note||'Confira o caderno e as retificações para o seu cargo.')}</p>
-  ${link('foco/'+d.id,'Usar este recorte')}</details>`
+  ${d.mockRequirements?`<p>Assuntos adicionais do treino documental</p><ul>${d.mockRequirements.map(r=>`<li>${esc(r.title)} · ${esc(r.locator)}</li>`).join('')}</ul>`:''}
+  <div class="actions">${link('foco/'+d.id,'Usar este recorte')}${link('simulados/'+d.id,'Treinar este concurso','btn ghost')}</div></details>`
  }
  function mapping(f,detail,cov){
   const {requirements:req,doc}=detail

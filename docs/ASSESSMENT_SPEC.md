@@ -1,5 +1,7 @@
 # Provas de passagem reservadas · 0.5.0
 
+Este registro descreve as duas primeiras reservas, preservadas na versão 0.6.0. Veja [as especificações dos outros 357 módulos](PROVAS_06.md) e o inventário consolidado.
+
 ## Contrato do piloto
 
 D01.M04 (Acentuação) e D08.M07 (Proporcionalidade) têm dois cadernos autorais de uso exclusivo na passagem. A forma AP5-A é usada na primeira prova nova do módulo e AP5-B na seguinte. Uma troca de escolaridade, edital, formato ou modo não limpa o histórico. O controle de exposição considera as tentativas registradas. O descarte de uma tentativa sem entrega não comprova exposição nem produz domínio.

@@ -1,6 +1,8 @@
 import {strict as assert} from 'node:assert'
 import {readFileSync, readdirSync, writeFileSync} from 'node:fs'
 import {documentaryItems} from '../src/corpus.js'
+import {additionalCorpus} from '../src/additional.js'
+import {extraLinks} from '../src/extraLinks.js'
 import {blueprints} from '../src/blueprints.js'
 
 const norm=s=>s.normalize('NFC').toLowerCase().replace(/\s+/g,' ').trim()
@@ -43,12 +45,19 @@ export function deepen(catalog,base){
  assert.equal(new Set(blueprints.map(b=>b.id)).size,32)
  for(const b of blueprints)assert([2,4,5].includes(b.choices)&&b.penalty===Number(b.choices===2)&&b.reference&&new URL(b.url).protocol==='https:')
  const documentary=documentaryItems(readFileSync('content/trilhas/documental.banco','utf8'))
- for(const q of documentary){
+ const exams=additionalCorpus.map(d=>({...d,requirements:extraLinks[d.id]}))
+ const extra=documentaryItems(readFileSync('content/trilhas/adicional.banco','utf8'),exams,'adicional.banco')
+ for(const exam of exams){
+   const subset=extra.filter(q=>q.corpusId===exam.id)
+   assert.equal(subset.length,20,exam.id+' precisa de 20 casos')
+   assert.equal(new Set(subset.map(q=>q.family)).size,20,exam.id+' repete uma família')
+ }
+ for(const q of [...documentary,...extra]){
    assert(topics.has(q.topicId)&&!bank.has(q.id)&&!prompts.has(norm(q.prompt))&&!examples.has(norm(q.prompt)),q.id+' vínculo inválido ou repetido')
    prompts.add(norm(q.prompt))
  }
  const items=[...bank.values()].sort((a,b)=>a.id.localeCompare(b.id))
  assert.equal(new Set(items.map(q=>q.level)).size,7)
- writeFileSync('src/depthData.js','// Gerado a partir de content/trilhas/.\nexport const depthData = '+JSON.stringify(Object.fromEntries(ids.map(id=>[id,topics.get(id)])))+'\nexport const depthItems = '+JSON.stringify(items)+'\nexport const documentaryBank = '+JSON.stringify(documentary)+'\n')
- console.log(topics.size,'aprofundamentos,',2*topics.size,'exemplos e',items.length+documentary.length,'questões autorais de simulado')
+ writeFileSync('src/depthData.js','// Gerado a partir de content/trilhas/.\nexport const depthData = '+JSON.stringify(Object.fromEntries(ids.map(id=>[id,topics.get(id)])))+'\nexport const depthItems = '+JSON.stringify(items)+'\nexport const documentaryBank = '+JSON.stringify(documentary)+'\nexport const additionalBank = '+JSON.stringify(extra)+'\n')
+ console.log(topics.size,'aprofundamentos,',2*topics.size,'exemplos e',items.length+documentary.length+extra.length,'questões autorais de simulado')
 }

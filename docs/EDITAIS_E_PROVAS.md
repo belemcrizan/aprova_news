@@ -4,15 +4,15 @@
 
 Em **Meus editais → Concursos documentados**, escolha um dos dez cargos e confira ano, escolaridade, documentos e lacunas antes de criar o plano. Todos têm vínculos com assuntos do catálogo. Seis permitem estudar pelos vínculos e consultar as fontes enquanto aguardam questões próprias.
 
-Em **Simulados**, escolha **Recorte de prova real · questões autorais**. Aparecem os quatro concursos com treino específico. Cada um tem 20 questões distintas antes de filtrar por disciplina, nível ou histórico. Comece com cinco para experimentar. Se faltarem questões, reduza o tamanho, amplie os filtros ou autorize repetições.
+Em **Simulados**, escolha **Recorte de prova real · questões autorais**. Aparecem os dez concursos com treino específico. Cada um tem 20 questões distintas antes de filtrar por disciplina, nível ou histórico. Comece com cinco para experimentar. Se faltarem questões, reduza o tamanho, amplie os filtros ou autorize repetições.
 
 Os textos e as respostas dos exercícios foram escritos para o Aprova. A numeração dos exercícios pertence ao banco local. Por exemplo, `IBGE25.14` trabalha contagem com restrições. Sua resposta e sua numeração independem da questão 14 do IBGE. O link do caderno permite consultar a prova original na organizadora. Para abrir as fontes externas é preciso ter conexão.
 
 O resultado do treino não libera módulos. Mesmo nos concursos históricos com mínimo inferior, o domínio do módulo requer a prova de passagem válida e pelo menos 80% de acertos, observados os demais requisitos da plataforma.
 
-## Inventário da versão 1
+## Inventário dos recortes
 
-Leitura documental assistida por Codex em 29/12/2026. Há dez certames de cinco organizadoras, 46 referências documentais e 70 requisitos agrupados com vínculos para 94 subtópicos distintos. Os quatro recortes com treino somam 80 exercícios autorais em 80 subtópicos distintos. A revisão humana independente permanece pendente em todos os recortes. A data de referência é a da leitura, sem promessa de vigência de edital ou de inscrições abertas.
+Leitura documental assistida por Codex em 29/12/2026. Há dez certames de cinco organizadoras, 46 referências documentais e 70 requisitos agrupados com vínculos para 94 subtópicos distintos. Os quatro recortes iniciais somam 80 exercícios autorais. A [ampliação de seis recortes](RECORTES_06.md) acrescentou 120 exercícios e 22 agrupamentos de referência para o treino. Os planos anteriores conservam seus vínculos. A revisão humana independente permanece pendente em todos os recortes. A data de referência é a da leitura, sem promessa de vigência de edital ou de inscrições abertas.
 
 ### Com treino específico
 
@@ -23,7 +23,7 @@ Leitura documental assistida por Codex em 29/12/2026. Há dez certames de cinco 
 | [CAMARA23 · Analista Legislativo · Técnica Legislativa](https://conhecimento.fgv.br/concursos/cdeputados23/3) | 10/12/2023, manhã, CNS301 tipo 2, superior | FGV, B02, 60 objetivas de cinco alternativas. As 4 h incluíam a discursiva | 5 de Português, 5 de Inglês, 6 de Raciocínio e 4 de Informática e Dados, L3–L7 |
 | [PRF18 · Policial Rodoviário Federal](https://cdn.cebraspe.org.br/concursos/PRF_18/) | 03/02/2019, matriz 440_PRF_001_00_Pag 9, superior | Cebraspe, B01, 120 julgamentos. As 4 h 30 incluíam a discursiva | 5 de Português, 7 de Raciocínio, 4 de Física e 4 de Informática, L2–L7 |
 
-### Para montar um plano e estudar pelo catálogo
+### Seis concursos com treino incorporado em 0.6
 
 | Referência e acesso oficial | Aplicação e caderno | Forma observada | Exemplos de estudo |
 | --- | --- | --- | --- |

@@ -74,6 +74,11 @@ export function studyUI({calibration:cal,corpus,planner,studyOrigin,originMode,g
  function revisit(id){
    return openable(id.slice(0,7))?link('topico/'+id,esc(depthData[id].goal),'inline'):link('materia/'+id.slice(0,3),'Ver pré-requisitos · '+esc(depthData[id].goal),'inline')
  }
+ function roundName(s){
+   const b=cal.profiles.get(s.board)
+   const doc=corpus.find(d=>d.id===s.selection?.document)
+   return doc?b.name+' · '+doc.title:b.name
+ }
  const format=b=>b.choices===2?'Certo ou errado':b.choices+' alternativas'
  const source=b=>`<a class="inline" href="${esc(b.url)}" target="_blank" rel="noreferrer">${esc(b.reference)} ${icon('ExternalLink',14)}<span class="sr"> (abre em outra aba)</span></a>`
  const rules=b=>format(b)+' · +1 por acerto, '+(b.penalty?'−1':'zero')+' por erro e zero em branco.'
@@ -104,6 +109,9 @@ export function studyUI({calibration:cal,corpus,planner,studyOrigin,originMode,g
    if(doc)form.elements.organizer.value=doc.board
    const ids=cal.select(rounds(),paramsNow,openable,seed)
    const stock=cal.inventory(rounds(),paramsNow,openable)
+   const potential=doc?cal.inventory(rounds(),paramsNow,()=>true).eligible:stock.eligible
+   const blocked=potential-stock.eligible
+   const guidance=blocked>0?`<p>Na trilha guiada, ${blocked} ${blocked===1?'questão ainda depende':'questões ainda dependem'} da sequência de aulas. Para treinar todos os assuntos, escolha Estudo livre ou Foco no edital em ${link('materias','Matérias','inline')} e volte ao ${link('simulados/'+doc.id,'recorte deste concurso','inline')}.</p>`:''
    const limitation=doc?`<p><strong>Recorte autoral · ${esc(doc.title)}</strong></p><p>O caderno de referência tem ${doc.blueprint.total} itens. Este recorte não representa a prova completa. ${esc(doc.note)}</p><p>${docLink(doc)}</p>`:
     paramsNow.kind==='focus'?'<p>Somente os assuntos do plano '+esc(planner.active()?.name)+'. A apresentação e a pontuação seguem o perfil de treino selecionado.</p>':''
    const canStart=ids.length===size
@@ -113,7 +121,7 @@ export function studyUI({calibration:cal,corpus,planner,studyOrigin,originMode,g
    $('#boardStats').innerHTML=first?`<p>Primeiro contato por assunto · ${first} em ${esc(b.name)} no nível ${esc(paramsNow.school)}. Contamos também as práticas dirigidas, separadas do ajuste.</p>
     <ul>${r.levels.map((bin,i)=>bin.count?`<li>L${i+1} · ${bin.correct} de ${bin.count} acertos · ${bin.blanks} em branco</li>`:'').join('')}</ul>
     <p>Os resultados são individuais e dependem dos assuntos escolhidos. Amostras pequenas podem variar muito.</p>`:'<p>Ainda não há respostas para esta banca e escolaridade.</p>'
-   $('#boardInfo').innerHTML=`${limitation}<p>${esc(paramsNow.school)} · ${stock.pool.length} itens disponíveis em ${stock.eligible} famílias. Uma por assunto.</p><p><b>${esc(b.name)} · ${rules(b)}</b></p><p>Referência de formato · ${doc?docLink(doc):source(b)}</p>
+   $('#boardInfo').innerHTML=`${limitation}${guidance}<p>${esc(paramsNow.school)} · ${stock.pool.length} itens disponíveis em ${stock.eligible} famílias. Uma por assunto.</p><p><b>${esc(b.name)} · ${rules(b)}</b></p><p>Referência de formato · ${doc?docLink(doc):source(b)}</p>
    <p>${b.penalty?'O formato de julgamento foi adaptado para avaliar respostas propostas.':'Usamos pontos iguais para treinar. O edital pode atribuir pesos diferentes.'}</p>
    <p>Sugestão individual · L${r.target}. ${r.previous?'Último bloco em L'+r.previous.target+' com '+r.previous.hits+' de 10 acertos.':'Ponto de partida pela escolaridade.'} Bloco atual com ${r.n} de 10 questões elegíveis.</p>
    ${paramsNow.focus?'<p>Na prática dirigida com ajuste automático, o primeiro item do assunto tem prioridade. A resposta fica fora da calibração.</p>':''}
@@ -124,24 +132,25 @@ export function studyUI({calibration:cal,corpus,planner,studyOrigin,originMode,g
    const file=doc.documents.find(x=>x.type==='prova')||doc.documents[0]
    return `<a href="${esc(file.url)}" class="inline" target="_blank" rel="noreferrer">${esc(file.title)} ${icon('ExternalLink',14)}<span class="sr"> (abre em outra aba)</span></a>`
  }
- function hub(focus='',usePlan=false){
+ function hub(focus='',usePlan=false,referenceId=''){
    const current=active(),profile=getState().profile
    const plan=planner.active()
    const docs=corpus.filter(d=>[...cal.bank.values()].some(q=>q.corpusId===d.id))
+   const assigned=docs.find(d=>d.id===referenceId)
    const preferred=blueprints.find(b=>b.name===(usePlan?plan?.board:profile.board))||cal.profiles.get(rounds().at(-1)?.board)||blueprints[0]
    seed=1+Math.floor(Math.random()*2147483646)
    const tests=rounds().filter(s=>s.finished)
    return title('Simulados por banca','Treine com questões autorais. Uma nota de simulado não aprova módulos. A aprovação continua em 80% na avaliação de cada módulo.')+
-   (current?link('simulado',row(badge('Play'),'Continuar simulado · '+cal.profiles.get(current.board).name,'Questão '+(current.pos+1)+' de '+current.ids.length),'card row continuation'):
+   (current?link('simulado',row(badge('Play'),'Continuar simulado · '+roundName(current),'Questão '+(current.pos+1)+' de '+current.ids.length),'card row continuation'):
     `<div class="reading"><form id="mockForm" class="card prose" data-focus="${focus}">
     ${focus?`<h2>Uma questão sobre o assunto</h2><p>${esc(depthData[focus].goal)}</p>${link('simulados','Usar todos os assuntos','inline')}`:'<h2>Monte seu simulado</h2>'}<p>${esc(profile.school)} · ${button('profile','Ajustar perfil','inline')}</p>
     <label ${focus?'hidden':''}>Seleção<select name="kind">
     <option value="all">Todos os assuntos disponíveis</option>
     ${plan?`<option value="focus" ${usePlan?'selected':''}>Meu foco · ${esc(plan.name)}</option>`:''}
-    <option value="document">Recorte de prova real · questões autorais</option>
+    <option value="document" ${assigned?'selected':''}>Recorte de prova real · questões autorais</option>
     <option value="mistakes">Lacunas · módulos com erros e assuntos a rever</option>
     <option value="cumulative">Cumulativo · aulas já consultadas</option></select></label>
-    <label data-source-picker hidden>Concurso de referência<select name="document">${docs.map(d=>`<option value="${d.id}" ${d.id===plan?.sourceId?'selected':''}>${esc(d.title)}</option>`).join('')}</select></label>
+    <label data-source-picker hidden>Concurso de referência<select name="document">${docs.map(d=>`<option value="${d.id}" ${d.id===(assigned?.id||plan?.sourceId)?'selected':''}>${esc(d.title)}</option>`).join('')}</select></label>
     <label>Organizadora<select name="organizer">${blueprints.map(b=>`<option value="${b.id}" ${b===preferred?'selected':''}>${esc(b.name)}</option>`).join('')}</select></label>
     <label ${focus?'hidden':''}>Eixo de estudo<select name="area"><option value="">Todos os eixos</option>${catalog.axes.map(a=>`<option value="${a.id}">${esc(a.title)}</option>`).join('')}</select></label>
     <label ${focus?'hidden':''}>Matéria<select name="subject"><option value="">Todas as matérias</option>${catalog.disciplines.map(d=>`<option value="${d.id}">${esc(d.title)}</option>`).join('')}</select></label>
@@ -163,7 +172,7 @@ export function studyUI({calibration:cal,corpus,planner,studyOrigin,originMode,g
     </aside></div>`)+
     (tests.length?`<section class="block"><h2>Histórico e correções</h2><div class="card rows">${tests.map((s,i)=>{
      const score=cal.score(s)
-     return link('balanco/'+i,row(badge('ListChecks'),cal.profiles.get(s.board).name+' · '+dt(s.finished),score.correct+' de '+s.ids.length+' acertos · '+s.school+' · Alvo L'+s.target),'row')
+     return link('balanco/'+i,row(badge('ListChecks'),roundName(s)+' · '+dt(s.finished),score.correct+' de '+s.ids.length+' acertos · '+s.school+' · Alvo L'+s.target),'row')
     }).reverse().join('')}</div></section>`:'')
  }
  function optSizes(){return [1,5,10,15,20,30,40,60,80,100,120].map(n=>`<option value="${n}" ${n===10?'selected':''}>${n}</option>`).join('')}
@@ -174,7 +183,7 @@ export function studyUI({calibration:cal,corpus,planner,studyOrigin,originMode,g
    const s=active()
    if(!s)return hub()
    const i=s.pos,total=s.ids.length,q=cal.question(s.board,s.seed,s.ids[i]),b=cal.profiles.get(s.board)
-   return back('simulados','Pausar e sair')+title('Simulado · '+b.name,s.school+' · '+rules(b),voices('Ouvir questão'))+
+   return back('simulados','Pausar e sair')+title('Simulado · '+roundName(s),s.school+' · '+rules(b),voices('Ouvir questão'))+
     `<div class="reading"><article class="card prose question">
     <strong>Questão ${i+1} de ${total}</strong>
     <progress value="${i+1}" max="${total}" aria-label="Posição no simulado"></progress>
@@ -197,7 +206,7 @@ export function studyUI({calibration:cal,corpus,planner,studyOrigin,originMode,g
     const part=rows.filter(r=>r.item.module.startsWith(id))
     return `<li>${esc(subjects[id].title)} · ${part.filter(r=>r.correct).length} de ${part.length}</li>`
    }).join('')
-   return back('simulados','Meus simulados')+title('Correção · '+b.name,s.school+' · '+dt(s.finished)+' · Alvo L'+s.target,voices('Ouvir correções abertas'))+
+   return back('simulados','Meus simulados')+title('Correção · '+roundName(s),s.school+' · '+dt(s.finished)+' · Alvo L'+s.target,voices('Ouvir correções abertas'))+
    `<section class="card prose"><h2>${correct} de ${rows.length} acertos · ${pct(correct,rows.length)}</h2>
    <p>Erros · ${wrong} &nbsp; Em branco · ${blank} &nbsp; Pontuação líquida · ${net} de ${rows.length}</p>
    <p>${rules(b)} ${s.selection?.document?docLink(corpus.find(d=>d.id===s.selection.document)):source(b)}</p>
@@ -207,13 +216,14 @@ export function studyUI({calibration:cal,corpus,planner,studyOrigin,originMode,g
    ${rows.map((q,i)=>{
     const {item,correct,blank,choice,options,answer}=q
     const doc=corpus.find(d=>d.id===item.corpusId)
+    const alignment=(doc?.mockRequirements||doc?.requirements)?.find(r=>r.id===item.requirementId)
     const why=correct||blank?'':item.distractions?.[item.options.indexOf(q.proposal||options[choice])-1]
     return `<details class="card prose mockReview" ${!correct?'open':''}>
      <summary>Questão ${i+1} · ${correct?'Acerto':blank?'Em branco':'Revisar'} · L${item.level}${before.has(item.id)?' · Repetida':''}</summary>
      <p>${prompt(q)}</p><p><b>Sua escolha</b> · ${blank?'Em branco':esc(options[choice])}</p>
      <p><b>Gabarito</b> · ${esc(options[answer])}${q.proposal?' · '+esc(item.options[0]):''}</p>
      ${why?`<p><strong>Onde a escolha se desvia</strong> · ${esc(why)}</p>`:''}
-     ${doc?`<p>Questão autoral · ${esc(doc.title)}. ${docLink(doc)}</p><p>Exigência de raciocínio · ${esc(item.levelReason)}</p>`:''}
+     ${doc?`<p>Questão autoral · ${esc(doc.title)}. ${docLink(doc)}</p>${alignment?`<p>Assunto do concurso · ${esc(alignment.title)}. ${esc(alignment.locator)}</p>`:''}<p>Exigência de raciocínio · ${esc(item.levelReason)}</p>`:''}
      <div class="worked"><b>Como resolver</b><p>${esc(item.reason)}</p></div>
      <details><summary>Alternativas e anotações</summary><ol type="A">${options.map(o=>'<li>'+esc(o)+'</li>').join('')}</ol>
      <p>${esc(getState().notes['mock-'+(Number(index)+1)+'-'+i]||'Sem anotações.')}</p></details>

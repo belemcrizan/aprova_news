@@ -50,6 +50,10 @@ export function compile(modules){
    }
  }
  assert.equal(prompts.size,350,'Caso ausente em '+Object.keys(data).filter(id=>!data[id].transfer).join(', '))
+ const previous=readFileSync('content/historico/D60.M01.05.txt','utf8').trim().split('|')
+ assert.equal(previous.length,5)
+ assert.equal(previous[0],data['D60.M01'].cards[2][0])
+ data['D60.M01'].beforeEC142=previous
  const ordered=Object.fromEntries(modules.filter(m=>data[m.id]).map(m=>[m.id,data[m.id]]))
  writeFileSync('src/courseData.js','// Gerado a partir de content/.\nexport const courseData = '+JSON.stringify(ordered)+'\n')
  console.log(Object.keys(data).length,'aulas adicionais validadas')

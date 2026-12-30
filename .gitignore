@@ -16,3 +16,4 @@ Thumbs.db
 *.bak
 /src/courseData.js
 /src/depthData.js
+/src/evidenceData.js
