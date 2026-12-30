@@ -1,0 +1,197 @@
+{
+  "browser": "Chromium 149.0.7827.0",
+  "fixture": "file:// · #materias · offline",
+  "viewport": {
+    "width": 1280,
+    "height": 850
+  },
+  "warmup_each": 1,
+  "samples_each": 5,
+  "columns": [
+    "p50",
+    "p95"
+  ],
+  "notes": [
+    "Ordem alternada e perfil novo. Com cinco amostras, p95 é o maior tempo observado.",
+    "Abertura até fontes e capas visíveis prontas. LCP e CLS apenas antes de alternar tema, sem telemetria de campo.",
+    "Tema, salto ao fim e tamanho de texto 200% até dois quadros. Deslocamento varia conforme o conteúdo.",
+    "A espera por decode mede o tempo residual das capas visíveis, que podem já estar prontas. Miniaturas incluem eixos e matérias.",
+    "Heap aproximado reportado pelo navegador. Valores indisponíveis aparecem como null. Medição local, sem rede."
+  ],
+  "baseline": {
+    "bytes": 6369016,
+    "sha256": "9e96b9be57eba6d7e0d046d9dc0a65a1450d27098f67cba794cea90bfa459260",
+    "metrics": {
+      "lcp_ms": [
+        520,
+        704
+      ],
+      "cls": [
+        0.0001,
+        0.0001
+      ],
+      "visible_decode_wait_ms": null,
+      "open_to_ready_ms": [
+        631,
+        818.1
+      ],
+      "dom_ready_ms": [
+        498.3,
+        682.3
+      ],
+      "heap_open_bytes": [
+        21700000,
+        23100000
+      ],
+      "cards": [
+        60,
+        60
+      ],
+      "covers": [
+        0,
+        0
+      ],
+      "visible_covers": [
+        0,
+        0
+      ],
+      "with_src_open": [
+        0,
+        0
+      ],
+      "decoded_open": [
+        0,
+        0
+      ],
+      "dom_nodes_open": [
+        872,
+        872
+      ],
+      "theme_ms": [
+        32,
+        32.6
+      ],
+      "scroll_distance_px": [
+        6471,
+        6471
+      ],
+      "scroll_ms": [
+        32.3,
+        33.5
+      ],
+      "bottom_decode_wait_ms": null,
+      "with_src_bottom": [
+        0,
+        0
+      ],
+      "decoded_bottom": [
+        0,
+        0
+      ],
+      "heap_bottom_bytes": [
+        21700000,
+        23100000
+      ],
+      "text_200_ms": [
+        54.4,
+        57.3
+      ]
+    },
+    "available": {
+      "cls": 5,
+      "lcp_ms": 5,
+      "heap_open_bytes": 5
+    }
+  },
+  "current": {
+    "bytes": 6544927,
+    "sha256": "4f6061f0a8efff3f823362fddc6dd50fd60d3ce37de9ebb063858749a576a557",
+    "metrics": {
+      "lcp_ms": [
+        452,
+        736
+      ],
+      "cls": [
+        0.0003,
+        0.0003
+      ],
+      "visible_decode_wait_ms": [
+        0.1,
+        0.2
+      ],
+      "open_to_ready_ms": [
+        561.4,
+        846.3
+      ],
+      "dom_ready_ms": [
+        405.7,
+        675.7
+      ],
+      "heap_open_bytes": [
+        23100000,
+        23100000
+      ],
+      "cards": [
+        60,
+        60
+      ],
+      "covers": [
+        70,
+        70
+      ],
+      "visible_covers": [
+        4,
+        4
+      ],
+      "with_src_open": [
+        7,
+        7
+      ],
+      "decoded_open": [
+        7,
+        7
+      ],
+      "dom_nodes_open": [
+        1295,
+        1295
+      ],
+      "theme_ms": [
+        33.3,
+        131.7
+      ],
+      "scroll_distance_px": [
+        9552,
+        9552
+      ],
+      "scroll_ms": [
+        33.4,
+        33.6
+      ],
+      "bottom_decode_wait_ms": [
+        0.1,
+        0.2
+      ],
+      "with_src_bottom": [
+        12,
+        12
+      ],
+      "decoded_bottom": [
+        12,
+        12
+      ],
+      "heap_bottom_bytes": [
+        23100000,
+        23100000
+      ],
+      "text_200_ms": [
+        66.5,
+        83.3
+      ]
+    },
+    "available": {
+      "cls": 5,
+      "lcp_ms": 5,
+      "heap_open_bytes": 5
+    }
+  }
+}

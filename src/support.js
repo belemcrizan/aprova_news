@@ -1,7 +1,7 @@
 // Preferências funcionais, sem coletar diagnóstico nem depender de serviços remotos.
 export const sizes = [1, 1.12, 1.25, 1.4, 1.6, 1.8, 2]
 export const rates = [0.65, 0.8, 1, 1.15, 1.3]
-const flags = ['dark','focusMode','spacious','plainFont','contrast','wholeLesson','narrowReading','explicitMath','reduceMotion','readingGuide','letterSpace','wordSpace','lineSpace','quietScreen']
+const flags = ['dark','focusMode','spacious','plainFont','contrast','wholeLesson','narrowReading','explicitMath','reduceMotion','readingGuide','letterSpace','wordSpace','lineSpace','quietScreen','hideCovers093','noVisual093','tables093','describe093','single093']
 const explanations={guided:'Guiado',visual:'Visual',direct:'Direto'}
 
 export function readingPreferences(source) {
@@ -73,6 +73,14 @@ export function readingForm(profile,confirm=false) {
       <small id="explanationHelp">Guiado abre as etapas iniciais. Visual destaca a sequência e os diagramas disponíveis. Direto começa pela síntese. Você pode abrir os exemplos em todos os modos.</small>
     </div>
     <div id="sample" class="sample" role="status" aria-live="polite" aria-atomic="true"></div>
+    <details class="visualPrefs093" open><summary>Imagens e explicações</summary>
+    <div class="prefRows">
+      ${flag('hideCovers093','Ocultar ilustrações de ambientação','Retira as capas e a imagem de início. Os nomes e as ações permanecem.')}
+      ${flag('noVisual093','Ocultar figuras das aulas','Mantém dados, instruções, descrições e exercícios em texto.')}
+      ${flag('tables093','Preferir texto e tabelas','Organiza comparações em tabelas, com os mesmos exemplos.')}
+      ${flag('describe093','Abrir descrições de figuras','Mostra a explicação por escrito junto de cada novo quadro.')}
+      ${flag('single093','Uma etapa por vez','Começa pelo primeiro quadro e deixa você escolher quando avançar.')}
+    </div></details>
     <div class="prefRows">
       ${flag('explicitMath','Ler sinais por extenso','Mostra a leitura de expressões reconhecidas nos exemplos resolvidos. A voz sempre lê os sinais.')}
       ${flag('narrowReading','Linhas mais curtas','Reduz a largura dos parágrafos das aulas e das questões.')}

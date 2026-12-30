@@ -1,5 +1,6 @@
 # Operação do Aprova
-## Validação da edição 0.9.2
+
+## Validação da edição 0.9.3
 
 Abra a raiz que contém `package.json` no VS Code. Use Node.js 20 ou superior e npm. Para testar uma PR sem tocar na cópia em uso, use outro diretório ou um worktree limpo. Se o terminal estiver fora do repositório, confirme o caminho antes de executar os comandos.
 
@@ -18,12 +19,13 @@ node scripts/audit09.mjs --check
 node scripts/audit091.mjs --check
 node scripts/audit092.mjs --check
 node scripts/examples092.mjs --check
+node scripts/audit093.mjs --check
 npm run rehearsal
 npm run build
 npm start
 ```
 
-Confirme `0.9.2` e pare no primeiro erro. Use [localhost](http://127.0.0.1:4173/) ou abra `Aprova_Concursos.html`. O guia em `#guia/D08.M07.T01` indica a edição. O HTML autocontido e o servidor possuem áreas de armazenamento independentes. Para verificar o inventário que já está no Git, execute os comandos `--check` após `npm test` e antes de regenerar a cobertura, ou confirme `git diff --exit-code` para os relatórios gerados.
+Confirme `0.9.3` e pare no primeiro erro. Use [localhost](http://127.0.0.1:4173/) ou abra `Aprova_Concursos.html`. O rodapé indica a edição. Verifique também `#materias`, `#laboratorios/D08.M04.T01` e `#quadro/D42.M05.T01`. O HTML autocontido e o servidor possuem áreas de armazenamento independentes. Para verificar o inventário que já está no Git, execute os comandos `--check` após `npm test` e antes de regenerar a cobertura, ou confirme `git diff --exit-code` para os relatórios gerados.
 
 ### Navegador e restauração
 
@@ -35,7 +37,7 @@ for modo in offline servidor; do
   for roteiro in navegacao provas06 visual acessibilidade autonomia aprofundamento axe \
     escrita07 experiencia07 estudo07 reservas08 simulados09 reverso09 tribunais09 \
     feedback091 skills091 tribunais091 stats091 simulados092 reverse092 skills092 \
-    school092 tribunais092 percursos092; do
+    school092 tribunais092 percursos092 visual093 labs093 quadros093; do
     python "tests/$roteiro.py" "$modo"
   done
 done
@@ -49,9 +51,18 @@ python tests/compatibilidade.py Aprova_Concursos.html offline
 python tests/compatibilidade.py ../versoes/aprova091.html servidor
 ```
 
-Na conferência da edição foram usados artefatos de 0.3.0, 0.4.0, 0.5.0, 0.6.0, 0.7.0, 0.8.0, 0.9.0, 0.9.1 e 0.9.2 em ambos os modos. Esses HTMLs históricos não entram no Git. Compile cada versão em seu próprio diretório se precisar recriar o cenário. Não use um perfil pessoal ou um backup real nos testes.
+Na conferência da edição foram usados artefatos de 0.3.0, 0.4.0, 0.5.0, 0.6.0, 0.7.0, 0.8.0, 0.9.0, 0.9.1, 0.9.2 e 0.9.3 em ambos os modos. Esses HTMLs históricos não entram no Git. Compile cada versão em seu próprio diretório se precisar recriar o cenário. Não use um perfil pessoal ou um backup real nos testes.
+
+Para medir o custo do catálogo e conferir as telas, use um arquivo da versão anterior em outro diretório. Salve os resultados de uma nova rodada fora dos relatórios históricos.
+
+```sh
+python tests/performance093.py ../versoes/aprova092.html
+python tests/comparativo093.py ../versoes/aprova092.html ../comparativo-local
+```
 
 ### Firebase Hosting e retorno de versão
+
+O artefato validado desta edição mede 6.544.927 bytes. SHA-256 `4f6061f0a8efff3f823362fddc6dd50fd60d3ce37de9ebb063858749a576a557`. As figuras e fontes já estão incorporadas. Não envie a pasta de capturas, relatórios ou dados de teste. Teste por HTTP local antes de abrir uma prévia remota.
 
 A PR não publica o aplicativo. A configuração de Hosting do operador não foi incorporada. Para uma publicação posterior autorizada, confirme a conta e o projeto `aprova-news`. Faça uma cópia do release vigente e registre seu commit e o ID da publicação. Na raiz configurada, confira `firebase.json`, as regras de reescrita para `/index.html`, o diretório público real, os arquivos incluídos e o alias ativo. Se o diretório for diferente de `public`, adapte a cópia ao destino já configurado. Não substitua uma configuração existente.
 
@@ -66,11 +77,11 @@ sha256sum public/index.html
 find public -type f
 ```
 
-Evite incluir arquivos particulares, backups ou configurações no diretório público. Em Windows, use `Get-FileHash public/index.html -Algorithm SHA256` para conferir a cópia. Com autorização específica, o comando para um canal de teste é `firebase hosting:channel:deploy avaliacao-092 --project aprova-news`. Confira no endereço retornado o hash ou versão do guia, a navegação por fragmento, o carregamento sem login e os fluxos de prova, caderno e restauração.
+Evite incluir arquivos particulares, backups ou configurações no diretório público. Em Windows, use `Get-FileHash public/index.html -Algorithm SHA256` para conferir a cópia. Com autorização específica, o comando para um canal de teste é `firebase hosting:channel:deploy avaliacao-093 --project aprova-news`. Confira no endereço retornado o hash ou versão do guia, a navegação por fragmento, o carregamento sem login e os fluxos de prova, caderno e restauração.
 
 Apenas após aprovação de publicação em produção, o comando de Hosting é `firebase deploy --only hosting --project aprova-news`. Confira na saída o projeto e a URL reais, recarregue em outro perfil e registre a versão entregue. Não há implantação ou URL de produção validada neste lote.
 
-Se houver regressão, interrompa a divulgação e use a opção de retorno ao release verificado anterior no histórico do Hosting. Se necessário, reconstrua o commit anterior em outra pasta e valide novamente antes de republicar. Para preservar os estudos já realizados, guarde antes a cópia 0.9.2 e veja [migração](DATA_MIGRATION.md). Retornar o HTML não converte o formato de dados de quem já estudou.
+Se houver regressão, interrompa a divulgação e use a opção de retorno ao release verificado anterior no histórico do Hosting. Se necessário, reconstrua o commit anterior em outra pasta e valide novamente antes de republicar. Para preservar os estudos já realizados, guarde antes a cópia 0.9.3 e veja [migração](DATA_MIGRATION.md). Retornar o HTML não converte o formato de dados de quem já estudou.
 
 ## Conferência da 0.9.1
 

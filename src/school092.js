@@ -47,7 +47,7 @@ export function tutorGuard(state){
  for(const [id,c] of Object.entries(state.courtTraining||{}))if(c.mode==='mock'&&!c.finished)return ['tribunais/'+id+'/treino','Retomar simulado de tribunal']
  return null
 }
-export function schoolUI({getState,save,esc,link,button,title,icon,byId,subjects,depthData,cases092,
+export function schoolUI({visual,getState,save,esc,link,button,title,icon,byId,subjects,depthData,cases092,
                           units,lessonView,readingList,reader,download,humanize,dt,rows,documents}){
  const record=id=>getState().school092?.pages[id]||{layer:0,star:false,doubt:false,draft:'',updated:0}
  const touch=(id,patch)=>{
@@ -64,7 +64,8 @@ export function schoolUI({getState,save,esc,link,button,title,icon,byId,subjects
  function lesson(m){
    return `<div class="path092" role="group" aria-label="Guia de estudo"><label>Estudar por objetivo
     <select id="goal092">${m.topics.map(t=>'<option value="'+t.id+'">'+esc(depthData[t.id].goal)+'</option>').join('')}</select></label>
-    ${launch(m.topics[0].id,'Abrir guia','btn ghost')}</div>`
+    ${launch(m.topics[0].id,'Abrir guia','btn ghost')}</div>
+    <div id="topicSupport093">${visual.extra(m.topics[0].id)}</div>`
  }
  function sample(id){
    const a=cases092[id]
@@ -86,8 +87,9 @@ export function schoolUI({getState,save,esc,link,button,title,icon,byId,subjects
    <label>Desconto em %<input inputmode="decimal" maxlength="6" name="down" value="20"></label></div>
    <div class="actions"><button class="btn" type="submit">Calcular em etapas</button><button class="inline" type="reset">Voltar ao exemplo</button></div>
    <p id="varyStatus" role="status"></p></form>
+   <div id="visualAmounts093">${visual.moneyFigure(vary(1000000,2000,2000))}</div>
    <ol id="varyResult">${explainVariation(vary(1000000,2000,2000)).map(s=>'<li>'+esc(s)+'</li>').join('')}</ol>
-   <small>Exercício de porcentagem. Arredondamos ao centavo mais próximo em cada mudança e, em caso de empate, para cima.</small></section>`
+   <small>Exercício de porcentagem. Arredondamos ao centavo mais próximo em cada mudança e, em caso de empate, para cima.</small>${visual.moneyTransfer()}</section>`
  }
  const reviewData=module=>rows().filter(r=>r.s.finished&&r.s.module===module&&!r.correct&&!r.q.void)
  function panel(id,layer){
@@ -108,8 +110,7 @@ export function schoolUI({getState,save,esc,link,button,title,icon,byId,subjects
       <p>${esc(e[0])}</p><div class="worked"><b>Como chegar à resposta</b><p>${esc(e[1])}</p></div>
       <p><strong>Base recomendada</strong> · ${esc(suggested)}</p>${recall}`
    const depth=`<p>${esc(t.lesson)}</p>${sample(id)}
-      <h3>Compare os dois exemplos</h3>
-      <ol>${examples.map(([q,r])=>'<li><b>'+esc(q)+'</b><p>'+esc(r)+'</p></li>').join('')}</ol>
+      ${visual.compare(id)}
       <h3>Na aula de ${esc(m.title)}</h3><p>${esc(l.trap||l.objective)}</p>
       <details><summary>Rever o vocabulário da aula</summary><dl>${l.sections.map(s=>'<dt>'+esc(s.title)+'</dt><dd>'+esc(s.body)+'</dd>').join('')}</dl></details>
       <h3>Relação com editais</h3>${plan.length?plan.map(d=>'<p>'+link('foco/'+d.id,esc(d.title),'inline')+'</p>').join(''):'<p>Sem correspondência direta verificada neste recorte. Confira seu edital antes de priorizar o assunto.</p>'}
@@ -133,11 +134,11 @@ export function schoolUI({getState,save,esc,link,button,title,icon,byId,subjects
    const m=byId[id.slice(0,7)],t=depthData[id],p=record(id)
    const chosen=flag=>' aria-pressed="'+p[flag]+'" data-keep="'+flag+'"'
    return link('aula/'+m.id,icon('ArrowLeft',16)+esc(m.title),'back')+
-     title(t.goal,'Guia de estudo · '+id+' · material local 0.9.2')+
+     title(t.goal,'Guia de estudo · '+id+' · material local 0.9.3')+
      `<div id="school092" class="reading" data-topic="${id}"><div class="main092">
      <div role="group" aria-label="Caminhos de estudo" class="switch092">${levels.map((name,i)=>'<button data-layer="'+i+'" aria-pressed="'+(p.layer===i)+'">'+name+'</button>').join('')}</div>
      <div id="panel092">${panel(id,p.layer)}</div>
-     ${m.id==='D08.M07'?numbers():''}
+     ${m.id==='D08.M07'?numbers():''}${visual.section(id)}
      </div><aside class="card prose plan092"><h2>Meu caderno</h2>
       <div class="actions"><button class="btn ghost"${chosen('star')}>Favorito</button><button class="btn ghost"${chosen('doubt')}>Tenho dúvida</button></div>
       <p id="save092" role="status"></p><label>Anotações pessoais<textarea id="note092" data-note="${id}" rows="4" maxlength="2000">${esc(getState().notes[id])}</textarea></label>
@@ -158,7 +159,7 @@ export function schoolUI({getState,save,esc,link,button,title,icon,byId,subjects
  }
  function bind(){
    const dropdown=document.querySelector('#goal092')
-   if(dropdown)dropdown.onchange=()=>{dropdown.closest('.path092').querySelector('a').href='#guia/'+dropdown.value}
+   if(dropdown)dropdown.onchange=()=>{dropdown.closest('.path092').querySelector('a').href='#guia/'+dropdown.value;document.querySelector('#topicSupport093').innerHTML=visual.extra(dropdown.value)}
    const main=document.querySelector('#school092'),book=document.querySelector('#notes092')
    if(book){
      const input=book.querySelector('#search092'),filter=book.querySelector('#filter092'),list=book.querySelector('#list092')
@@ -217,12 +218,20 @@ export function schoolUI({getState,save,esc,link,button,title,icon,byId,subjects
        status.textContent='Confira o valor. '+['Saldo de zero a 9.999.999.999,99.','Aumento de 0 a 1.000%.','Desconto de 0 a 100%.'][i]+' Use até duas casas decimais, separadas por vírgula.'
        fields[i].setAttribute('aria-invalid','true')
        list.replaceChildren()
+       main.querySelector("#visualAmounts093").replaceChildren()
        return fields[i].focus()
      }
      const result=vary(...nums)
+     main.querySelector('#visualAmounts093').innerHTML=visual.moneyFigure(result)
      status.textContent='Saldo final de '+cash(result.final)+'.'
      list.innerHTML=explainVariation(result).map(s=>'<li>'+esc(s)+'</li>').join('')
      humanize(list)
+   }
+   form.oninput=()=>{
+     main.querySelector('#varyResult').replaceChildren()
+     main.querySelector('#visualAmounts093').replaceChildren()
+     main.querySelector('#varyStatus').textContent='Valores alterados. Recalcule para conferir o saldo.'
+     for(const input of form.querySelectorAll('input'))input.removeAttribute('aria-invalid')
    }
    form.onsubmit=e=>{e.preventDefault();e.stopPropagation();draw()}
    form.onreset=e=>{
@@ -237,8 +246,8 @@ export function schoolUI({getState,save,esc,link,button,title,icon,byId,subjects
    const example=lessonView(m.id).sections[section-1]
    const t=m.topics.find(t=>t.id===q.objectiveId)||m.topics.length===1&&m.topics[0]
    const action=t?launch(t.id,'Estudar este objetivo'):link('aula/'+m.id,'Escolher objetivo na aula','inline')
-   return example?`<details class="repair092"><summary>Ver exemplo resolvido da parte ${section}</summary>
-    <p>${esc(example.example)}</p><p><strong>Resolução</strong> · ${esc(example.solution)}</p>${action}</details>`:action
+   return (t?visual.disclosure(t.id):'')+(example?`<details class="repair092"><summary>Ver exemplo resolvido da parte ${section}</summary>
+    <p>${esc(example.example)}</p><p><strong>Resolução</strong> · ${esc(example.solution)}</p>${action}</details>`:action)
  }
  return {page,bind,lesson,sample,launch,notebook,recovery}
 }

@@ -37,7 +37,11 @@ import {notesD091} from './notesD091.js'
 import {notes091} from './notes091.js'
 import {comments091} from './comments091.js'
 import {mockComments09} from './mockComments09.js'
-import {schoolUI,validateSchool} from './school092.js'
+import {art093,artPaper093,artLabels093} from './art093.js'
+import {scenes093} from './scenes093.js'
+import {labs093,lab093,bindLabs093} from './labs093.js'
+import {nav093,visualUI093} from './visual093.js'
+import {schoolUI,validateSchool,tutorGuard} from './school092.js'
 import {cases092} from './cases092.js'
 import {pairs092} from './pairs092.js'
 import {deepPairs} from './deepPairs091.js'
@@ -113,6 +117,9 @@ function notify(message){
 }
 const boardLabel=()=>state.profile.board==='Outra banca'&&state.profile.custom?.trim()?state.profile.custom.trim():state.profile.board
 const reader=localReader(notify,icon,spokenMath)
+const visual=visualUI093({getState:()=>state,esc,link,icon,title,reader,subjects,byId,depthData,art093,artPaper093,
+ artLabels093,scenes093,labs093,lab093,bindLabs093,tutorGuard,humanize})
+visual.watch(root)
 const documents=[...corpus,...additionalCorpus.map(c=>({...c,mockRequirements:extraLinks[c.id]}))]
 const model=focusModel(catalog,documents,plans)
 const planner=focusUI({mappingTools,bindMapping,filterDocuments,catalog,corpus:documents,depthData,model,latestFocus,focusList,coverageOf,planFor,mappingLabels,safeReference,
@@ -122,17 +129,17 @@ const memory=memoryUI({moreCases:true,catalog,depthData,lessonCases:Object.fromE
  getState:()=>state,getFocus:planner.scope,getErrors:()=>rows.filter(r=>!r.correct).map(r=>r.s.module),canRead:openable})
 const calibration=createCalibration(catalog,blueprints,[...depthItems,...documentaryBank,...additionalBank,...reinforcementBank,...general091,...general092],plans,shuffle)
 expandCourts(id=>[...adminCases(id),...extraCourts(id),...tstCases(id),...stfCases(id)])
-const skills=skillsUI({units,tribunalEditions,getState:()=>state,esc,link,title,subjects,byId,render,go,save,notify,dt,reader,download,documents,
+const skills=skillsUI({visual,units,tribunalEditions,getState:()=>state,esc,link,title,subjects,byId,render,go,save,notify,dt,reader,download,documents,
  scope:()=>{const f=latestFocus(state);return f?{name:f.name,selected:model.detail(f).selected}:null}})
 const stats=statsUI({getState:()=>state,esc,link,subjects,byId,dt,pct,download,calibration,tribunalEditions,skillsEvidence,units})
-const tribunals=tribunalUI({esc,link,title,getState:()=>state,save,reader})
-const study=studyUI({mockComments09:{...mockComments09,...comments091,...notes091,...reasons091,...notesB091,...notesC091,...notesD091},calibration,corpus:documents,planner,studyOrigin,originMode,getErrors:()=>rows.filter(r=>!r.correct),depthData,catalog,blueprints,byId,subjects,levels,difficultyHelp,
+const tribunals=tribunalUI({visual,esc,link,title,getState:()=>state,save,reader})
+const study=studyUI({visual,mockComments09:{...mockComments09,...comments091,...notes091,...reasons091,...notesB091,...notesC091,...notesD091},calibration,corpus:documents,planner,studyOrigin,originMode,getErrors:()=>rows.filter(r=>!r.correct),depthData,catalog,blueprints,byId,subjects,levels,difficultyHelp,
  esc,back,link,button,row,badge,title,icon,dt,pct,readingList,openable,shuffle,getState:()=>state,save,go,pop,render,notify,download,humanize,reverseShortcut:id=>reverse.shortcut(id,'btn ghost')})
 const essayLab=createEssayLab({bank:[...essayBank,...writing092],getState:()=>state,save,go,render,notify,esc,link,button,back,title,icon,download,uid,pop})
-const reverse=reverseUI({bank:units,depthData,getState:()=>state,esc,link,back,button,title,icon,subjects,byId,render,go,save,notify,dt,reader,
+const reverse=reverseUI({visual,bank:units,depthData,getState:()=>state,esc,link,back,button,title,icon,subjects,byId,render,go,save,notify,dt,reader,
  scope:()=>{const f=latestFocus(state);return f?new Set(model.detail(f).selected):null},
  errors:()=>rows.filter(r=>!r.correct).map(r=>r.s.module)})
-const school=schoolUI({getState:()=>state,rows:()=>rows,save,esc,link,button,title,icon,byId,subjects,depthData,cases092,units,lessonView,readingList,reader,download,humanize,dt,documents})
+const school=schoolUI({visual,getState:()=>state,rows:()=>rows,save,esc,link,button,title,icon,byId,subjects,depthData,cases092,units,lessonView,readingList,reader,download,humanize,dt,documents})
 let partToFocus=0
 function validData(x){
  const cleanId=id=>typeof id==='string'&&/^[a-z0-9-]{8,80}$/i.test(id)
@@ -223,11 +230,11 @@ function pop(heading,body){
  humanize(modal)
  modal.setAttribute('aria-labelledby','modalTitle');modal.showModal()
 }
-const pages=[['inicio','House','Início'],['materias','LibraryBig','Matérias'],['reverso','BookOpenCheck','Estudo reverso'],['praticar','ListChecks','Questões'],['habilidades','Target','Teste de habilidades'],['editais','Target','Meus editais'],['tribunais','FileText','Tribunais'],['simulados','Target','Simulados'],['redacao','NotebookPen','Discursivas'],['evolucao','TrendingUp','Minha evolução'],['flashcards','BookMarked','Cartões'],['erros','BookMarked','Caderno de erros'],['caderno','NotebookPen','Meu caderno'],['fontes','FileText','Editais e fontes']]
+const pages=[['inicio','Início'],['materias','Matérias'],['reverso','Estudo reverso'],['praticar','Questões'],['habilidades','Teste de habilidades'],['editais','Meus editais'],['tribunais','Tribunais'],['simulados','Simulados'],['redacao','Discursivas'],['evolucao','Minha evolução'],['flashcards','Cartões'],['erros','Caderno de erros'],['caderno','Meu caderno'],['fontes','Editais e fontes']]
 function nav(page){
- const active=({guia:'caderno',foco:'editais',diagnostico:'materias',ajuda:'materias',topico:'materias',simulado:'simulados',balanco:'simulados',aula:'materias',materia:'materias',prova:'praticar',treino:'praticar',resultado:'evolucao',escrita:'redacao',correcao:'redacao',texto:'redacao'})[page]||page
+ const active=({quadro:'materias',laboratorios:'materias',guia:'caderno',foco:'editais',diagnostico:'materias',ajuda:'materias',topico:'materias',simulado:'simulados',balanco:'simulados',aula:'materias',materia:'materias',prova:'praticar',treino:'praticar',resultado:'evolucao',escrita:'redacao',correcao:'redacao',texto:'redacao'})[page]||page
  return `<div class="brand">${link('inicio','<span class="mark">'+icon('BookOpenCheck',25)+'</span>Aprova','logo')}<small>CONCURSOS</small></div>
- <nav aria-label="Áreas de estudo">${pages.map(([url,ic,name],i)=>`${i===0?'<small>Aprender</small>':url==='editais'?'<small>Preparar concurso</small>':url==='evolucao'?'<small>Evoluir</small>':''}<a href="#${url}" ${active===url?'aria-current="page"':''}>${icon(ic)}${name}${url==='erros'&&rows.some(r=>!r.correct)?'<em>'+(rows.filter(r=>!r.correct).length>99?'99+':rows.filter(r=>!r.correct).length)+'</em>':''}</a>`).join('')}</nav>
+ <nav aria-label="Áreas de estudo">${pages.map(([url,name],i)=>`${i===0?'<small>Aprender</small>':url==='editais'?'<small>Preparar concurso</small>':url==='evolucao'?'<small>Evoluir</small>':''}<a href="#${url}" ${active===url?'aria-current="page"':''}>${nav093(url)}${name}${url==='erros'&&rows.some(r=>!r.correct)?'<em>'+(rows.filter(r=>!r.correct).length>99?'99+':rows.filter(r=>!r.correct).length)+'</em>':''}</a>`).join('')}</nav>
  <div class="sidefoot">${button('settings',icon('Settings2')+'Preferências','navbtn')}${button('profile',row('<span class="avatar">'+(esc(state.profile.name[0]?.toUpperCase())||icon('UserRound'))+'</span>',state.profile.name||'Meu perfil','Nível '+state.profile.school.toLowerCase(),icon('ChevronRight',17)),'profile')}</div>`
 }
 function activity(){
@@ -244,7 +251,7 @@ function activity(){
 }
 function subjectCard(id){
  const d=subjects[id],ms=listModules(id),count=ms.filter(m=>signed(m.id)).length
- return link('materia/'+id,`<div class="spread">${subIcon(id)}${icon('ArrowUpRight',19)}</div><h3>${esc(({D02:'Interpretação de texto',D05:'Redação e discursivas',D08:'Matemática'})[id]||d.title)}</h3><small>${esc(ms[0].title)}</small><progress aria-label="Módulos aprovados" value="${count}" max="${ms.length}"></progress><small>${count} de ${ms.length} com aprovação</small>`,'card course')
+ return link('materia/'+id,`${visual.art(id,'homeCover')}<div class="spread homeLine093">${subIcon(id)}${icon('ArrowUpRight',19)}</div><h3>${esc(({D02:'Interpretação de texto',D05:'Redação e discursivas',D08:'Matemática'})[id]||d.title)}</h3><small>${esc(ms[0].title)}</small><progress aria-label="Módulos aprovados" value="${count}" max="${ms.length}"></progress><small>${count} de ${ms.length} com aprovação</small>`,'card course')
 }
 function home(){
  const session=state.sessions.exam||state.sessions.practice
@@ -326,11 +333,11 @@ function catalogList(){
  const byAxis=catalog.axes.map(a=>{
    const group=courses.filter(x=>x.d.axis===a.id)
    if(!group.length)return ''
-   return `<section class="catalogGroup"><h2>${esc(a.title)}</h2><div class="courseGrid">${group.map(({d,modules})=>{
+   return `<section class="catalogGroup"><div class="axisHeader093">${visual.art(a.id,'axisCover')}<div><small>Eixo ${esc(a.id)}</small><h2>${esc(a.title)}</h2></div></div><div class="courseGrid">${group.map(({d,modules})=>{
      const approved=modules.filter(m=>searchProgress.mastered.has(m.id)).length
      const saved=searchProgress.interests.has(d.id)
      const progress='Aprovações · '+approved+' de '+modules.length
-     return link('materia/'+d.id,`<div class="spread"><h3>${esc(d.title)}</h3>${saved?icon('Star',19)+'<span class="sr">Matéria de interesse</span>':''}</div>
+     return link('materia/'+d.id,`${visual.art(d.id)}<div class="spread"><h3>${esc(d.title)}</h3>${saved?icon('Star',19)+'<span class="sr">Matéria de interesse</span>':''}</div>
      <p>${esc(d.goal)}</p><div class="spread"><small>${progress}</small><span>Abrir trilha ${icon('ArrowRight',16)}</span></div>`,'card row courseLink')
    }).join('')}</div></section>`
  }).join('')
@@ -351,6 +358,7 @@ function refreshResults(limit=8){
  const result=catalogList()
  $('#resultStatus').textContent=result.status
  $('#resultList').innerHTML=result.body
+ visual.paint($('#resultList'))
 }
 function library(){
  if(!planner.active())filter.scope=false
@@ -365,7 +373,7 @@ function library(){
      item?.focus({preventScroll:true});item?.scrollIntoView({block:'center'})
    })
  }
- return `${title('Matérias','10 eixos · 60 matérias · 364 módulos no catálogo nacional')}
+ return `${title('Matérias','10 eixos · 60 matérias · 364 módulos no catálogo nacional',visual.canTeach()?'<div class="actions">'+link('quadro','Comparar conceitos','inline')+link('laboratorios','Laboratórios '+icon('ArrowUpRight',17),'btn ghost')+'</div>':'')}
  <form id="catalogSearch" class="card catalogSearch" role="search" aria-label="Pesquisar no catálogo">
  <div class="searchLine"><label class="search">${icon('Search')}<input aria-label="Buscar matéria ou assunto" type="search" id="query" maxlength="120" placeholder="Assunto ou edital" value="${esc(filter.text)}" aria-controls="results"></label>
  <button class="btn">Ver resultados</button>
@@ -386,7 +394,7 @@ function discipline(d){
  const approved=ms.filter(m=>progress.mastered.has(m.id)).length
  const next=ms.find(m=>!progress.mastered.has(m.id)&&openable(m.id))
  const recommended=next?link('aula/'+next.id,(state.studied[next.id]?'Continuar':'Começar')+' módulo '+next.id.slice(-2)+' '+icon('ArrowRight',17),'btn'):''
- return back('materias','Matérias')+title(d.title,d.goal,interest)+planner.switcher()+`<section class="trail">
+ return back('materias','Matérias')+visual.intro(d,interest)+planner.switcher()+`<section class="trail">
  <div class="spread gap"><div><h2>Trilha de estudo</h2><small>${approved} de ${ms.length} com aprovação · Abra cada módulo para ver os assuntos.</small></div>${recommended}</div>
  <div class="card rows">${ms.map((m,i)=>{
  const allowed=openable(m.id),done=progress.mastered.has(m.id),inFocus=m.topics.some(t=>progress.selected.has(t.id))
@@ -881,14 +889,34 @@ function examNotice(){
 function protectedByExam(view,id){
  const exam=state.sessions.exam
  if(!independentExam())return false
- if(['guia','caderno','habilidades','diagnostico','ajuda','erros','balanco','simulados','simulado','flashcards','reverso','tribunais'].includes(view))return true
+ if(['laboratorios','quadro','guia','caderno','habilidades','diagnostico','ajuda','erros','balanco','simulados','simulado','flashcards','reverso','tribunais'].includes(view))return true
  if(['aula','topico'].includes(view))return id?.slice(0,7)===exam.module
  if(view==='treino')return state.sessions.practice?.module===exam.module
  if(view==='resultado')return state.history.some(s=>s.id===id&&s.module===exam.module)
  return false
 }
 
+// Só campos dos experimentos. Nenhuma resposta de prova entra neste estado temporário.
+function rememberExperiment(){
+ const form=root.querySelector('#vary092,#lab093 form')
+ if(!form)return
+ const fields=f=>[...f.querySelectorAll('input,select')]
+ const values=fields(form).map(el=>el.value)
+ const invalid=form.querySelector('[aria-invalid=true]')
+ const pending=form.id==='vary092'?!$('#varyResult li'):$('.lx-output')?.hidden
+ const box=form.closest('#lab093')||form
+ const boxHeight=box.offsetHeight,top=box.getBoundingClientRect().top
+ return ()=>{
+   const next=root.querySelector('#vary092,#lab093 form')
+   if(!next||fields(next).length!==values.length)return
+   fields(next).forEach((el,i)=>{el.value=values[i]})
+   if(pending&&!invalid)next.dispatchEvent(new Event('input',{bubbles:true}))
+   else next.dispatchEvent(new Event('submit',{cancelable:true}))
+   if(top<innerHeight&&top>-boxHeight)window.scrollBy(0,(next.closest('#lab093')||next).getBoundingClientRect().top-top)
+ }
+}
 function render(keep=false){
+ const resume=keep&&rememberExperiment()
  if(modal.open)modal.close()
  reader.stop()
  const [page='inicio',id]=route(),view=page||'inicio'
@@ -898,8 +926,10 @@ function render(keep=false){
  const known=Object.hasOwn(byId,id)
  const m=known?byId[id]:null
  let body
- if(['guia','caderno','aula','topico','treino','resultado','balanco','erros','simulados','simulado','tribunais','reverso','flashcards','diagnostico','ajuda','escrita'].includes(view)&&!protectedByExam(view,id))skills.consult()
+ if(['laboratorios','quadro','guia','caderno','aula','topico','treino','resultado','balanco','erros','simulados','simulado','tribunais','reverso','flashcards','diagnostico','ajuda','escrita'].includes(view)&&!protectedByExam(view,id))skills.consult()
  if(protectedByExam(view,id))body=title('Prova em andamento')+'<section class="card prose">'+examNotice()+'</section>'
+ else if(view==='laboratorios'&&id==='D08.M07.T01')body=school.page(id)
+ else if(view==='laboratorios'||view==='quadro')body=visual.studio(id,view)
  else if(view==='guia')body=school.page(id)
  else if(view==='caderno')body=school.notebook()
  else if(view==='habilidades')body=skills.page(id)
@@ -944,8 +974,9 @@ function render(keep=false){
  <div class="actions">${button('search',icon('Search',19)+'<span>Buscar matéria</span>','searchBtn','aria-label="Buscar matéria"')}${button('theme',icon(p.dark?'Sun':'Moon',19),'icon','aria-label="Alternar tema" title="Alternar tema"')}
  ${button('settings',icon('Type',19)+'<span>Leitura</span>','icon readButton','aria-label="Leitura e preferências" title="Leitura e preferências"')}</div></header>
  <main id="main" tabindex="-1"><div id="storage" class="callout amber" ${blocked?'':'hidden'}>Gravação local suspensa. Se houver outra aba, reabra a versão mais recente. Exporte antes de sair. ${button('backup','Exportar','inline')}</div>
- ${body}<footer>${button('tour',icon('CircleHelp',16)+'Como estudar','inline')}<br>Estudo individual · Dados neste dispositivo</footer></main></div>`
+ ${body}<footer>${button('tour',icon('CircleHelp',16)+'Como estudar','inline')}<br>Aprova 0.9.3 · Estudo individual · Dados neste dispositivo</footer></main></div>`
  humanize(root)
+ visual.bind(root)
  if(view==='escrita')essayLab.bind()
 
  bindNumbers(root)
@@ -955,13 +986,14 @@ function render(keep=false){
  study.bind()
  planner.bind()
  if(!protectedByExam(view,id)){
-   if(['guia','aula','caderno'].includes(view))school.bind()
+   if(['guia','aula','caderno','laboratorios'].includes(view))school.bind()
    if(view==='flashcards')memory.bind(root)
    if(view==='reverso')reverse.bind(id)
    if(view==='habilidades')skills.bind(id)
    if(view==='tribunais')tribunals.bind()
    if(view==='evolucao')stats.bind()
  }
+ if(resume)resume()
  if(state.modeRecovered){delete state.modeRecovered;notify('Modo desconhecido. Restauramos a trilha guiada e preservamos seus resultados.')}
  document.title=($('#main h1')?.textContent||'Estudos')+' · Aprova'
  if(!keep){
@@ -1103,6 +1135,7 @@ document.addEventListener('submit',e=>{
   Object.assign(state.profile,val)
  }
  if(f.id==='settings')Object.assign(state.profile,readingPreferences(val))
+ if(!['settings','profile'].includes(f.id))return
  restoreAction=f.id==='profile'?'profile':'settings'
  save();render(true);notify('Preferências atualizadas.')
  }catch(err){notify(err.message)}

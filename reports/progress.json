@@ -1,14 +1,14 @@
 {
   "date": "2026-12-30",
-  "baselineCommit": "1c24554fe7996d6be1eff0af0cdfb3f92fba2e13",
-  "implementationCommit": "9567d60658789668c58aa07719a2a271b25b5bf9",
-  "releaseTarget": "0.9.2",
+  "baselineCommit": "e1afe63993fa41f7d61494b965b36d12e2c418c7",
+  "implementationCommit": "a3d0fe16a8512541e63af2665d8061f027cd1466",
+  "releaseTarget": "0.9.3",
   "delivery": "review",
-  "baseline": "reports/progress091.json",
+  "baseline": "reports/progress092.json",
   "inventory": "reports/coverage092.json",
-  "checks": "reports/qa092.json",
-  "trace": "docs/RASTREABILIDADE_092.csv",
-  "performance": "reports/performance092.json",
+  "checks": "reports/qa093.json",
+  "trace": "docs/RASTREABILIDADE_093.csv",
+  "performance": "reports/performance093.json",
   "examples": "reports/examples092.json",
   "remaining": {
     "fullCourtPapers": 8,
@@ -20,8 +20,12 @@
     "mainExamplesTo6000": 2881,
     "essaysTo180": 78,
     "pairsToReview": 57,
-    "cardsTo5940": 2932
+    "cardsTo5940": 2932,
+    "withoutSpecificBoardOrLab": 524,
+    "withoutExternalVisualReview": 594
   },
   "externalReview": false,
-  "deployed": false
+  "deployed": false,
+  "visual": "reports/coverage093.json",
+  "visualPerformance": "reports/visualPerformance093.json"
 }

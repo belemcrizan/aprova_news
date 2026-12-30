@@ -1,5 +1,11 @@
 # Migração e cópias de progresso
 
+## 0.9.3 · leitura e preferências
+
+Exporte uma cópia completa antes de trocar de navegador, dispositivo, origem ou versão. A edição acrescenta cinco opções booleanas ao perfil. São `hideCovers093`, `noVisual093`, `tables093`, `single093` e `describe093`. Ausência equivale a desativado. A aplicação mantém o formato de sessão e os IDs de prova. Experimentos são temporários. Alterar a leitura preserva os campos na mesma tela. Voltar à página em outra sessão começa com o exemplo inicial. Rascunhos do guia continuam no caderno.
+
+Ao voltar a uma versão anterior, conserve em separado a cópia recente. Use a cópia compatível com a versão de destino. A edição antiga pode ignorar as novas preferências. Nunca limpe o armazenamento para atualizar as capas. As imagens e descrições derivam do código do aplicativo, sem depender dos dados do estudante.
+
 ## 0.9.2 · preservar e retomar
 
 `school092` só aparece ao visitar o guia. Guarda versão 1, último tópico e páginas indexadas por ID com caminho, favorito, dúvida, rascunho de até 1.500 caracteres e data. Notas de tópico continuam em `notes`. A mesma anotação pode ser aberta por duas rotas. A ausência desse bloco em cópia antiga é válida. Um tópico inexistente, um tipo inválido ou uma data impossível impedem a importação.
