@@ -1,5 +1,13 @@
 # Segurança e privacidade no estudo local
 
+## Dados adicionais da 0.9.2
+
+Favoritos, dúvidas, rascunhos e confiança declarada servem ao estudo neste perfil. Não pedimos informação clínica. O arquivo de seleção do caderno contém texto legível, inclusive anotações e rascunhos. A cópia completa também inclui histórico, respostas e textos. Mantenha os dois arquivos sob seu controle. A pessoa que usa o mesmo perfil de navegador pode acessar o conteúdo. A exportação em texto não substitui a cópia JSON.
+
+As notas são exibidas como texto. Não cole dados de terceiros, documentos sigilosos ou chaves de acesso. A leitura por voz depende de disponibilidade local. Seguir um link de referência abre outro site e pode gerar tráfego externo.
+
+Ocultar a chave de uma avaliação aberta no fluxo e no arquivo de transporte ajuda a manter o estudo independente. O HTML e o armazenamento no aparelho continuam inspecionáveis por quem controla o dispositivo. A verificação local não serve como autenticação de nota, certificação ou supervisão de concurso. Nenhuma nova conta ou telemetria foi adicionada nesta entrega.
+
 ## Dados adicionais da 0.9.1
 
 O histórico local pode conter dificuldades escolhidas, rascunhos, notas, horários, dicas e dados de editais. O resumo estatístico não é o backup. Ele omite texto livre e alternativas. Ainda assim, confira recortes e datas antes de compartilhar. As preferências de leitura não exigem diagnóstico médico. Nenhuma imagem de estudante é enviada. Os exemplos de teste usam dados sintéticos.

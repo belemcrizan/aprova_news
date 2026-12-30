@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-30",
+  "baselineCommit": "3a056526860e93dad0cc1ec27ae0e11654917db5",
+  "implementationCommit": "a1728e8403aaee92f16f0956ac9435945cc3cfcd",
+  "releaseTarget": "0.9.1",
+  "delivery": "review",
+  "baseline": "reports/progress09.json",
+  "inventory": "reports/coverage091.json",
+  "checks": "reports/qa091.json",
+  "trace": "docs/RASTREABILIDADE_091.csv",
+  "performance": "reports/performance091.json",
+  "remaining": {
+    "fullCourtPapers": 8,
+    "mockItemsTo1500": 560,
+    "reverseTopics": 501,
+    "skillsTopics": 460,
+    "recurringContextModules": 346,
+    "mainExamplesTo6000": 3001,
+    "essaysTo180": 90
+  },
+  "externalReview": false,
+  "deployed": false
+}
