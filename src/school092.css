@@ -38,3 +38,17 @@
 @media(forced-colors:active){
  #school092 button[aria-pressed=true]{border:3px solid ButtonText}
 }
+
+/* O caderno acrescenta uma rota. Conservar os alvos de 44 px e reservar
+   a navegação por menu para janelas baixas ou com zoom do navegador. */
+.sidebar{padding-block:1rem}
+.sidebar .brand{margin-bottom:.75rem}
+.sidebar nav small{margin:.8rem .875rem .3rem}
+.sidebar nav a{padding-block:.55rem;margin-block:2px;min-height:max(44px,2.75rem)}
+:is(.largeType,.focusMode) #school092{grid-template-columns:minmax(0,1fr)}
+@media(max-height:48rem){
+ .sidebar,.date{display:none}
+ .shell{margin:0}
+ .mobile{display:flex}
+ .mobile .logo{font-size:1.35rem;align-items:center}
+}
