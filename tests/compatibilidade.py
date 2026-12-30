@@ -1,4 +1,4 @@
-"""Restaurar uma cópia sintética da edição 0.3.0 até 0.9.1. Informe o HTML antigo como primeiro argumento."""
+"""Restaurar uma cópia sintética da edição 0.3.0 até 0.9.2. Informe o HTML antigo como primeiro argumento."""
 import os, sys
 from playwright.sync_api import sync_playwright
 from pathlib import Path
@@ -75,5 +75,5 @@ with sync_playwright() as pw:
         p.evaluate('location.hash="aula/D60.M01"')
         l('.callout').filter(has_text='EC 142/2026').wait_for()
     assert not errors
-    print('OK backup legado → 0.9.1, aprovação, sigilo antes de entregar e retomada intactos.')
+    print('OK backup legado → 0.9.2, aprovação, sigilo antes de entregar e retomada intactos.')
     b.close()

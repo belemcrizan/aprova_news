@@ -1088,6 +1088,233 @@ export function courtSelection(e,history,{kind='',level='',seen='fresh',size=10}
  }
  return {ids,total:candidates.length,repeats:ids.filter(x=>last.has(x)).length}
 }
+// Atividades abertas de leitura. Os dados históricos são os da ficha local.
+// A resposta a este exercício não integra o banco nem o histórico de tentativas.
+export const courtReading092={
+ TJSP25:{
+   title:'Distribuir o tempo entre as duas partes',
+   prompt:'Marina reservou 70 minutos para a discursiva e 20 para transferir e conferir as respostas. Se usar todo o tempo da ficha, quantos minutos em média restam por questão objetiva?',
+   answer:1,
+   options:[
+    ['2 minutos','Duas vezes 70 consome 140 minutos. Somando os 90 reservados, ainda sobram 70 minutos das cinco horas.'],
+    ['3 minutos','Cinco horas equivalem a 300 minutos. Tire os 90 reservados. Ao dividir os 210 restantes pelas 70 questões, a média é três.'],
+    ['4 minutos','Setenta questões a quatro minutos gastam 280 minutos. A parte escrita e a conferência elevariam o total a 370 minutos.']
+   ],
+   limit:'As reservas foram escolhas de Marina. O limite da ficha é conjunto. A média ajuda a planejar a prova inteira, sem impor a mesma duração a cada questão.',
+   next:'Se uma questão levar cinco minutos, quanto sobra para outra dentro da média de três?',
+   check:'As duas têm seis minutos em conjunto. Usados cinco em uma, resta um minuto para a outra.'
+ },
+ TJDFT22:{
+   title:'Conferir dois mínimos objetivos',
+   prompt:'Um boletim hipotético registra 19 acertos em conhecimentos específicos e 14 nos demais itens. Compare as duas condições objetivas da ficha do cargo 16. O que se pode afirmar?',
+   answer:2,
+   options:[
+    ['Atende aos dois mínimos.','O total de 33 ultrapassa 30. Esse excesso não supre o acerto que falta no bloco específico.'],
+    ['Não atinge nenhum dos mínimos.','Somar os dois blocos dá 33. O candidato superou o valor indicado para o total.'],
+    ['Atinge o mínimo total e falha no específico.','Primeiro compare 19 com 20. Depois some 19 e 14 e compare 33 com 30. Só a segunda comparação é favorável.']
+   ],
+   limit:'A análise é restrita às duas condições da ficha histórica. Ainda seria necessário examinar as demais etapas e o texto aplicável ao cargo.',
+   next:'E se o boletim trouxesse 20 específicos e 9 nos demais itens?',
+   check:'O primeiro mínimo seria atingido exatamente. O total de 29 ficaria um ponto abaixo de 30.'
+ },
+ TRF324:{
+   title:'Separar a média dos mínimos por bloco',
+   prompt:'Na ampla concorrência, um candidato fictício fez 9 de 20 nas gerais e 36 de 40 nas específicas. Que verificação basta para detectar uma condição objetiva descumprida?',
+   answer:0,
+   options:[
+    ['Comparar os 9 acertos com a metade de 20.','Metade de 20 é 10. Faltou um acerto em conhecimentos gerais, qualquer que seja o valor da média.'],
+    ['Usar apenas a soma dos acertos nos dois blocos.','Somar 9 e 36 esconde a distribuição. Os 45 acertos poderiam ter sido divididos entre os blocos de várias maneiras.'],
+    ['Comparar apenas os específicos com a metade de 40.','O bloco de 36 supera 20, mas essa verificação deixa o mínimo das gerais em aberto.']
+   ],
+   limit:'A ficha também menciona média e pesos. Superar cada mínimo isoladamente ainda exige verificar o restante da regra. O resultado local usa acertos brutos.',
+   next:'Em outro boletim, 10 gerais e 20 específicas bastam para afirmar que as duas metades foram atingidas?',
+   check:'Sim. Cada bloco alcança exatamente a sua metade. Essa conclusão se limita aos dois mínimos, sem presumir o cálculo da média ou a classificação.'
+ },
+ CPNUJE24:{
+   title:'Reconciliar abertura e retificação',
+   prompt:'Um grupo prepara uma tabela com a pontuação de conhecimentos específicos do cargo 19. Há cópia da abertura e uma retificação que menciona esse bloco. Qual passo permite verificar a regra?',
+   answer:2,
+   options:[
+    ['Copiar a regra da abertura sem conferir a alteração.','A ficha informa mudança na pontuação dos específicos. Ignorá-la pode manter o dado substituído.'],
+    ['Aplicar a regra de outro edital de um TRE.','A seleção unificada e o edital próprio são referências distintas. Um órgão participante não torna intercambiáveis os documentos.'],
+    ['Comparar o trecho da abertura com a retificação 3.','Identifique o cargo e o bloco na abertura. Localize a alteração na retificação 3 e confira os atos posteriores antes de calcular.']
+   ],
+   limit:'O total de itens descreve o tamanho da prova. Ele não determina sozinho a pontuação nem a regra de erro. A seleção unificada conta como uma edição.',
+   next:'Quantos itens aparecem nos dois blocos informados na abertura?',
+   check:'Os 50 básicos e os 70 específicos somam 120 itens. Esse total não indica quantos pontos cada bloco vale.'
+ },
+ TST17:{
+   title:'Comparar tamanhos e pesos',
+   prompt:'Uma colega viu 40 itens específicos com peso 3 e anotou que a prova continha 120 questões específicas. O que deve entrar na coluna de quantidade de questões objetivas do cargo G07?',
+   answer:1,
+   options:[
+    ['150 questões objetivas.','Esse número viria de 30 mais 40 vezes três. Multiplicar uma quantidade pelo peso modifica o valor calculado, sem criar novos enunciados.'],
+    ['70 questões objetivas.','Conte uma vez cada item. São 30 questões básicas mais 40 específicas. Anote os pesos em colunas separadas.'],
+    ['71 questões objetivas.','A redação integra a seleção, mas é uma tarefa escrita. Ela não aumenta a quantidade de questões objetivas.']
+   ],
+   limit:'Quantidade, peso e nota são grandezas diferentes. A fórmula de apuração deve ser conferida na edição histórica antes de qualquer comparação.',
+   next:'Se a pessoa reservar uma hora das quatro para escrever, quanto sobra para as questões e a conferência?',
+   check:'Quatro horas menos uma deixam três horas, ou 180 minutos. Essa divisão é uma escolha de planejamento.'
+ },
+ TRT225:{
+   title:'Verificar o código antes de comparar',
+   prompt:'Dois cartões de estudo trazem o mesmo tribunal e o mesmo ano. Um diz P16 e área administrativa. O outro cita polícia judicial. Qual decisão respeita o alcance desta ficha?',
+   answer:0,
+   options:[
+    ['Usar P16 e conferir separadamente a outra especialidade.','O código e o cargo delimitam o recorte. Confira o quadro de provas e o programa de P16 antes de copiar qualquer exigência.'],
+    ['Misturar os cartões porque o ano coincide.','O ano localiza a edição, mas não identifica sozinho a especialidade. O programa pode depender do cargo.'],
+    ['Adotar o cartão de polícia judicial para todo técnico.','A ficha registra a área administrativa. Estender uma especialidade a outra exigiria comprovação documental própria.']
+   ],
+   limit:'O índice de atos mostra onde procurar alterações. A existência de uma retificação, por si só, não revela se determinado ponto do cargo P16 foi alterado.',
+   next:'Quantas questões objetivas aparecem no conjunto de P16 registrado na ficha?',
+   check:'São 20 gerais e 40 específicas, num total de 60. A redação fica em campo próprio.'
+ },
+ STJ24:{
+   title:'Identificar a quem se dirige uma alteração',
+   prompt:'Ao organizar o programa do cargo 1, Lucas viu uma nota sobre alteração de conteúdo dos cargos 6 e 19. Que conclusão é sustentada por esse dado isolado?',
+   answer:1,
+   options:[
+    ['Todo o conteúdo do cargo 1 foi alterado.','A nota cita dois outros códigos. Nada nela permite atribuir a mudança a todos os cargos.'],
+    ['É preciso conferir o texto aplicável ao cargo 1.','Compare o número do cargo, o assunto e o trecho alcançado pela alteração. A nota sobre 6 e 19 não resolve sozinha a situação do cargo 1.'],
+    ['O cargo 1 ficou imune a qualquer retificação.','O fato de uma alteração citar outros cargos não exclui a existência de outras alterações relevantes.']
+   ],
+   limit:'Aqui se estuda Administração no cargo 1. Uma semelhança entre nomes de cargos não justifica trocar os programas nem os gabaritos.',
+   next:'Que identificadores usar para procurar o gabarito específico indicado na ficha?',
+   check:'Comece pelo tribunal e pelo ano. Confirme o cargo 1 e o bloco específico. Confira também o tipo de caderno quando houver versões.'
+ },
+ STF13:{
+   title:'Distinguir ano da seleção e data do gabarito',
+   prompt:'A pasta do concurso reúne uma abertura de 2013 e um gabarito definitivo de fevereiro de 2014. Qual organização preserva a identidade dos documentos?',
+   answer:2,
+   options:[
+    ['Trocar o ano da abertura para 2014.','A data posterior indica quando o gabarito foi publicado. Ela não altera a data que identifica a abertura.'],
+    ['Descartar o gabarito por ser do ano seguinte.','Documentos de uma seleção podem ser publicados em anos diferentes. Antes de descartar, confira o concurso, o cargo e o caderno.'],
+    ['Manter a edição de 2013 e registrar a data de cada ato.','Vincule o gabarito ao cargo 11, ao bloco e ao tipo de caderno correspondentes. Preserve a data de publicação de cada documento.']
+   ],
+   limit:'A escolaridade da ficha descreve a seleção histórica. Para planejar uma inscrição futura, será necessário ler o edital daquela seleção.',
+   next:'O gabarito específico pode ser usado para corrigir o bloco básico apenas porque o ano e o cargo coincidem?',
+   check:'Não. Os dois blocos têm identificações próprias. Confira o nome do bloco na capa e na folha de respostas.'
+ }
+}
+
+// Cada caso aplica a regra já apresentada na respectiva aula. O segundo
+// passo explicita o que mudaria o raciocínio ou impediria concluir o caso.
+export const courtApplications092={
+ TJSP25:[
+  {
+   title:'Um bem que já estava sob guarda',
+   prompt:'Para o exercício, considere presentes os demais elementos do tipo. Um servidor tem a posse de um projetor por causa da função e passa a tratá-lo como seu. Qual detalhe orienta a escolha entre as figuras da aula?',
+   step:'Identifique primeiro a origem da posse. O projetor já estava com o servidor por causa da função. Em seguida, repare no ato de se apropriar do bem. Essa combinação aponta para peculato-apropriação.',
+   limit:'Se o caso passasse a descrever a exigência de uma vantagem indevida em razão da função, o verbo decisivo seria exigir. A análise se voltaria para concussão.'
+  },
+  {
+   title:'A decisão de quem relatou o caso',
+   prompt:'Uma notícia informa que a relatora decidiu o recurso sozinha no tribunal. A notícia basta para chamar o pronunciamento de acórdão?',
+   step:'Separe o local da decisão de quem julgou. A decisão foi no tribunal, mas a relatora atuou sozinha. Falta o julgamento colegiado exigido pela definição da aula.',
+   limit:'Se três integrantes da turma julgassem o recurso, o elemento colegiado estaria presente mesmo com divergência. Unanimidade e participação conjunta são critérios diferentes.'
+  }
+ ],
+ TJDFT22:[
+  {
+   title:'Duas tarefas na mesma portaria',
+   prompt:'Em um órgão federal, uma minuta prevê delegar a assinatura de atos rotineiros e a decisão de recursos administrativos. A alegação de que a delegação agiliza o atendimento resolve os dois casos?',
+   step:'Separe os objetos. Decidir recursos administrativos aparece na lista de vedações da aula. A conveniência de acelerar o atendimento não afasta essa restrição.',
+   limit:'Quanto aos atos rotineiros, ainda é preciso verificar competência exclusiva, eventual proibição e demais requisitos. O rótulo “rotineiro” não prova que o ato possa ser delegado.'
+  },
+  {
+   title:'Um fato conhecido antes da decisão',
+   prompt:'Na atividade administrativa federal, uma autoridade mantém amizade íntima com a pessoa interessada e nunca atuou como perita no processo. Em qual hipótese da aula se enquadra a amizade?',
+   step:'Identifique a relação descrita. A amizade íntima com o interessado permite arguir suspeição. A situação narrada não apresenta a atuação técnica anterior do exemplo de impedimento.',
+   limit:'Se a autoridade tivesse atuado como perita naquele processo, haveria outro fundamento a examinar. Retirar a informação sobre amizade não eliminaria esse fato.'
+  }
+ ],
+ TRF324:[
+  {
+   title:'Um feriado entre dois dias úteis',
+   prompt:'Considere prazo processual civil de três dias úteis. O dia do começo já foi definido como terça. Quarta é útil, quinta é feriado, sexta é útil e segunda também. Não há outras suspensões. Em qual dia vence?',
+   step:'Exclua terça. Quarta conta como dia 1. Pule quinta. Sexta é o dia 2. Após o fim de semana, segunda é o dia 3 e integra a contagem.',
+   limit:'Se o dado inicial fosse só a data de disponibilização eletrônica, seria necessário determinar o dia do começo antes de aplicar a sequência.'
+  },
+  {
+   title:'Um documento e duas vias possíveis',
+   prompt:'Um pedido menciona um contrato escrito e reconhece que não houve demonstração de perigo. É suficiente dizer que qualquer documento autoriza a tutela da evidência?',
+   step:'Localize a hipótese da regra. A aula exige enquadramento no art. 311. Informar apenas que existe um contrato não demonstra todas as condições de uma hipótese específica.',
+   limit:'A falta de demonstração de perigo não elimina, sozinha, a via da evidência. Para a urgência, examine a probabilidade do direito junto ao perigo de dano ou ao risco ao resultado útil.'
+  }
+ ],
+ CPNUJE24:[
+  {
+   title:'Uma lista com uma troca',
+   prompt:'Uma tabela apresenta quatro categorias de órgãos da Justiça Eleitoral. Ela traz TSE, tribunais regionais, juízes eleitorais e partidos. Por que contar quatro linhas não resolve o exercício?',
+   step:'Compare cada integrante com a enumeração da aula. As três primeiras categorias correspondem à lista. A última deveria trazer as juntas eleitorais.',
+   limit:'Um partido participa do processo eleitoral. Essa participação não o coloca entre os órgãos da Justiça Eleitoral.'
+  },
+  {
+   title:'Qual cargo será diplomado?',
+   prompt:'Uma questão pede identificar a competência para expedir diplomas de eleitos. Ela menciona a apuração em uma cidade, mas omite o cargo disputado. O local, sozinho, resolve a questão?',
+   step:'Procure o cargo. A regra destacada para a junta se refere a eleitos para cargos municipais. Saber onde houve apuração não informa qual era o cargo.',
+   limit:'Se a questão especificasse eleição para vereador, o dado municipal estaria presente. Havendo mais de uma junta, ainda seria preciso examinar a regra de distribuição indicada na aula.'
+  }
+ ],
+ TST17:[
+  {
+   title:'O que um comprovante revela',
+   prompt:'Uma pessoa física apresenta doze comprovantes mensais de pagamento por trabalho. A sequência, isoladamente, demonstra todos os elementos do vínculo comum discutido na aula?',
+   step:'Os comprovantes ajudam a examinar o pagamento e indicam uma sequência temporal. Eles não descrevem, por si, como o serviço era dirigido nem quem precisava executá-lo pessoalmente.',
+   limit:'Acrescente ao enunciado quem dava as ordens, se a prestação era pessoal e como se distribuíam os riscos. Reavalie os elementos em conjunto.'
+  },
+  {
+   title:'O acréscimo e a hora inteira',
+   prompt:'Use a hipótese didática da aula, sem compensação ou condição mais favorável. A hora normal vale R$ 24. Se o adicional for de 50%, quanto representam apenas os adicionais de duas horas extras?',
+   step:'Metade de R$ 24 equivale a R$ 12. Duas vezes R$ 12 resultam em R$ 24 de adicionais. O comando restringiu o cálculo ao acréscimo.',
+   limit:'Se o pedido fosse a remuneração das duas horas extras completas, cada hora incluiria R$ 24 mais R$ 12. Duas horas somariam R$ 72.'
+  }
+ ],
+ TRT225:[
+  {
+   title:'Quantos dias ainda faltam?',
+   prompt:'Um prazo processual de cinco dias úteis já consumiu três até 19 de dezembro. Considere 21 e 22 de janeiro úteis e nenhuma outra suspensão. Qual é o último dia?',
+   step:'Restam dois dias, pois cinco menos três é dois. Na hipótese da aula, o intervalo suspenso inclui 20 de janeiro. O dia 21 é o quarto da contagem e 22 é o quinto.',
+   limit:'Se 21 de janeiro fosse feriado local, ele não consumiria um dos dias restantes. Seria preciso conferir os próximos dias úteis no calendário aplicável.'
+  },
+  {
+   title:'A pessoa indicada pela empresa',
+   prompt:'Na audiência inicial, uma questão informa que a pessoa indicada como preposta conhece os fatos e não é empregada da empresa. Só a inexistência de vínculo de emprego permite rejeitar essa indicação pela regra da aula?',
+   step:'Examine a exigência que a aula destaca. A pessoa indicada precisa conhecer os fatos. O vínculo de emprego não é exigido pela regra apresentada.',
+   limit:'Se o enunciado dissesse que a pessoa desconhece os fatos, faltaria um dado essencial. Não confunda essa hipótese com a ausência de representante na audiência.'
+  }
+ ],
+ STJ24:[
+  {
+   title:'Uma mudança de prioridade',
+   prompt:'Um ato discricionário e válido deixou de ser conveniente depois de uma mudança de prioridades administrativas. Qual caminho da aula deve ser examinado primeiro?',
+   step:'Verifique se o caso descreve ilegalidade. Ele declara o ato válido e aponta nova avaliação de conveniência. Isso direciona a análise para a possibilidade de revogação.',
+   limit:'Ainda é preciso respeitar direitos adquiridos. Se o caso passasse a apontar um vício, examine a natureza do defeito e os requisitos de anulação ou convalidação.'
+  },
+  {
+   title:'Três marcos no mesmo registro',
+   prompt:'Um registro fictício indica nomeação no dia 2, posse no dia 10 e início efetivo das atribuições no dia 12. Em que data a aula situa a investidura?',
+   step:'Associe cada termo ao evento. A nomeação é a forma de provimento. A posse marca a investidura. Logo, o dado procurado é o dia 10.',
+   limit:'Uma pergunta sobre exercício apontaria para o dia 12. Identificar os eventos não exige calcular prazos nem supor a data de publicação.'
+  }
+ ],
+ STF13:[
+  {
+   title:'Uma auditoria ou um recurso?',
+   prompt:'Uma notícia relata exame da execução financeira de um tribunal. Outra noticia pedido de mudança do resultado de uma sentença. Qual delas aponta diretamente para o tipo de controle do CNJ apresentado na aula?',
+   step:'O objeto da primeira notícia é financeiro. Ele se relaciona ao controle administrativo e financeiro exercido pelo Conselho. A segunda noticia uma discordância com o conteúdo de uma decisão.',
+   limit:'A presidência do Conselho pelo presidente do STF não transforma o CNJ em órgão recursal. Verifique o objeto do pedido antes de apontar a instituição.'
+  },
+  {
+   title:'Corrigir os próprios dados',
+   prompt:'Uma pessoa quer corrigir uma data incorreta sobre si em um banco de dados governamental. Qual garantia da aula merece ser investigada? Que dois dados orientam a escolha?',
+   step:'A informação é da própria pessoa e o registro pertence a banco governamental. O pedido de correção de dados pessoais direciona a análise para habeas data.',
+   limit:'Se o objeto fosse uma ameaça à liberdade de locomoção, a pista apontaria para habeas corpus. Para decidir um caso real, ainda seria necessário verificar todos os requisitos aplicáveis.'
+  }
+ ]
+}
+
+
 const judicial={
  'Despacho':['O juiz dá andamento ao feito sem resolver uma controvérsia. Não é o julgamento de um recurso.','Um juiz determina a remessa para mero prosseguimento, sem decidir questão litigiosa.'],
  'Sentença':['Em regra, o juiz encerra a fase cognitiva do procedimento comum com fundamento nos arts. 485 ou 487, ou extingue a execução. Há ressalvas nos procedimentos especiais. Aqui se pediu o ato do colegiado, não o ato que poderia estar sob recurso.','O juiz resolve todos os pedidos e encerra a fase de conhecimento. A sentença pode ser objeto de apelação.'],
@@ -1133,6 +1360,48 @@ export function tribunalUI({esc,link,title,getState,save,reader}){
    <p class="muted courtNote">Cobertura parcial de cada edital. A escolaridade vale para a edição indicada. Esta biblioteca não informa inscrições em andamento.</p>
    <div id="courtResults">${list(records)}</div>`
  }
+ function reading(e){
+   const data=courtReading092[e.id]
+   return `<section class="courtSection card prose courtReading">
+    <h2>Entenda o recorte</h2>
+    <p>Uma situação guiada sobre a edição de ${e.year}. Você pode tentar de novo. A escolha não vale nota nem entra no histórico.</p>
+    <details><summary>${esc(data.title)}</summary>
+      ${reader?button('listen','Ouvir a situação','inline'):''}
+      <div class="courtExample"><b>Dados da ficha</b><p>${esc(e.exam)}</p><p>${esc(e.program)}</p></div>
+      <fieldset><legend>${esc(data.prompt)}</legend>
+       ${data.options.map(([option],i)=>`<label class="option">
+        <input type="radio" name="courtReading" value="${i}"><span>${letters[i]}</span>${esc(option)}</label>`).join('')}
+      </fieldset>
+      <p role="alert" id="courtReadingAlert"></p>
+      ${button('explain','Conferir meu raciocínio')}
+      <div id="courtReadingResult"></div>
+      <p class="source">Consulte os documentos da edição · ${e.docs.map(external).join(' · ')}</p>
+    </details></section>`
+ }
+ function explainReading(id,pick){
+   const {options,answer,limit,next,check}=courtReading092[id]
+   return `<div class="courtAnswer"><h3 tabindex="-1">${pick===answer?'Sua leitura confere':'Vamos comparar as leituras'}</h3>
+     <p><b>Sua escolha</b> · ${letters[pick]} · ${esc(options[pick][0])}</p>
+     ${pick!==answer?`<p>${esc(options[pick][1])}</p>`:''}
+     <div class="courtStatus"><b>Conclusão · ${letters[answer]} · ${esc(options[answer][0])}</b><p>${esc(options[answer][1])}</p></div>
+     <p><b>Até onde se pode concluir?</b> ${esc(limit)}</p>
+     <details><summary>Comparar as três leituras</summary>
+      <ol class="courtCompare">${options.map(([label,why],i)=>`<li>
+       <b>${letters[i]} · ${esc(label)}</b><small>${i===answer?'Correta':'Incorreta'}${i===pick?' · sua escolha':''}</small>
+       <p>${esc(why)}</p></li>`).join('')}</ol>
+     </details>
+     <h4>Mude um dado</h4><p>${esc(next)}</p>
+     <details><summary>Conferir o segundo caso</summary><p>${esc(check)}</p></details>
+     ${button('again','Tentar de novo','inline')}</div>`
+ }
+ function application(edition,index){
+   const {title,prompt,step,limit}=courtApplications092[edition.id][index]
+   return `<section class="courtExample courtApplication"><h3>${esc(title)}</h3>
+     <p>Use a regra desta aula. ${esc(prompt)}</p>
+     <details><summary>Conferir a aplicação e seu limite</summary>
+      <p><b>Como decidir</b> · ${esc(step)}</p><p><b>Confira o limite</b> · ${esc(limit)}</p>
+     </details></section>`
+ }
  function lesson(u,index,edition){
   const module=u.topic.slice(0,7)
   return `<article class="card prose courtLesson">
@@ -1142,8 +1411,9 @@ export function tribunalUI({esc,link,title,getState,save,reader}){
    <p>${esc(u.rule)}</p>
    <div class="callout sage"><b>Exemplo resolvido</b><p>${esc(u.example)}</p></div>
    <details><summary>Onde a questão pode confundir</summary><p>${esc(u.trap)}</p></details>
+   ${application(edition,index)}
    <p class="source">${external([u.source,u.url])} · ${esc(u.articles)}</p>
-   <div class="actions">${link('aula/'+module,'Aula de apoio','btn ghost')}${link('reverso/'+module,'Estudo reverso','inline')}
+   <div class="actions">${link('guia/'+u.topic,'Guia deste objetivo','btn ghost')}${link('aula/'+module,'Aula de apoio','inline')}${link('reverso/'+module,'Estudo reverso','inline')}
    ${link(url(edition)+'/treino',previous(edition.id)?'Voltar à sessão':'Treino de Direito','inline')}</div></article>`
  }
  function history(e){
@@ -1198,7 +1468,7 @@ export function tribunalUI({esc,link,title,getState,save,reader}){
    <div class="actions">${link(url(e)+'/treino',running?'Retomar sessão':last?'Rever último resultado':'Treino inicial · 7 questões','btn ghost')}
    ${suspended?'':link('habilidades/'+e.id,'Teste de habilidades','inline')}</div></section>
    ${choose(e)}
-   ${suspended?'':records(e)+e.units.map((u,i)=>lesson(u,i,e)).join('')}
+   ${suspended?'':reading(e)+records(e)+e.units.map((u,i)=>lesson(u,i,e)).join('')}
    <div class="actions">${link('simulados','Outros simulados','btn ghost')+link('evolucao','Minha evolução','inline')}</div>`
  }
  function review(q,pick,e,final=false){
@@ -1226,7 +1496,8 @@ export function tribunalUI({esc,link,title,getState,save,reader}){
     ${u?'<details><summary>A regra na prática</summary><p>'+esc(u.rule)+'</p><p>'+esc(u.example)+'</p></details>':''}
     ${tip?'<p><b>Ponto de atenção</b> · '+esc(tip)+'</p>':''}
     <p class="source">${u?external([u.source,u.url])+' · '+esc(u.articles):external(e.docs[0])+' · '+esc(q.section==='P'?e.languageSource:q.subject)+' · referência do programa'}</p>
-    <div class="actions">${link(href,'Estudar o módulo '+q.topic.slice(0,7),'inline')+link('topico/'+q.topic,'Ver a habilidade','inline')}</div>
+    <div class="actions">${final?link('guia/'+q.topic,'Rever o guia desta questão','btn ghost'):''}
+     ${link(href,'Estudar o módulo '+q.topic.slice(0,7),'inline')+link('topico/'+q.topic,'Ver a habilidade','inline')}</div>
    </section>`
  }
  function result(e,h,prior=[]){
@@ -1341,10 +1612,40 @@ export function tribunalUI({esc,link,title,getState,save,reader}){
   container.addEventListener('click',event=>{
    const control=event.target.closest('[data-court="listen"]')
    if(!reader||!control)return
-   const section=control.closest('.courtLesson,#courtTest')
+   const section=control.closest('.courtLesson,.courtReading,#courtTest')
    reader.play(control,(section.querySelector('#courtFeedback')?.parentElement||section).innerText,getState().profile.rate||1)
   })
   const form=container.querySelector('#courtChoose'),e=selected()
+  const lesson=container.querySelector('.courtReading')
+  if(lesson&&e){
+    const result=lesson.querySelector('#courtReadingResult')
+    const alert=lesson.querySelector('#courtReadingAlert')
+    const first=lesson.querySelector('input')
+    const clear=()=>{
+      result.replaceChildren()
+      alert.textContent=''
+    }
+    lesson.addEventListener('change',clear)
+    lesson.addEventListener('click',event=>{
+      const action=event.target.closest('[data-court]')?.dataset.court
+      if(action!=='explain'&&action!=='again')return
+      reader?.stop()
+      clear()
+      const input=lesson.querySelector('input:checked')
+      if(action==='again'){
+        if(input)input.checked=false
+        first.focus()
+        return
+      }
+      if(!input){
+        alert.textContent='Escolha uma leitura para conferir a explicação.'
+        first.focus()
+        return
+      }
+      result.innerHTML=explainReading(e.id,Number(input.value))
+      result.querySelector('h3').focus()
+    })
+  }
   if(form&&e){
    const value=name=>form.querySelector('#court'+name).value
    const selection=()=>courtSelection(e,history(e),{kind:value('Subject'),level:value('Level'),seen:value('Seen'),size:Number(value('Size'))})

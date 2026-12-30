@@ -164,8 +164,8 @@ export function score(items,answers,critical=[]){
 // A política de exibição é parte do caderno. Uma resposta em rascunho só
 // se torna definitiva por ação explícita, individual ou na entrega da prova.
 const binary='binary-v1'
-const openEdition=origin=>['0.9.0','0.9.1'].includes(origin?.edition)
-const binaryEdition=s=>s?.mode==='exam'&&s.origin?.edition==='0.9.1'
+const openEdition=origin=>['0.9.0','0.9.1','0.9.2'].includes(origin?.edition)
+const binaryEdition=s=>s?.mode==='exam'&&['0.9.1','0.9.2'].includes(s.origin?.edition)
 const selectedId=(q,i)=>q.optionIds?.[i]??q.id+'.R'+(i+1)
 const resultOf=(q,i)=>q.void?'void':i===q.answer?'correct':'incorrect'
 const eventFor=(q,choice,at,via)=>({choice,optionId:selectedId(q,choice),status:resultOf(q,choice),at,via})
@@ -284,11 +284,11 @@ export const studyMode=state=>typeof state.studyMode==='string'&&Object.hasOwn(s
 export function studyOrigin(state){
  const mode=studyMode(state)
  const focus=mode==='edital'?state.focuses?.findLast(f=>f.id===state.activeFocus):null
- return {edition:'0.9.1',mode,focusId:focus?.id??null,revision:focus?.revision??null}
+ return {edition:'0.9.2',mode,focusId:focus?.id??null,revision:focus?.revision??null}
 }
 export function originMode(origin){
  if(origin===undefined)return 'guided'
- if(!['0.5.0','0.6.0','0.7.0','0.8.0','0.9.0','0.9.1'].includes(origin?.edition)||(origin.mode==='reverse'&&!openEdition(origin))||typeof origin.mode!=='string'||!Object.hasOwn(studyModes,origin.mode)||
+ if(!['0.5.0','0.6.0','0.7.0','0.8.0','0.9.0','0.9.1','0.9.2'].includes(origin?.edition)||(origin.mode==='reverse'&&!openEdition(origin))||typeof origin.mode!=='string'||!Object.hasOwn(studyModes,origin.mode)||
    !(origin.focusId===null&&origin.revision===null||origin.mode==='edital'&&typeof origin.focusId==='string'&&/^[a-z0-9-]{8,80}$/i.test(origin.focusId)&&Number.isSafeInteger(origin.revision)&&origin.revision>0))
    throw Error('Origem da tentativa inválida.')
  return origin.mode
@@ -355,7 +355,7 @@ function buildSession(state,contents,id,mode,level,skill,seed,legacy,origin,repl
  const size=mode==='exam'?plans[school]:Array.from({length:level},(_,i)=>i===level-1?5:0)
  if(!size||!formats.includes(format))throw Error('Perfil inválido.')
  const lesson=contents[id],items=[],seen=new Set()
- const independent=['0.8.0','0.9.0','0.9.1'].includes(origin?.edition)
+ const independent=['0.8.0','0.9.0','0.9.1','0.9.2'].includes(origin?.edition)
  const current=independent||origin?.edition==='0.7.0'
  const group=lesson.priorMake&&replay&&!current&&origin?.edition!=='0.6.0'?{...lesson,make:lesson.priorMake}:lesson
  const isPilot=!legacy&&id===pilot

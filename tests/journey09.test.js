@@ -23,7 +23,7 @@ test('Acesso direto em 4 modos × 364 módulos, sem marca de leitura ou crédito
        assert(canStudy(s,m.id,modules))
        const t=createSession(s,modules,m.id,'exam')
        assert.equal(t.origin.mode,mode)
-       assert.equal(t.origin.edition,'0.9.1')
+       assert.equal(t.origin.edition,'0.9.2')
        assert.equal(t.items.length,30)
        assert.equal(createSession(s,modules,m.id,'practice').items.length,5)
      }

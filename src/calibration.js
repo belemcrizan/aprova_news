@@ -70,11 +70,12 @@ export function createCalibration(catalog,boards,items,plans,shuffle){
    }
    return {initial,target,n,hits,total,previous,levels,up,down}
  }
- function inventory(rounds,{area,repeat,target,focus,topics,subject,exact,document,kind},isOpen){
+ function inventory(rounds,{area,repeat,target,focus,topics,subject,module,topic,exact,document,kind},isOpen){
    const seen=new Set(rounds.flatMap(s=>s.ids))
    const allowed=topics?new Set(topics):null
    const open=new Map()
    const pool=items.filter(q=>{
+     if(q.retired||q.void||q.review==='quarantine'||module&&q.module!==module||topic&&q.topicId!==topic)return false
      if(!open.has(q.module))open.set(q.module,isOpen(q.module))
      return open.get(q.module)&&(!focus||q.topicId===focus)&&scope(q,area)&&(repeat||!seen.has(q.id))&&
        (!allowed||allowed.has(q.topicId))&&(!subject||q.module.startsWith(subject+'.'))&&
@@ -129,24 +130,29 @@ export function createCalibration(catalog,boards,items,plans,shuffle){
     valid(int(s.started,1,8640000000000000)&&(s.finished===null?i===rounds.length-1:int(s.finished,s.started,8640000000000000)))
     valid(Array.isArray(s.ids)&&sizes.includes(s.ids.length)&&int(s.pos,0,s.ids.length-1)&&Array.isArray(s.answers)&&s.answers.length===s.ids.length)
     valid(typeof s.focus==='string'&&(!s.focus||s.ids.length===1&&bank.has(s.focus+'.Q1')))
-    if(s.clock!==undefined)valid(s.clock&&[5,10,15,30,60,120].includes(s.clock.minutes)&&int(s.clock.elapsed,0,Number.MAX_SAFE_INTEGER))
+    if(s.clock!==undefined)valid(s.clock&&[5,10,15,30,60,120].includes(s.clock.minutes)&&int(s.clock.elapsed,0,Number.MAX_SAFE_INTEGER)&&
+      (s.clock.active===undefined||int(s.clock.active,0,s.clock.elapsed)))
     if(s.marks!==undefined)valid(Array.isArray(s.marks)&&s.marks.length===s.ids.length&&s.marks.every(v=>typeof v==='boolean'))
     if(s.selection){
-      const {kind,document,subject,exact}=s.selection
+      const {kind,document,subject,module='',topic='',exact}=s.selection
+      valid(typeof module==='string'&&(!module||!!subject&&module.startsWith(subject+'.'))&&
+        typeof topic==='string'&&(!topic||!!module&&topic.startsWith(module+'.')))
       valid(['all','focus','mistakes','cumulative','document','diagnostic'].includes(kind)&&typeof exact==='boolean'&&typeof document==='string'&&typeof subject==='string')
       if(kind==='diagnostic')valid((s.flow?[3,5,10].includes(s.ids.length):s.ids.length===5)&&s.target===2&&!exact&&!s.focus&&s.ids.every(id=>bank.get(id)?.level<=3))
       valid((!subject||axis.has(subject))&&(kind==='document'?document.length>0:!document))
       valid(s.ids.every(id=>{
         const q=bank.get(id)
-        return q&&(!subject||q.module.startsWith(subject+'.'))&&(!exact||q.level===s.target)&&(kind!=='document'||q.corpusId===document)
+        return q&&(!module||q.module===module)&&(!topic||q.topicId===topic)&&(!subject||q.module.startsWith(subject+'.'))&&(!exact||q.level===s.target)&&(kind!=='document'||q.corpusId===document)
       }))
     }
     if(s.flow!==undefined){
      const f=s.flow
-     valid(f&&f.version===1&&['quick','guided','diagnostic','subject','document','realistic','review','personal','blocks','topic','plan','replay'].includes(f.mode))
+     valid(f&&f.version===1&&['quick','sprint','guided','diagnostic','subject','document','realistic','review','personal','blocks','topic','plan','replay'].includes(f.mode))
      valid(typeof f.immediate==='boolean'&&typeof f.clockHidden==='boolean'&&typeof f.mapOpen==='boolean')
      valid([f.checked,f.uncertain].every(a=>Array.isArray(a)&&a.length===s.ids.length&&a.every(v=>typeof v==='boolean')))
      valid(f.checked.every((v,k)=>!v||f.immediate&&s.answers[k]!==null))
+     if(f.changes!==undefined)valid(Array.isArray(f.changes)&&f.changes.length===s.ids.length&&f.changes.every(v=>int(v,0,Number.MAX_SAFE_INTEGER)))
+     if(f.mode==='sprint')valid(!f.immediate&&[5,10,15].includes(s.ids.length)&&['all','mistakes','cumulative'].includes(s.selection?.kind))
      if(f.mode==='realistic')valid(!f.immediate&&s.selection?.kind==='document')
      if(f.mode==='diagnostic')valid(!f.immediate&&s.selection?.kind==='diagnostic')
      if(f.mode==='replay'){

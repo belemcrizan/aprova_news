@@ -15,12 +15,12 @@ const sources={
  cf:'https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm'
 }
 const source=(name,title)=>({title,url:sources[name],asOf:'19/03/2023'})
-function register(text,extra={}){
+function register(text,extra={},destination=essayBank){
  const [meta,context,command,asks,weights,model,partial,poor,alternative,pitfall,help,...unexpected]=text.trim().split('\n')
  const [id,title,genre,topicId]=meta.split('|')
  const [band,level,kind]=id.split('.')
  if(unexpected.length||!help)throw Error('Ficha de escrita inválida em '+id)
- essayBank.push({id,version:1,band,level:Number(level.slice(1)),mode:kind==='P'?'practice':'exam',
+ destination.push({id,version:1,band,level:Number(level.slice(1)),mode:kind==='P'?'practice':'exam',
    title,genre,topicId,context,command,steps:asks.split('|'),criteria:criteria(weights),
    model,partial,poor,alternative,pitfall,help,...extra})
 }
@@ -1117,3 +1117,151 @@ A nova triagem causou exatamente sete minutos de economia e deve ser universaliz
 Aceita-se sorteio da ordem de implantação com monitoramento das diferenças de equipe e acesso.
 Uma diferença entre mudanças é uma estimativa descritiva até que suas condições de identificação sejam defendidas.
 Calcule os dois movimentos antes de explicar por que podem ter ocorrido.`)
+
+// Lote independente. Mantém o inventário original reprodutível e as chaves de retomada.
+export const writing092=[]
+const include092=text=>register(text,{},writing092)
+
+include092(`FI.D3.P.092|A devolução no sábado|Recado|D02.M01.T01
+Biblioteca do bairro. De segunda a sexta, devolução no balcão. Aos sábados, use a caixa ao lado da entrada. Aos domingos, o prédio fica fechado.
+Mila só pode devolver o livro neste sábado. Escreva uma orientação curta para ela.
+Indique onde entregar o livro.|Explique por que ela deve procurar esse local.
+50!~Lugar~Indica a caixa de devolução junto à entrada.|35~Condição~Explica que o sábado exige esse procedimento.|15~Clareza~Fala diretamente com a leitora.
+Mila, neste sábado deixe o livro na caixa ao lado da entrada. É ali que a biblioteca recebe as devoluções aos sábados.
+Mila, use a caixa.
+Espere até domingo para entregar no balcão.
+Pode começar pela regra de sábado e terminar indicando onde está a caixa.
+A informação sobre o balcão vale apenas nos dias úteis indicados no aviso.
+Leia só a frase que menciona o dia em que Mila irá à biblioteca.`)
+
+include092(`FI.D5.E.092|Duas portas para o mesmo serviço|Aviso|D04.M01.T01
+Cartaz antigo “Proceder à retirada oportunamente”. A equipe informa que as senhas saem na porta azul das 8h às 10h. Depois, cada pessoa espera ser chamada pela senha na porta verde.
+Redija um novo cartaz em duas ou três frases, na ordem de uso do serviço.
+Informe o local e o horário da retirada.|Explique o que fazer em seguida e como reconhecer a chamada.
+35!~Retirada~Liga a senha à porta azul.|25~Horário~Delimita o período das 8h às 10h.|25!~Espera~Liga a chamada por senha à porta verde.|15~Ordem~A retirada vem antes da espera.
+Retire sua senha na porta azul, das 8h às 10h. Depois, espere junto à porta verde até chamarem sua senha.
+Pegue a senha na porta azul e aguarde.
+Retire sua senha das 8h às 10h na porta verde.
+Duas instruções numeradas também podem orientar a fila.
+Trocar a função das portas torna o cartaz enganoso, mesmo com a escrita correta.
+Separe o que acontece antes da espera do que acontece durante a espera.`)
+
+include092(`FC.D4.P.092|O pedido que ficou pela metade|Resposta ao cidadão|D51.M01.T01
+Uma pessoa escreve “Recebi a segunda via, mas ainda consta meu endereço antigo. Tenho receio de o próximo aviso se perder”. Para corrigir o cadastro, o setor oferece atendimento presencial ou formulário reservado. O prazo de conclusão varia.
+Responda à pessoa em linguagem acolhedora. Justifique o encaminhamento.
+Reformule a dificuldade.|Apresente os dois meios disponíveis.|Explique um cuidado ao tratar do endereço.
+25~Compreensão~Distingue a entrega concluída do cadastro incorreto.|35!~Encaminhamento~Oferece atendimento presencial e formulário reservado.|25~Cuidado~Evita expor dados de endereço em espaço público.|15~Expectativa~Mantém o prazo em aberto.
+Entendi que a segunda via chegou e que o endereço ainda precisa de correção para o próximo envio. Você pode pedir a atualização no atendimento presencial ou no formulário reservado. Use um desses canais para evitar expor seu endereço em comentários públicos. A data de conclusão pode variar.
+Procure o atendimento presencial para atualizar o cadastro.
+Escreva seu endereço aqui no mural e enviaremos outra via amanhã.
+É possível começar pela solução e depois confirmar o motivo do pedido, mantendo as duas opções.
+Mandar outra via sem corrigir o cadastro mantém o risco mencionado.
+Identifique o pedido que já foi atendido e o que continua em aberto.`)
+
+include092(`FC.D5.E.092|O desconto da feira|Explicação matemática|D08.M07.T01
+Um lote custava R$ 240,00. O preço aumentou 25%. A feira concedeu depois 20% de desconto sobre o valor atualizado. Uma colega afirmou que o lote passou a custar 5% a mais.
+Escreva uma resposta que ajude a colega a conferir o preço sem depender de uma calculadora.
+Mostre como achar um quarto do primeiro valor.|Calcule um quinto do novo valor.|Conclua comparando o preço inicial com o final.
+25~Aumento~Obtém R$ 60,00 de aumento.|35!~Desconto~Usa R$ 300,00 como nova base e calcula R$ 60,00.|25~Interpretação~Mostra que o preço retorna a R$ 240,00.|15~Explicação~Distingue valores em reais e taxas.
+Um quarto de R$ 240,00 são R$ 60,00. O preço subiu para R$ 300,00. Agora a quinta parte corresponde a R$ 60,00 de desconto. O lote voltou a R$ 240,00. As taxas usam bases diferentes e as duas mudanças em reais se compensam.
+O aumento foi de R$ 60,00 e o preço final voltou ao início.
+A diferença entre as taxas é de cinco pontos. O lote custa R$ 252,00.
+Também vale multiplicar por 1,25 e depois por 0,80, explicando o significado das frações.
+Subtrair taxas sem examinar a base ignora que o segundo cálculo usa o preço aumentado.
+Faça duas linhas, uma para cada preço antes da mudança.`)
+
+include092(`M.D5.P.092|O que cada linha representa|Análise de dados|D14.M01.T01
+A planilha de um posto registra uma linha por visita. Há 840 linhas e 610 identificadores distintos de usuários. Existem os campos identificador, duração da visita em segundos e quantidade de pedidos. Uma apresentação diz “Atendemos 840 pessoas diferentes”.
+Escreva uma nota de correção que identifique a unidade de observação e classifique os campos.
+Corrija a frase com os dois totais.|Classifique os três campos.|Explique o que faltaria assegurar para contar pessoas.
+30!~Unidade~Distingue visitas de usuários identificados.|30~Campos~Diferencia rótulo nominal, duração e contagem discreta.|25~Limite~Exige verificar unicidade e estabilidade dos identificadores.|15~Redação~Propõe frase que a equipe pode usar.
+O posto registrou 840 visitas associadas a 610 identificadores de usuário. Cada linha conta um atendimento e a mesma pessoa pode voltar. O identificador é um rótulo nominal, ainda que seja numérico. A duração mede tempo, grandeza contínua registrada com resolução de segundos. A quantidade de pedidos é uma contagem discreta. Antes de chamar os 610 registros distintos de pessoas, precisamos verificar se cada usuário recebeu uma única chave estável e se ninguém compartilhou uma chave.
+Houve 840 visitas, algumas delas repetidas. O identificador é um código.
+As 230 linhas a mais provam que exatamente 230 pessoas voltaram uma vez.
+Uma chave validada por usuário também permitiria descrever a distribuição das visitas por pessoa.
+A diferença entre as contagens pode resultar de várias visitas de um mesmo usuário.
+Imagine uma pessoa registrada em três dias. Quantas linhas e quantos identificadores ela geraria?`)
+
+include092(`M.D6.E.092|Duas filas e dois denominadores|Análise comparativa|D16.M01.T01
+O posto Norte concluiu 162 de 180 protocolos. O posto Sul concluiu 72 de 75. O gráfico da reunião começa em 88% e mostra apenas taxas de conclusão. Uma proposta recomenda premiar o Sul por ter realizado mais entregas.
+Avalie a recomendação e proponha uma representação que permita verificar a conclusão.
+Calcule as duas taxas e sua diferença.|Compare-as com o volume concluído.|Explique um risco da escala e recomende uma apresentação melhor.
+25!~Taxas~Obtém 90% e 96%, com distância de seis pontos percentuais.|25~Volumes~Contrasta 162 e 72 concluídos.|25~Escala~Explica a amplificação visual de uma linha de base truncada.|25~Decisão~Vincula a escolha à métrica e sugere visualização com denominadores.
+O Norte concluiu 90% dos protocolos e o Sul, 96%. A vantagem do Sul é de seis pontos percentuais. Em quantidade o Norte concluiu 90 protocolos a mais. A justificativa de maior volume para premiar o Sul é incompatível com os dados. Barras que começam em 88% podem fazer a distância parecer enorme. Sugiro uma tabela com concluídos, recebidos e taxas acompanhada de barras de zero a 100%. Antes de premiar, a equipe deve dizer se o critério é proporção ou volume e avaliar as diferenças de demanda.
+O Sul atingiu 96% e merece destaque pelo percentual.
+O Sul fez quatro vezes mais entregas, pois sua barra mede oito pontos acima do início e a outra mede dois.
+Um gráfico de pontos com valores explícitos e os dois totais também permite uma comparação honesta.
+A altura da barra pode medir apenas o excesso acima da origem escolhida.
+Comece com duas colunas distintas para número de conclusões e proporção concluída.`)
+
+include092(`T.D4.P.092|Entrada, saída e acúmulo|Relatório de processo|D52.M01.T01
+Em cinco dias um protocolo de tribunal recebeu 300 solicitações. A triagem enviou 260 à conferência, que liberou 210 para registro. O registro concluiu 205. No início as filas estavam vazias. Nenhum processo retornou ou saiu por outra via.
+Redija um diagnóstico operacional e justifique a primeira verificação da equipe.
+Delimite o fluxo observado.|Localize e quantifique as pendências.|Escolha uma hipótese para investigar e uma medida para testá-la.
+20~Escopo~Nomeia as três etapas entre a entrada e a conclusão.|35!~Reconciliação~Localiza 40, 50 e 5 pendências e reconcilia as 95 restantes.|25~Investigação~Distingue concentração de causa comprovada.|20~Indicador~Define medição ligada à hipótese.
+O acompanhamento vai da entrada na triagem à conclusão do registro. Das 300 solicitações, 40 ficaram na triagem, 50 na conferência e cinco no registro. A soma de 95 coincide com a diferença entre 300 entradas e 205 conclusões. A conferência concentra a maior fila ao fim do período. Uma hipótese é a chegada tardia de lotes da triagem. Para testá-la, registre o horário de cada chegada à conferência e o início do atendimento. Compare tempos de espera para chegadas em lote e isoladas antes de atribuir a fila à equipe.
+Faltam concluir 95 protocolos. A conferência deveria ser revista.
+Há 300 protocolos parados na conferência por falha dos servidores.
+Pode-se investigar a complexidade de cada tipo de pedido comparando tempo de serviço por categoria.
+Uma fotografia das filas localiza o acúmulo e deixa aberta a explicação de sua causa.
+Desenhe três caixas. Em cada caixa subtraia as saídas das entradas.`)
+
+include092(`T.D6.E.092|Equipamento comprado a prazo|Nota contábil|D54.M01.T01
+Uma entidade fictícia tem ativos de R$ 80.000,00 e obrigações de R$ 26.000,00. Adquire um equipamento de R$ 15.000,00 inteiramente a prazo. Em seguida paga R$ 4.000,00 da dívida com dinheiro em caixa. Considere o equipamento ativo pelo custo e desconsidere tributos, juros, desgaste e demais eventos.
+Prepare uma nota para conferir o balanço e avaliar a frase “A saída de caixa reduziu o resultado em quatro mil reais”.
+Reconstitua o saldo inicial.|Registre os efeitos das duas operações.|Avalie a frase com base nos saldos e no resultado.
+20~Abertura~Apura patrimônio líquido inicial de R$ 54.000,00.|25~Aquisição~Soma R$ 15.000,00 ao ativo e ao passivo exigível.|30!~Pagamento~Calcula ativos de R$ 91.000,00 e obrigações de R$ 37.000,00.|25~Interpretação~Justifica a estabilidade do resultado e do patrimônio líquido.
+O patrimônio líquido inicial é de R$ 54.000,00, diferença entre ativos e obrigações. O equipamento eleva os ativos para R$ 95.000,00 e a dívida leva as obrigações a R$ 41.000,00. A quitação parcial reduz simultaneamente o caixa e a dívida em R$ 4.000,00. Ao fim há R$ 91.000,00 de ativos e R$ 37.000,00 de obrigações. O patrimônio líquido permanece em R$ 54.000,00. Nas hipóteses dadas houve pagamento de principal, sem despesa do período. A frase confunde fluxo de caixa com resultado.
+O equipamento entrou no ativo. Após a compra a dívida cresceu e depois parte dela foi paga.
+A compra integral e o pagamento geraram despesas de R$ 19.000,00.
+Também se aceita apresentar os lançamentos por débito e crédito, conciliando o saldo dos três grupos.
+Tratar a aquisição do bem e o pagamento da mesma dívida como duas despesas duplica o efeito.
+Pergunte qual conta diminui junto com o caixa no pagamento.`)
+
+include092(`S.D5.P.092|O painel e a fiscalização|Parecer de controle|D57.M01.T01
+Neste exercício a classificação do controle depende do vínculo institucional. A corregedoria vinculada ao próprio órgão revisa seus atendimentos. Uma comissão de fiscalização de outro Poder examina os mesmos registros por competência expressa no caso. Um coletivo de usuários publica um levantamento de reclamações. Todos usam o mesmo painel aberto.
+Explique à equipe a classificação das três atuações e como tratar uma divergência entre os números divulgados.
+Identifique quem controla e sua relação com o órgão fiscalizado.|Distinga as três modalidades.|Proponha uma conferência dos dados e delimite o alcance do levantamento.
+35!~Vínculos~Identifica controle interno e externo segundo o vínculo descrito.|20~Participação~Distingue controle social dos mecanismos institucionais.|25~Reconciliação~Compara população, datas ou regras de contagem.|20~Cautela~Explica o limite de inferência de relatos voluntários.
+A corregedoria atua dentro da estrutura do órgão e exerce controle interno. A comissão investida de competência fiscalizatória pertence a outro Poder e exerce controle externo no caso descrito. O coletivo participa por meio de controle social. Compartilhar o painel permite comparar resultados sem igualar as competências. Eu verificaria se os grupos contaram atendimentos únicos ou manifestações, qual foi o intervalo e em que data extraíram a base. Relatos voluntários ajudam a localizar problemas e podem concentrar usuários insatisfeitos. Para estimar a incidência geral, seria preciso definir população, amostragem e denominador.
+A corregedoria faz controle interno e os usuários podem acompanhar o painel público.
+Todos os controles são externos porque a página é pública.
+Uma reconciliação por amostra de protocolos com registros minimizados e comparáveis também é defensável.
+A visibilidade da ferramenta e a posição institucional de seu usuário são critérios distintos.
+Faça uma coluna para o responsável pela revisão e outra para o vínculo com a entidade revista.`)
+
+include092(`S.D7.E.092|O custo da equipe deslocada|Parecer de alocação|D53.M01.T01
+Uma equipe tem 120 horas disponíveis. Cada revisão de cadastro exige duas horas e evita perda esperada de R$ 90,00. Cada conferência de pagamento exige três horas e evita perda esperada de R$ 150,00. São necessários pelo menos 15 cadastros. Há demanda suficiente nas duas filas, tarefas inteiras e retornos constantes. Considere apenas esses benefícios estimados.
+Indique a alocação de maior benefício esperado e avalie como sua recomendação muda se o benefício de uma conferência cair para R$ 120,00.
+Calcule os benefícios por hora.|Defenda uma alocação factível e mostre o custo da restrição mínima.|Reavalie o cenário e indique uma limitação.
+25~Margem~Compara R$ 45,00 e R$ 50,00 por hora.|30!~Ótimo~Propõe 15 revisões e 30 conferências com total de R$ 5.850,00.|20~Custo~Compara com R$ 6.000,00 sem mínimo e calcula R$ 150,00.|25~Sensibilidade~Recomenda 60 cadastros após a queda e explicita incerteza.
+Cada hora rende R$ 45,00 esperados na revisão e R$ 50,00 na conferência. Reservo 30 horas para 15 cadastros e uso as 90 restantes em 30 conferências. Como cada hora extra de revisão deslocaria uma opção de maior retorno e a divisão é exata, o total de R$ 5.850,00 é máximo. Sem mínimo, 40 conferências renderiam R$ 6.000,00. O custo estimado da restrição é R$ 150,00. Com R$ 120,00 por conferência, o retorno cai a R$ 40,00 por hora. Prefiro 60 cadastros, com R$ 5.400,00 esperados. O cálculo depende de estimativas constantes e omite riscos de concentração em uma fila.
+Conferências rendem mais por hora. Devemos atender o mínimo de cadastros.
+A equipe deve fazer 40 conferências em ambos os cenários porque cada uma vale mais do que uma revisão.
+Também cabe comparar blocos de seis horas com três revisões ou duas conferências.
+Comparar o valor de uma tarefa sem considerar sua duração altera a decisão.
+Calcule o benefício que cada opção produz no mesmo intervalo de seis horas.`)
+
+include092(`SA.D6.P.092|A prioridade informal|Análise de integridade|D58.M01.T01
+Um regulamento fictício define atendimento por ordem de chegada, salvo urgências documentadas avaliadas por equipe distinta. Uma chefia pede prioridade para uma pessoa conhecida e diz que essa é a prática do setor. O pedido menciona risco iminente, ainda sem documentação. Há um canal imediato para verificar urgências e um canal reservado de integridade.
+Avalie duas respostas à chefia e recomende uma conduta que preserve a finalidade do atendimento e a possibilidade de revisão.
+Examine o costume alegado e o risco relatado.|Compare conceder prioridade direta com acionar a verificação independente.|Especifique registro, comunicação e tratamento de eventual pressão.
+25~Regra~Distingue prática habitual de autorização e identifica o conflito.|30!~Procedimento~Mantém a ordem enquanto aciona imediatamente a via independente de urgência.|25~Rastreabilidade~Prevê registro mínimo de pedido, encaminhamento e decisão.|20~Proteção~Orienta comunicação reservada e escalonamento se persistir a pressão.
+O vínculo pessoal cria risco de favorecimento e a repetição do costume não altera o critério escrito. Conceder prioridade de imediato retiraria a análise da equipe designada. Ignorar o risco também contrariaria a finalidade da exceção. Manteria a posição enquanto aciono imediatamente o canal de verificação, com os elementos disponíveis e a solicitação de documentação. A equipe competente poderá reconhecer a urgência e registrar a decisão. Comunicaria à chefia o procedimento aplicável a qualquer interessado. Guardaria em acesso restrito o horário, o pedido, o encaminhamento e o fundamento da decisão. Se a pressão persistir, acionaria o canal de integridade sem divulgar dados desnecessários.
+É necessário respeitar a fila e documentar a decisão.
+A chefia conhece a pessoa, o que substitui a comprovação da urgência.
+Pode-se prever afastamento de quem tenha vínculo e indicação de substituto independente conforme a regra do caso.
+Recusar o favorecimento e deixar de encaminhar risco real são decisões separadas.
+Distinga o direito de pedir análise urgente da decisão de conceder prioridade.`)
+
+include092(`SA.D7.E.092|Produtividade ou coordenação|Nota de avaliação|D46.M01.T01
+Após padronizar tarefas individuais, uma unidade passou de 80 para 100 análises por dia. O retrabalho passou de 8 para 25 análises por dia, já incluídas nos totais. As entregas finais dependem também de outra unidade, cuja fila cresceu. No período mudou o perfil de complexidade dos pedidos. Considere que as análises se dividem exaustivamente entre primeira análise e retrabalho.
+Produza uma nota que confronte uma leitura centrada na tarefa com uma leitura sistêmica e recomende um teste de melhoria antes da expansão.
+Reconstrua os indicadores de volume e composição.|Compare as unidades de análise e seus limites.|Formule um teste, seus critérios de decisão e riscos de interpretação.
+25!~Dados~Calcula 72 e 75 primeiras análises e retrabalho de 10% e 25%.|25~Perspectivas~Contrasta rendimento local com fluxo e qualidade entre unidades.|30~Verificação~Propõe comparação com controle de complexidade e indicador de entrega final.|20~Limites~Reconhece mudança de perfil e condições para a decisão.
+O volume bruto cresceu 25%. Descontado o retrabalho, as primeiras análises passaram de 72 para 75 por dia. A participação do retrabalho subiu de 10% para 25%. O foco na tarefa revela ritmo de operação e permite revisar a sequência de passos. A visão sistêmica inclui devoluções e a fila seguinte. Nenhum dos totais mede sozinho o serviço concluído. A mudança de complexidade impede atribuir o resultado à padronização pela simples comparação temporal. Testaria o procedimento em equipes comparáveis, com implantação escalonada e estratos de complexidade. Mediria entregas finais por hora, espera e devoluções. Só ampliaria com ganho sustentado de entregas, sem piora nos limites de espera e qualidade definidos previamente.
+A produção aumentou e a fila seguinte precisa de acompanhamento.
+O ganho de 25% prova que a padronização melhorou as entregas finais em todas as unidades.
+Uma implantação aleatória entre equipes elegíveis também serve, observando interferência entre as filas.
+O numerador mistura primeiras análises com revisões que podem se referir ao mesmo pedido.
+Reconstrua a composição de cada total e localize onde termina o serviço para o usuário.`)

@@ -1,0 +1,439 @@
+{
+  "edition": "0.9.2",
+  "modules": 364,
+  "subjects": 60,
+  "topics": 594,
+  "cards": {
+    "total": 3008,
+    "fromExamples": 2984,
+    "fromLessons": 1796
+  },
+  "writing": {
+    "items": 102,
+    "added": 12
+  },
+  "guides": {
+    "topics": 594,
+    "paths": 3,
+    "subjectsWithExtraCase": 60
+  },
+  "examples": {
+    "main": 2999,
+    "guided": 60,
+    "transfer": 60,
+    "short": 165,
+    "bySubject": [
+      {
+        "id": "D01",
+        "main": 186,
+        "short": 24,
+        "topics": 57
+      },
+      {
+        "id": "D02",
+        "main": 81,
+        "short": 7,
+        "topics": 21
+      },
+      {
+        "id": "D03",
+        "main": 57,
+        "short": 1,
+        "topics": 16
+      },
+      {
+        "id": "D04",
+        "main": 47,
+        "short": 1,
+        "topics": 11
+      },
+      {
+        "id": "D05",
+        "main": 43,
+        "short": 7,
+        "topics": 14
+      },
+      {
+        "id": "D06",
+        "main": 45,
+        "short": 4,
+        "topics": 10
+      },
+      {
+        "id": "D07",
+        "main": 39,
+        "short": 1,
+        "topics": 7
+      },
+      {
+        "id": "D08",
+        "main": 69,
+        "short": 12,
+        "topics": 12
+      },
+      {
+        "id": "D09",
+        "main": 79,
+        "short": 9,
+        "topics": 17
+      },
+      {
+        "id": "D10",
+        "main": 45,
+        "short": 9,
+        "topics": 10
+      },
+      {
+        "id": "D11",
+        "main": 32,
+        "short": 3,
+        "topics": 6
+      },
+      {
+        "id": "D12",
+        "main": 41,
+        "short": 2,
+        "topics": 8
+      },
+      {
+        "id": "D13",
+        "main": 32,
+        "short": 4,
+        "topics": 6
+      },
+      {
+        "id": "D14",
+        "main": 47,
+        "short": 8,
+        "topics": 11
+      },
+      {
+        "id": "D15",
+        "main": 48,
+        "short": 2,
+        "topics": 9
+      },
+      {
+        "id": "D16",
+        "main": 30,
+        "short": 4,
+        "topics": 5
+      },
+      {
+        "id": "D17",
+        "main": 37,
+        "short": 2,
+        "topics": 6
+      },
+      {
+        "id": "D18",
+        "main": 69,
+        "short": 4,
+        "topics": 12
+      },
+      {
+        "id": "D19",
+        "main": 64,
+        "short": 1,
+        "topics": 12
+      },
+      {
+        "id": "D20",
+        "main": 48,
+        "short": 1,
+        "topics": 9
+      },
+      {
+        "id": "D21",
+        "main": 50,
+        "short": 1,
+        "topics": 10
+      },
+      {
+        "id": "D22",
+        "main": 45,
+        "short": 1,
+        "topics": 10
+      },
+      {
+        "id": "D23",
+        "main": 46,
+        "short": 1,
+        "topics": 8
+      },
+      {
+        "id": "D24",
+        "main": 42,
+        "short": 1,
+        "topics": 6
+      },
+      {
+        "id": "D25",
+        "main": 35,
+        "short": 2,
+        "topics": 5
+      },
+      {
+        "id": "D26",
+        "main": 37,
+        "short": 1,
+        "topics": 6
+      },
+      {
+        "id": "D27",
+        "main": 37,
+        "short": 1,
+        "topics": 6
+      },
+      {
+        "id": "D28",
+        "main": 28,
+        "short": 1,
+        "topics": 4
+      },
+      {
+        "id": "D29",
+        "main": 57,
+        "short": 1,
+        "topics": 11
+      },
+      {
+        "id": "D30",
+        "main": 50,
+        "short": 1,
+        "topics": 10
+      },
+      {
+        "id": "D31",
+        "main": 28,
+        "short": 3,
+        "topics": 4
+      },
+      {
+        "id": "D32",
+        "main": 43,
+        "short": 4,
+        "topics": 9
+      },
+      {
+        "id": "D33",
+        "main": 28,
+        "short": 2,
+        "topics": 4
+      },
+      {
+        "id": "D34",
+        "main": 30,
+        "short": 1,
+        "topics": 5
+      },
+      {
+        "id": "D35",
+        "main": 39,
+        "short": 1,
+        "topics": 7
+      },
+      {
+        "id": "D36",
+        "main": 41,
+        "short": 3,
+        "topics": 8
+      },
+      {
+        "id": "D37",
+        "main": 92,
+        "short": 2,
+        "topics": 16
+      },
+      {
+        "id": "D38",
+        "main": 89,
+        "short": 1,
+        "topics": 17
+      },
+      {
+        "id": "D39",
+        "main": 48,
+        "short": 1,
+        "topics": 9
+      },
+      {
+        "id": "D40",
+        "main": 46,
+        "short": 1,
+        "topics": 8
+      },
+      {
+        "id": "D41",
+        "main": 46,
+        "short": 1,
+        "topics": 8
+      },
+      {
+        "id": "D42",
+        "main": 46,
+        "short": 1,
+        "topics": 8
+      },
+      {
+        "id": "D43",
+        "main": 43,
+        "short": 1,
+        "topics": 9
+      },
+      {
+        "id": "D44",
+        "main": 37,
+        "short": 1,
+        "topics": 6
+      },
+      {
+        "id": "D45",
+        "main": 69,
+        "short": 1,
+        "topics": 17
+      },
+      {
+        "id": "D46",
+        "main": 37,
+        "short": 3,
+        "topics": 6
+      },
+      {
+        "id": "D47",
+        "main": 35,
+        "short": 2,
+        "topics": 5
+      },
+      {
+        "id": "D48",
+        "main": 37,
+        "short": 1,
+        "topics": 6
+      },
+      {
+        "id": "D49",
+        "main": 46,
+        "short": 3,
+        "topics": 8
+      },
+      {
+        "id": "D50",
+        "main": 44,
+        "short": 2,
+        "topics": 7
+      },
+      {
+        "id": "D51",
+        "main": 35,
+        "short": 1,
+        "topics": 5
+      },
+      {
+        "id": "D52",
+        "main": 35,
+        "short": 3,
+        "topics": 5
+      },
+      {
+        "id": "D53",
+        "main": 55,
+        "short": 2,
+        "topics": 10
+      },
+      {
+        "id": "D54",
+        "main": 44,
+        "short": 1,
+        "topics": 7
+      },
+      {
+        "id": "D55",
+        "main": 39,
+        "short": 1,
+        "topics": 7
+      },
+      {
+        "id": "D56",
+        "main": 46,
+        "short": 1,
+        "topics": 8
+      },
+      {
+        "id": "D57",
+        "main": 41,
+        "short": 1,
+        "topics": 8
+      },
+      {
+        "id": "D58",
+        "main": 63,
+        "short": 1,
+        "topics": 14
+      },
+      {
+        "id": "D59",
+        "main": 51,
+        "short": 1,
+        "topics": 8
+      },
+      {
+        "id": "D60",
+        "main": 100,
+        "short": 1,
+        "topics": 20
+      }
+    ]
+  },
+  "reverse": {
+    "topics": 165,
+    "variants": 2,
+    "pending": 429,
+    "writing": 7,
+    "questions": 334,
+    "withSource": 34
+  },
+  "courts": {
+    "byEdition": {
+      "TJSP25": 150,
+      "TJDFT22": 150,
+      "TRF324": 150,
+      "CPNUJE24": 150,
+      "TST17": 150,
+      "TRT225": 150,
+      "STJ24": 150,
+      "STF13": 150
+    },
+    "items": 1200,
+    "optionNotes": 4650,
+    "fullPapers": 0
+  },
+  "skills": {
+    "items": 614,
+    "topics": 594,
+    "modules": 364,
+    "subjects": 60,
+    "axes": 10
+  },
+  "mocks": {
+    "items": 1000,
+    "profiles": 32,
+    "families": 594,
+    "withDistractorNotes": 1000,
+    "pending": 0
+  },
+  "reserved": {
+    "modules": 359,
+    "forms": 718,
+    "capacity": 30156,
+    "recurring": 346,
+    "contextsPerRecurringForm": 7,
+    "withoutContextIds": 11,
+    "profiles": 5,
+    "formats": 3,
+    "assemblies": 10770,
+    "positionsChecked": 280020
+  },
+  "distinctStemsInAuditedPools": 3148,
+  "externalReview": false
+}
