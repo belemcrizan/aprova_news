@@ -1,5 +1,14 @@
 # Acessibilidade e aprendizagem
 
+## Percursos de 0.5.0
+
+1. Use Tab para chegar a Modo de estudo e escolha Estudo livre pelo teclado. Confira se a seleção mantém o foco e se a confirmação é comunicada. Abra um módulo avançado e volte ao modo guiado sem perder a posição da prova.
+2. Em Meus editais, monte um foco com a seleção de assuntos. O editor também aceita texto. Salve e confira títulos, duração, justificativas, elementos de progresso e impedimentos em palavras. Verifique a ordem de navegação e a indicação de abertura externa das fontes.
+3. Revele a resposta de um cartão e confira se o foco chega à explicação. Marque uma avaliação, desfaça e retome. A revelação é voluntária e não depende de gestos, som ou contagem regressiva.
+4. Teste a 320 px, com fonte ampliada a 200%, espaçamento, contraste e tema escuro. Confira manualmente teclado, narração do numeral, da unidade e da operação, contraste de foco e retorno após modais. O zoom de texto interno e o zoom do navegador devem ser avaliados separadamente.
+
+Os arquivos `tests/autonomia.py` e `tests/axe.py` complementam os roteiros anteriores. A validação com usuários que usam tecnologias assistivas e com diferentes necessidades de leitura, cálculo e atenção segue pendente. Detalhes da execução estão no [registro](EXECUCAO.md).
+
 ## Escolha do estudante
 
 Cada pessoa pode combinar os recursos. O sistema não pede informações sobre deficiência, transtorno, diagnóstico ou tratamento para liberar um ajuste. Os controles são voltados a necessidades de uso como acompanhar uma frase, localizar uma etapa, distinguir grafias, entender quantidades ou retomar um trabalho interrompido.
