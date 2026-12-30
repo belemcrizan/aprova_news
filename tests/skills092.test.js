@@ -124,7 +124,7 @@ test('0.9.2 · recálculo independente de 15 aplicações numéricas',()=>{
    assert.equal(q.options[q.answer],String(value),id)
  }
  check('08.03.01',12*18/6+' s')
- check('08.05.01',Math.floor(Math.sqrt(70))+' e '+Math.ceil(Math.sqrt(70)))
+ check('08.05.01',Math.sqrt(900)+' m')
  check('09.01.02',Math.hypot(-5,12))
  check('09.04.02',(31-7)/4)
  check('09.04.03',6*2**2)
