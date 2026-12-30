@@ -161,6 +161,54 @@ export function score(items,answers,critical=[]){
  const enough=n>=15&&checks.every(x=>x.n>=5)
  return {n,ok,blank,wrong:n-blank-ok,checks,enough,pass:enough&&ok*5>=n*4&&checks.every(x=>x.ok*5>=x.n*4)}
 }
+// A política de exibição é parte do caderno. Uma resposta em rascunho só
+// se torna definitiva por ação explícita, individual ou na entrega da prova.
+const binary='binary-v1'
+const openEdition=origin=>['0.9.0','0.9.1'].includes(origin?.edition)
+const binaryEdition=s=>s?.mode==='exam'&&s.origin?.edition==='0.9.1'
+const selectedId=(q,i)=>q.optionIds?.[i]??q.id+'.R'+(i+1)
+const resultOf=(q,i)=>q.void?'void':i===q.answer?'correct':'incorrect'
+const eventFor=(q,choice,at,via)=>({choice,optionId:selectedId(q,choice),status:resultOf(q,choice),at,via})
+const validChoice=(q,i)=>Number.isInteger(i)&&i>=0&&i<q.options.length
+const validTime=t=>Number.isSafeInteger(t)&&t>0&&t<=8640000000000000
+export function validateConfirmations(s){
+ const reject=()=>{throw Error('Registro de confirmação inválido ou incompatível com a versão da prova.')}
+ if(!binaryEdition(s)){
+   if(['feedbackPolicy','hideFeedback','confirmations','confirmedCount','locks'].some(k=>Object.hasOwn(s,k)))reject()
+   return
+ }
+ const c=s.confirmations
+ if(s.feedbackPolicy!==binary||typeof s.hideFeedback!=='boolean'||!c||typeof c!=='object'||Array.isArray(c)||
+   s.confirmedCount!==Object.keys(c).length||Object.hasOwn(s,'locks')||!validTime(s.started)||
+   s.finished!==null&&(!validTime(s.finished)||s.finished<s.started))reject()
+ let count=0
+ for(const q of s.items){
+   const a=s.answers[q.id]
+   if(a!==undefined&&!validChoice(q,a))reject()
+   if(!Object.hasOwn(c,q.id)){
+     if(s.finished&&a!==undefined)reject()
+     continue
+   }
+   const e=c[q.id]
+   if(!e||Object.keys(e).length!==5||a===undefined||e.choice!==a||e.optionId!==selectedId(q,a)||
+      e.status!==resultOf(q,a)||!validTime(e.at)||e.at<s.started||s.finished&&e.at>s.finished||
+      !(e.via==='item'||e.via==='delivery'&&s.finished&&e.at===s.finished))reject()
+   count++
+ }
+ if(count!==s.confirmedCount)reject()
+}
+export function confirmAnswer(s,id,now=Date.now()){
+ if(!binaryEdition(s)||s.finished||s.items[s.pos]?.id!==id)throw Error('Esta questão não está em andamento.')
+ validateConfirmations(s)
+ const q=s.items[s.pos],choice=s.answers[id]
+ if(!validChoice(q,choice))throw Error('Selecione uma alternativa ou pule a questão.')
+ if(s.confirmations[id])return s.confirmations[id]
+ if(!validTime(now))throw Error('Verifique a data do dispositivo.')
+ const event=eventFor(q,choice,Math.max(s.started,now),'item')
+ s.confirmations[id]=event
+ s.confirmedCount++
+ return event
+}
 export function assess(s){
  if(s.engineVersion!==undefined&&s.engineVersion!==2)throw Error('Versão da avaliação desconhecida.')
  const plan=plans[s.school]
@@ -201,6 +249,7 @@ export function assess(s){
    }
    if(result.objectives.reduce((sum,o)=>sum+o.n,0)!==valid.length)throw Error('Parte da aula inválida.')
  }
+ validateConfirmations(s)
  if(s.consultation!==undefined){
    if(s.consultation!=='assisted-v1')throw Error('Política de consulta desconhecida.')
    result.pass=false
@@ -235,11 +284,11 @@ export const studyMode=state=>typeof state.studyMode==='string'&&Object.hasOwn(s
 export function studyOrigin(state){
  const mode=studyMode(state)
  const focus=mode==='edital'?state.focuses?.findLast(f=>f.id===state.activeFocus):null
- return {edition:'0.9.0',mode,focusId:focus?.id??null,revision:focus?.revision??null}
+ return {edition:'0.9.1',mode,focusId:focus?.id??null,revision:focus?.revision??null}
 }
 export function originMode(origin){
  if(origin===undefined)return 'guided'
- if(!['0.5.0','0.6.0','0.7.0','0.8.0','0.9.0'].includes(origin?.edition)||(origin.mode==='reverse'&&origin.edition!=='0.9.0')||typeof origin.mode!=='string'||!Object.hasOwn(studyModes,origin.mode)||
+ if(!['0.5.0','0.6.0','0.7.0','0.8.0','0.9.0','0.9.1'].includes(origin?.edition)||(origin.mode==='reverse'&&!openEdition(origin))||typeof origin.mode!=='string'||!Object.hasOwn(studyModes,origin.mode)||
    !(origin.focusId===null&&origin.revision===null||origin.mode==='edital'&&typeof origin.focusId==='string'&&/^[a-z0-9-]{8,80}$/i.test(origin.focusId)&&Number.isSafeInteger(origin.revision)&&origin.revision>0))
    throw Error('Origem da tentativa inválida.')
  return origin.mode
@@ -255,7 +304,7 @@ export function canWrite(state,id,writing){
  return Object.hasOwn(writing,id)
 }
 export function writingCredit(essays,id,check,origin){
- const direct=originMode(origin)!=='guided'||origin?.edition==='0.9.0'
+ const direct=originMode(origin)!=='guided'||openEdition(origin)
  return check.score>=80&&!check.needsReview&&(direct||guidedWriting(essays,id)||essays.some(e=>e.module===id&&e.passed))
 }
 // Recalcular a partir de evidências. Nenhum campo de aprovação do backup é necessário.
@@ -296,7 +345,7 @@ export function replaySession(state,contents,s){
 }
 function buildSession(state,contents,id,mode,level,skill,seed,legacy,origin,replay){
  const access=originMode(origin)
- const universal=origin?.edition==='0.9.0'
+ const universal=openEdition(origin)
  if((legacy&&origin)||(replay?.formCode!==undefined&&!origin))throw Error('Incompatibilidade de versão da tentativa.')
  if(!Object.hasOwn(contents,id))throw Error('Módulo desconhecido.')
  if(universal&&mode==='exam'&&skill)throw Error('Uma prova deve usar a matriz completa.')
@@ -306,7 +355,7 @@ function buildSession(state,contents,id,mode,level,skill,seed,legacy,origin,repl
  const size=mode==='exam'?plans[school]:Array.from({length:level},(_,i)=>i===level-1?5:0)
  if(!size||!formats.includes(format))throw Error('Perfil inválido.')
  const lesson=contents[id],items=[],seen=new Set()
- const independent=['0.8.0','0.9.0'].includes(origin?.edition)
+ const independent=['0.8.0','0.9.0','0.9.1'].includes(origin?.edition)
  const current=independent||origin?.edition==='0.7.0'
  const group=lesson.priorMake&&replay&&!current&&origin?.edition!=='0.6.0'?{...lesson,make:lesson.priorMake}:lesson
  const isPilot=!legacy&&id===pilot
@@ -382,14 +431,26 @@ function buildSession(state,contents,id,mode,level,skill,seed,legacy,origin,repl
  if(origin)res.origin={...origin}
  if(formCode)res.formCode=formCode
  if(isPilot&&mode==='exam'&&size.length>3)res.critical=[positionCheck]
+ if(binaryEdition(res))Object.assign(res,{feedbackPolicy:binary,hideFeedback:false,confirmations:{},confirmedCount:0})
  if(mode==='exam')assess(res)
  return res
 }
 export function submit(state,s,contents){
  if(state.history.some(h=>h.id===s.id))return
- if(!eligible(state,contents,s.module,s.school,s.engineVersion===undefined,s.mode,s.level,s.focus,s.origin?.edition==='0.9.0'?'open':originMode(s.origin))||s.finished||state.sessions[s.mode]!==s)throw Error('Tentativa indisponível.')
+ if(!eligible(state,contents,s.module,s.school,s.engineVersion===undefined,s.mode,s.level,s.focus,openEdition(s.origin)?'open':originMode(s.origin))||s.finished||state.sessions[s.mode]!==s)throw Error('Tentativa indisponível.')
  if(s.mode==='exam')assess(s)
- s.finished=Date.now()
+ const end=Date.now()
+ if(binaryEdition(s)){
+   // Validamos a prova inteira antes de tocar nos rascunhos. Se o relógio
+   // local retrocedeu, a entrega não pode preceder uma confirmação existente.
+   const at=Math.max(s.started,end,...Object.values(s.confirmations).map(e=>e.at))
+   for(const q of s.items){
+     if(s.answers[q.id]===undefined||s.confirmations[q.id])continue
+     s.confirmations[q.id]=eventFor(q,s.answers[q.id],at,'delivery')
+     s.confirmedCount++
+   }
+   s.finished=at
+ }else s.finished=end
  state.history.push(s)
  delete state.sessions[s.mode]
 }
@@ -399,7 +460,7 @@ export function attempts(state){
  for(const s of sessions)for(const q of s.items){
   if(q.void||(!s.finished&&!s.checked[q.id]))continue
   const choice=s.answers[q.id]??null
-  out.push({s,q,choice,correct:choice===q.answer,when:s.checked[q.id]||s.finished,help:!!s.hints[q.id]})
+  out.push({s,q,choice,correct:choice===q.answer,when:s.checked[q.id]||s.finished,help:!!s.consultation||!!s.hints[q.id]})
  }
  return out.sort((a,b)=>b.when-a.when)
 }

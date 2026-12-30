@@ -1,0 +1,8 @@
+.question .examConfirm{margin-block:1rem;display:grid;justify-items:start;gap:.5rem}
+.question #itemVerdict{background:var(--muted);color:var(--fg);border-inline-start:4px solid var(--primary);border-radius:8px;padding:.9rem 1rem;scroll-margin-block:5rem}
+.binaryMap .cell.selected:not(.confirmed)::before{content:'•';inset-inline-start:2px}
+.binaryMap .cell.confirmed{border-color:var(--primary)}
+.binaryMap .cell.confirmed::before{inset-inline-start:0}
+.question label.option:has(input:disabled){cursor:default}
+.examConfirm>.btn{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+@media (forced-colors:active){.binaryMap .cell.confirmed{border:2px solid ButtonText}}

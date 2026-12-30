@@ -1,4 +1,4 @@
-"""Restaurar uma cópia sintética da edição 0.3.0 até 0.9.0. Informe o HTML antigo como primeiro argumento."""
+"""Restaurar uma cópia sintética da edição 0.3.0 até 0.9.1. Informe o HTML antigo como primeiro argumento."""
 import os, sys
 from playwright.sync_api import sync_playwright
 from pathlib import Path
@@ -59,6 +59,9 @@ with sync_playwright() as pw:
     p.evaluate('location.hash="prova"')
     l('.question').wait_for()
     assert s['sessions']['exam']['pos']==1 and not errors
+    new_policy=old['sessions']['exam'].get('feedbackPolicy')=='binary-v1'
+    assert bool(l('[data-do=confirmAnswer]').count())==new_policy
+    assert not l('#itemVerdict,.explanation').count()
     click('confirmSubmit')
     l('[data-do^="finish:"]').click()
     l('.resultbig').wait_for()
@@ -72,5 +75,5 @@ with sync_playwright() as pw:
         p.evaluate('location.hash="aula/D60.M01"')
         l('.callout').filter(has_text='EC 142/2026').wait_for()
     assert not errors
-    print('OK backup legado → 0.9.0, aprovação, sigilo antes de entregar e retomada intactos.')
+    print('OK backup legado → 0.9.1, aprovação, sigilo antes de entregar e retomada intactos.')
     b.close()

@@ -1,3 +1,20 @@
+// A justificativa segue o índice gravado na montagem e permanece ligada ao
+// distrator mesmo que duas alternativas de um item legado tenham texto igual.
+export function optionReason(q,j,notes,reason=q.item.reason){
+ const source=q.layout[1][q.proposal?0:j]
+ if(!q.proposal)return source===0?reason:notes?.[source-1]||''
+ if(source===0)return j===q.answer?reason:'A proposta coincide com a solução. '+reason
+ const comment=notes?.[source-1]||'A proposta diverge da solução explicada acima.'
+ return j===q.answer?comment:'Ao aceitar a proposta, observe a divergência. '+comment
+}
+
+// Ajustes de clareza na apresentação não mexem no enunciado usado para
+// reconstituir o layout das tentativas antigas.
+export function displayPrompt(item){
+ if(item.id==='D39.M06.T02.Q1')return item.prompt.replace('Qual erro evita a resposta correta?','Qual conduta constitui um erro ao aplicar a lei penal ao caso?')
+ return item.prompt
+}
+
 // A revisão usa o índice original do item e o layout da tentativa já salva.
 export function mockMatch(s,rows,goals,{status='all',subject='',level='',query=''}={}){
  const fold=x=>x.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim()
@@ -6,7 +23,7 @@ export function mockMatch(s,rows,goals,{status='all',subject='',level='',query='
    const statusOK=status==='all'||(status==='wrong'&&!correct&&!blank)||(status==='blank'&&blank)||
     (status==='doubt'&&correct&&s.flow?.uncertain[i])||(status==='marked'&&s.marks?.[i])||(status==='right'&&correct)
    if(!statusOK||subject&&!item.module.startsWith(subject+'.')||level&&item.level!==Number(level))return []
-   if(word&&!fold([item.topicId,item.prompt,goals[item.topicId].goal].join(' ')).includes(word))return []
+   if(word&&!fold([item.topicId,displayPrompt(item),goals[item.topicId].goal].join(' ')).includes(word))return []
    return [i]
  })
 }
@@ -30,21 +47,24 @@ export function mockReplay(rounds,from,origin,started=Date.now()){
 
 const mockModes=[
  ['quick','Treino rápido','5 ou 10 questões com retorno imediato','all',5,true],
- ['guided','Estudo comentado','10 a 30 questões para aprender a cada resposta','all',10,true],
+ ['guided','Treino comentado','Correção por questão · escolha filtros e quantidade','all',10,true],
  ['diagnostic','Diagnóstico','3, 5 ou 10 questões de L1 a L3','diagnostic',5,false],
- ['realistic','Simulado realista','Recorte com formato de prova e correção no fim','document',20,false],
+ ['realistic','Simulado','Correção final · recorte no formato da prova','document',20,false],
  ['subject','Matéria ou banca','Escolha o assunto, o formato e o nível','all',10,false],
  ['review','Revisar dificuldades','Questões novas em assuntos a retomar','mistakes',5,true],
  ['document','Por edital','Escolha um concurso e veja a cobertura','document',10,false],
- ['personal','Personalizado','Combine filtros ou use aulas já vistas','all',10,false],
+ ['personal','Simulado personalizado','Correção final · combine filtros ou use aulas já vistas','all',10,false],
  ['blocks','Maratona por blocos','Pontos de pausa a cada dez questões','all',60,false],
  ['plan','Meu foco','Somente os assuntos do seu plano','focus',10,false],
  ['topic','Prática dirigida','Uma questão deste assunto','all',1,true]
 ]
+const diagnosticLabel=kind=>kind==='diagnostic'?'Diagnóstico (correção final)':'Simulado (correção final)'
 const mockKinds=['all','focus','mistakes','cumulative','document','diagnostic']
 const mockStatus={all:'Todas',wrong:'Erros',blank:'Em branco',doubt:'Acertos com dúvida',marked:'Marcadas',right:'Acertos'}
 const modeById=id=>mockModes.find(m=>m[0]===id)
 const getFlow=s=>s.flow??mockFlow('personal',false,s.ids.length)
+const training=(mode,kind)=>kind!=='diagnostic'&&(mode==='guided'||(['quick','subject','review','topic'].includes(mode)&&!['document','focus'].includes(kind)))
+const activityLabel=s=>getFlow(s).immediate?'Treino comentado':s.selection?.kind==='diagnostic'?'Diagnóstico':'Simulado'
 const selected=on=>on?'selected':''
 const checked=on=>on?'checked':''
 
@@ -54,6 +74,11 @@ export function studyUI({calibration:cal,corpus,planner,studyOrigin,originMode,g
  const $=s=>document.querySelector(s)
  const rounds=()=>getState().mocks||[]
  const active=()=>rounds().find(s=>!s.finished)
+ // Uma repetição deliberada pode conter os mesmos itens de um relatório anterior.
+ function overlapsActive(prior){
+   const current=active()
+   return !!current&&!getFlow(current).immediate&&prior.ids.some(id=>current.ids.includes(id))
+ }
  const voices=label=>button('voice',icon('Volume2',17)+label,'btn ghost')
  const statuses=['Ainda vou estudar','Quero revisar','Consigo explicar']
  const status=id=>getState().topicReview?.[id]||0
@@ -77,6 +102,8 @@ export function studyUI({calibration:cal,corpus,planner,studyOrigin,originMode,g
    }
    for(const s of x.mocks||[]){
     originMode(s.origin)
+    if(s.origin?.edition==='0.9.1'&&(!s.flow||s.flow.immediate&&!training(s.flow.mode,s.selection?.kind)))
+      throw Error('Momento da correção incompatível com a atividade.')
     if(s.selection?.kind==='document'){
      const ref=corpus.find(c=>c.id===s.selection.document)
      if(!ref||s.board!==ref.board||s.school!==ref.school)throw Error('A prova de referência não confere com o simulado.')
@@ -135,9 +162,9 @@ export function studyUI({calibration:cal,corpus,planner,studyOrigin,originMode,g
    return `<section class="card prose depthReport"><h2>Assuntos e simulados</h2>
    ${reviewed.length?`<p>Autoavaliação · ${reviewed.length-marked.length} assuntos que consigo explicar. ${marked.length} para revisar.</p>`:''}
    ${marked.length?`<details><summary>Assuntos que marquei para revisar</summary>${marked.map(([id])=>`<p>${revisit(id)}</p>`).join('')}</details>`:''}
-   ${tests.length?`<p>${tests.length} simulado(s) concluído(s). Essas notas ficam separadas das provas de passagem.</p>`:''}
+   ${tests.length?`<p>${tests.length} atividade(s) de treino ou simulado. Essas notas ficam separadas das provas de passagem.</p>`:''}
    ${errors.length?`<details ${onlyErrors?'open':''}><summary>Erros e questões em branco nos simulados</summary>${errors.reverse().map(([s,i,wrong])=>`<p>${link('balanco/'+i,esc(cal.profiles.get(s.board).name)+' · '+dt(s.finished)+' · Rever '+wrong.length+' questões','inline')}</p>`).join('')}</details>`:''}
-   ${link('simulados',active()?'Continuar simulado':'Ver simulados por banca','inline')}</section>`
+   ${link('simulados',active()?'Continuar atividade':'Ver simulados por banca','inline')}</section>`
  }
  function revisit(id){
    return openable(id.slice(0,7))?link('topico/'+id,esc(depthData[id].goal),'inline'):link('materia/'+id.slice(0,3),'Ver pré-requisitos · '+esc(depthData[id].goal),'inline')
@@ -176,7 +203,7 @@ export function studyUI({calibration:cal,corpus,planner,studyOrigin,originMode,g
    const target=diagnostic?2:Number(f.target.value)||suggestion.target
    return {board,school,area:f.area.value,target,topics,auto:!Number(f.target.value),subject:f.subject.value,exact:!diagnostic&&f.exact.checked,
      document:doc?.id||'',kind,mode,focus:form.dataset.focus,repeat:f.repeat.checked,size:Number(f.size.value),
-     minutes:Number(f.minutes.value),suggestion,immediate:!diagnostic&&mode!=='realistic'&&f.immediate.checked}
+     minutes:Number(f.minutes.value),suggestion,immediate:training(mode,kind)&&(mode==='guided'||f.immediate.checked)}
  }
  let seed
  function saveDraft(form){
@@ -201,7 +228,7 @@ export function studyUI({calibration:cal,corpus,planner,studyOrigin,originMode,g
     <p>Os itens autorais têm numeração própria. Este treino usa pontos unitários, sem transferir cortes, anulações, pesos ou classificação da prova original.</p>`
  }
  function sizeChoices(mode,kind,n){
-   const ns=kind==='diagnostic'?[3,5,10]:mode==='quick'?[5,10]:mode==='guided'?[10,15,20,25,30]:
+   const ns=kind==='diagnostic'?[3,5,10]:mode==='quick'?[5,10]:
     mode==='topic'?[1]:[1,2,3,4,5,6,7,8,9,10,12,15,20,25,30,40,50,60,80,100,120]
    return ns.map(x=>`<option value="${x}" ${selected(x===Number(n))}>${x}</option>`).join('')
  }
@@ -211,7 +238,8 @@ export function studyUI({calibration:cal,corpus,planner,studyOrigin,originMode,g
    const doc=corpus.find(d=>d.id===o.document)
    form.querySelector('[data-source-picker]').hidden=!doc
    for(const name of ['target','exact'])f[name].closest('label').hidden=kind==='diagnostic'
-   f.immediate.closest('label').hidden=kind==='diagnostic'||mode==='realistic'
+   f.immediate.closest('label').hidden=mode==='guided'||!training(mode,kind)
+   f.kind.querySelector('[value="diagnostic"]').disabled=mode==='guided'
    f.organizer.disabled=!!doc
    if(doc)f.organizer.value=doc.board
    const ids=cal.select(rounds(),o,openable,seed)
@@ -222,6 +250,7 @@ export function studyUI({calibration:cal,corpus,planner,studyOrigin,originMode,g
    const condition=kind==='diagnostic'?'Sondagem de L1 a L3, fora do ajuste individual.':kind==='mistakes'?'Considera erros, brancos, dúvidas e assuntos marcados para revisão.':kind==='cumulative'?'Somente aulas já consultadas.':
      doc?'Recorte autoral de '+doc.blueprint.total+' questões de referência. A cobertura é parcial.':kind==='focus'?'Somente o plano '+planner.active()?.name+'.':''
    $('#boardInfo').innerHTML=`<p><strong>${esc(b.name)} · ${format(b)}</strong> · ${esc(o.school)} · Alvo L${target}</p>
+    <p><b>${o.immediate?'Treino comentado (correção por questão)':diagnosticLabel(kind)}</b></p>
     <p>${o.immediate?'Confira uma questão por vez. A resposta conferida fica salva e não poderá ser alterada.':'A correção aparece só depois da entrega.'} ${b.penalty?'+1 por acerto e −1 por erro.':'1 ponto por acerto e zero por erro.'} Em branco vale zero.</p>
     <p>${o.minutes?'Meta de '+o.minutes+' min, com pausas, sem envio automático.':'Sem relógio. Referência de planejamento de '+size*2+' min, no seu ritmo.'} ${esc(condition)}</p>
     <p>${stock.pool.length} itens de autoria própria · até <strong>${stock.eligible} assuntos</strong>, um por questão. ${seen?seen+' itens já vistos neste caderno.':'Sem repetir itens já vistos.'}</p>
@@ -253,7 +282,7 @@ export function studyUI({calibration:cal,corpus,planner,studyOrigin,originMode,g
    const docsPicker=docs.map(d=>option(d.id,d.title,assigned?.id||saved?.document||plan?.sourceId)).join('')
    const choices=mockModes.filter(([v])=>v!=='topic'&&(v!=='plan'||plan))
    return title('Simulados','Pratique sem compromisso de nota. O domínio exige a prova de passagem do módulo e pelo menos 80% de acertos.')+
-    (current?link('simulado',row(badge('Play'),'Continuar simulado · '+roundName(current),'Questão '+(current.pos+1)+' de '+current.ids.length+' · abra para continuar ou entregar'),'card row continuation'):
+    (current?link('simulado',row(badge('Play'),'Continuar · '+activityLabel(current)+' · '+roundName(current),'Questão '+(current.pos+1)+' de '+current.ids.length+' · abra para continuar ou entregar'),'card row continuation'):
     `<section class="mockHub">
     ${!focus?`<div class="mockKinds" role="group" aria-label="Como quer praticar?">${choices.map(([v,t,h])=>button('mockMode:'+v,'<b>'+esc(t)+'</b><small>'+esc(h)+'</small>','mockKind','aria-pressed="'+(mode===v)+'" aria-controls="mockForm"')).join('')}</div>`:''}
     <form id="mockForm" class="card prose" data-place="${esc(place)}" data-mode="${mode}" data-focus="${focus}">
@@ -266,7 +295,7 @@ export function studyUI({calibration:cal,corpus,planner,studyOrigin,originMode,g
      <details id="mockOptions" ${(saved?saved.open:['personal','guided','subject','plan'].includes(mode))?'open':''}>
       <summary>Ajustar assunto, dificuldade e tempo</summary>
       <div class="mockOptionsGrid">
-       <label ${focus||mode!=='personal'?'hidden':''}>Seleção<select name="kind">
+       <label ${focus||!['personal','guided'].includes(mode)?'hidden':''}>Seleção<select name="kind">
         ${option('all','Todos os assuntos disponíveis',kind)}
         ${plan?option('focus','Meu foco · '+plan.name,kind):''}
         ${option('document','Recorte de prova real · questões autorais',kind)}
@@ -294,11 +323,11 @@ export function studyUI({calibration:cal,corpus,planner,studyOrigin,originMode,g
     `<div class="actions mockLinks">${link('reverso','Estudo reverso · questão, aula e novo caso','btn ghost')}${link('tribunais','Treinar por tribunal','btn ghost')}</div>`+
     (tests.length?`<section class="block"><h2>Histórico e correções</h2><div class="card rows">${tests.map((s,i)=>{
       const score=cal.score(s)
-      return link('balanco/'+i,row(badge('ListChecks'),roundName(s)+' · '+dt(s.finished),score.correct+' de '+s.ids.length+' acertos · '+s.school+' · Alvo L'+s.target),'row')
+      return link('balanco/'+i,row(badge('ListChecks'),activityLabel(s)+' · '+roundName(s)+' · '+dt(s.finished),score.correct+' de '+s.ids.length+' acertos · '+s.school+' · Alvo L'+s.target),'row')
     }).reverse().join('')}</div></section>`:'')
  }
  function prompt(q){
-   return esc(q.item.prompt)+(q.proposal?`<span class="proposition">Julgue se esta resposta atende ao enunciado — “${esc(q.proposal)}”.</span>`:'')
+   return esc(displayPrompt(q.item))+(q.proposal?`<span class="proposition">Julgue se esta resposta atende ao enunciado — “${esc(q.proposal)}”.</span>`:'')
  }
  function solution(item){
    if(item.id==='D04.M01.T01.Q1')return item.reason.replace('A primeira redação','O aviso que especifica 12 de maio')
@@ -310,12 +339,7 @@ export function studyUI({calibration:cal,corpus,planner,studyOrigin,originMode,g
    const notes=item.distractions||mockComments09[item.id],reason=solution(item)
    const doc=corpus.find(d=>d.id===item.corpusId)
    const alignment=(doc?.mockRequirements||doc?.requirements)?.find(r=>r.id===item.requirementId)
-   function why(j){
-     const i=item.options.indexOf(proposal||options[j])
-     if(j===answer)return proposal&&i!==0?(notes?.[i-1]||'A proposta diverge da solução explicada acima.'):reason
-     if(proposal&&i===0)return 'A proposta coincide com a solução. '+reason
-     return notes?.[i-1]||''
-   }
+   const why=j=>optionReason(q,j,notes,reason)
    const error=ok||choice===null?'':why(choice)
    return `<p><b>Sua escolha</b> · ${choice===null?'Em branco':esc(options[choice])}</p>
      <p><b>Gabarito</b> · ${esc(options[answer])}${proposal?' · '+esc(item.options[0]):''}</p>
@@ -345,7 +369,7 @@ export function studyUI({calibration:cal,corpus,planner,studyOrigin,originMode,g
    const f=getFlow(s),locked=f.checked[i],block=f.mode==='blocks'
    const pause=block&&(i+1)%10===0&&i+1<total
    const next=i+1===total?button('mockConfirm','Revisar e enviar'):button('mockGo:'+(i+1),'Próxima '+icon('ArrowRight',17))
-   return back('simulados','Pausar e sair')+title('Simulado · '+roundName(s),s.school+' · '+rules(b),voices(locked?'Ouvir questão e correção':'Ouvir questão'))+
+   return back('simulados','Pausar e sair')+title(activityLabel(s)+' · '+roundName(s),(f.immediate?'Correção por questão':'Correção final')+' · '+s.school+' · '+rules(b),voices(locked?'Ouvir questão e correção':'Ouvir questão'))+
     `<div class="reading"><article class="card prose question">
     ${s.clock?`<div class="actions"><span id="mockClock" role="timer" aria-live="off" ${f.clockHidden?'hidden':''}></span>${button('mockClock',f.clockHidden?'Mostrar relógio':'Ocultar relógio','inline')}</div>`:''}
     ${block?`<p>Bloco ${Math.floor(i/10)+1} de ${Math.ceil(total/10)} · as pausas são opcionais.</p>`:''}
@@ -399,6 +423,7 @@ export function studyUI({calibration:cal,corpus,planner,studyOrigin,originMode,g
  function result(index){
    const s=rounds()[index]
    if(!s?.finished)return hub()
+   if(overlapsActive(s))return title('Revisão após a entrega','Este relatório tem questões da atividade em andamento. Termine a atividade para rever as soluções.')+link('simulado','Retomar atividade')
    const b=cal.profiles.get(s.board),{rows,correct,wrong,blank,net}=cal.score(s)
    const doc=corpus.find(d=>d.id===s.selection?.document)
    const before=new Set(rounds().slice(0,index).flatMap(r=>r.ids))
@@ -471,7 +496,7 @@ export function studyUI({calibration:cal,corpus,planner,studyOrigin,originMode,g
    }
    form.dataset.mode=mode
    for(const node of document.querySelectorAll('.mockKind'))node.setAttribute('aria-pressed',String(node.dataset.do==='mockMode:'+mode))
-   f.kind.closest('label').hidden=mode!=='personal'
+   f.kind.closest('label').hidden=!['personal','guided'].includes(mode)
    const n=shorten?cal.inventory(rounds(),params(form),openable).eligible:preset[4]
    f.size.innerHTML=sizeChoices(mode,f.kind.value,n)
    if(!f.size.querySelector('[value="'+n+'"]')){
@@ -512,12 +537,12 @@ export function studyUI({calibration:cal,corpus,planner,studyOrigin,originMode,g
  }
  function exportMock(index){
    const s=rounds()[index],score=cal.score(s),doc=corpus.find(d=>d.id===s.selection?.document)
-   const report=['APROVA · SIMULADO AUTORAL',roundName(s),s.school+' · '+dt(s.finished),
+   const report=['APROVA · '+activityLabel(s).toUpperCase()+' AUTORAL',roundName(s),s.school+' · '+dt(s.finished),
     'Treino pessoal. Não concede domínio ou aprovação oficial.',rules(cal.profiles.get(s.board)),
     'Acertos '+score.correct+' · erros '+score.wrong+' · brancos '+score.blank+' · pontos '+score.net,
     s.clock?clockLabel(s.clock):'Sem relógio.',doc?doc.documents[0].url:cal.profiles.get(s.board).url]
    for(const [i,q] of score.rows.entries()){
-    report.push('',(i+1)+'. '+q.item.id+' · L'+q.item.level+' · '+depthData[q.item.topicId].goal,q.item.prompt)
+    report.push('',(i+1)+'. '+q.item.id+' · L'+q.item.level+' · '+depthData[q.item.topicId].goal,displayPrompt(q.item))
     if(q.proposal)report.push('Proposta · '+q.proposal)
     report.push('Sua escolha · '+(q.blank?'Em branco':q.options[q.choice]),'Resposta · '+q.options[q.answer]+(q.proposal?' · '+q.item.options[0]:''),
      solution(q.item),s.marks?.[i]?'Marcada para revisão.':'',s.flow?.uncertain[i]?'Com dúvida.':'')
@@ -553,7 +578,7 @@ export function studyUI({calibration:cal,corpus,planner,studyOrigin,originMode,g
  function action(key,id,read){
    const s=active()
    if(key==='mockMode')return chooseMode(id)
-   if(key==='mockReduce')return chooseMode('personal',true)
+   if(key==='mockReduce')return chooseMode(params($('#mockForm')).immediate?'guided':'personal',true)
    if(key==='mockReviewTopic'&&Object.hasOwn(depthData,id)){
      const wanted=status(id)!==1
      ;(getState().topicReview??={})[id]=wanted?1:0
@@ -565,7 +590,7 @@ export function studyUI({calibration:cal,corpus,planner,studyOrigin,originMode,g
      return
    }
    if(['mockItem','mockAll','mockReset','mockOpen'].includes(key))return refreshView(key,id)
-   if(key==='mockExport'&&rounds()[id]?.finished)return exportMock(id)
+   if(key==='mockExport'&&rounds()[id]?.finished&&!overlapsActive(rounds()[id]))return exportMock(id)
    if(!s&&key==='mockNextRound'&&rounds()[id]?.finished){
      const prior=rounds()[id]
      const review=cal.score(prior).rows.some((q,j)=>!q.correct||prior.flow?.uncertain[j]||prior.marks?.[j])
@@ -598,7 +623,7 @@ export function studyUI({calibration:cal,corpus,planner,studyOrigin,originMode,g
    if(key==='mockConfirm'){
     const blanks=s.answers.flatMap((v,i)=>v===null?[i+1]:[])
     const flags=(s.marks||[]).flatMap((v,i)=>v?[i+1]:[])
-    pop('Enviar o simulado?',`<p>Marcadas para revisar · ${flags.length}${flags.length?' (números '+flags.join(', ')+')':''}.</p><p>Em branco · ${blanks.length}${blanks.length?' (números '+blanks.join(', ')+'). Essas questões valem zero.':'. Todas as questões foram respondidas.'}</p>
+    pop('Concluir a atividade?',`<p>Marcadas para revisar · ${flags.length}${flags.length?' (números '+flags.join(', ')+')':''}.</p><p>Em branco · ${blanks.length}${blanks.length?' (números '+blanks.join(', ')+'). Essas questões valem zero.':'. Todas as questões foram respondidas.'}</p>
      <p>Depois de enviar, você poderá consultar o gabarito. As respostas enviadas não poderão ser alteradas.</p>
      <div class="actions">${button('close','Voltar','btn ghost')}${button('mockSend','Enviar e corrigir')}</div>`)
    }

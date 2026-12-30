@@ -1,0 +1,20 @@
+#skillRoot,.skillPanel,.skillGrid,.skillTask,#skPreview,.skillReview[open]{display:grid;gap:1rem;grid-template-columns:minmax(0,1fr);min-width:0}
+.skillPanel{padding:clamp(.9rem,3vw,1.6rem);align-content:start;overflow-wrap:anywhere}
+.skillGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.skillPanel :is(select,fieldset,label,details,summary,.option,.actions,button){min-width:0;max-width:100%}
+.skillPanel select{width:100%;text-overflow:ellipsis}
+.skillPanel summary{padding-block:.55rem;color:var(--primary);font-weight:700;cursor:pointer}
+.skillPanel .actions{margin:0}
+.skillPanel .actions :is(a,button),.skillPanel>.inline{min-height:44px;white-space:normal}
+.skillPanel .actions .inline{text-align:start}
+.skillPanel small{color:var(--dim)}
+.skillPanel :is(ol,ul){padding-inline-start:1.4em}
+.skillPanel .skillNotice,.skillTask{padding:1rem;background:var(--soft);color:var(--fg);border-radius:1rem}
+.skillTask{background:var(--muted);padding:.9rem;align-content:start;gap:.75rem}
+.skillReview{border-bottom:1px solid var(--border)}
+.skillReview[open]{padding-block:1rem}
+.skillPanel .skillReview p,.skillPanel .skillReview ul{margin-block:.6rem}
+.skillPanel #skPrompt .option{white-space:normal}
+.skillPanel .option:has(input:checked){outline-offset:3px}
+.skillPanel button:disabled{cursor:not-allowed}
+@media(max-width:48rem){.skillGrid{grid-template-columns:minmax(0,1fr)}.skillPanel .skillNotice,.skillTask{padding:.7rem}.skillPanel #skPrompt .option{padding:.75rem;gap:.5rem}}

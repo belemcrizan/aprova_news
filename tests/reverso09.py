@@ -97,8 +97,8 @@ with sync_playwright() as pw:
     assert l('#rvList a').first.get_attribute('href')=='#reverso/D08.M07'
     l('#rvFilter').select_option('scope')
     assert not l('#rvList .row').count()
-    go('reverso/D01.M13')
-    l('a[href="#aula/D01.M13"]').first.wait_for()
+    go('reverso/D01.M09')
+    l('a[href="#aula/D01.M09"]').first.wait_for()
     go('reverso/D05.M01')
     step('skip')
     step('apply')

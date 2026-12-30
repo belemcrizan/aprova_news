@@ -126,8 +126,8 @@ export function previewReading(form){
 export function starterGuide(g,esc,button){
   const check=g.check
   return `<div class="guide">
-    <h2>Como começar</h2>
-    <ol class="miniSteps">${g.steps.map(step=>'<li>'+esc(step)+'</li>').join('')}</ol>
+    <details><summary>Orientações para estudar</summary>
+    <ol class="miniSteps">${g.steps.map(step=>'<li>'+esc(step)+'</li>').join('')}</ol></details>
     <details><summary>Ver um exemplo simples</summary>
     <p>${esc(g.example)}</p><p><b>Como resolver</b> · ${esc(g.why)}</p></details>
     <details><summary>Palavras desta aula</summary><dl>${g.glossary.map(([term,meaning])=>`<dt>${esc(term)}</dt><dd>${esc(meaning)}</dd>`).join('')}</dl></details>

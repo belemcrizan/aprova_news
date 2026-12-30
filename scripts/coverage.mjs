@@ -3,6 +3,8 @@ import assert from 'node:assert/strict'
 import {existsSync, readFileSync, writeFileSync} from 'node:fs'
 import {blueprints} from '../src/blueprints.js'
 import {depthData,depthItems,documentaryBank,additionalBank,reinforcementBank} from '../src/depthData.js'
+import {general091} from '../src/general091.js'
+import {lessons091} from '../src/learn091.js'
 import {memoryDeck} from '../src/memory.js'
 import {currentForms as formsOf,objectiveIds as formModules} from './registry.mjs'
 import {auditForms} from '../src/forms.js'
@@ -143,8 +145,9 @@ if(old){
 const fileNames=Object.fromEntries(Object.entries(courseData).map(([id,row])=>[id,row.source]))
 const lessonLink=m=>m.name==='expanded'?`[${fileNames[m.id]}](../content/${fileNames[m.id]})`:`[${m.name}.js](../src/${m.name}.js)`
 const csvField=x=>'"'+String(x).replaceAll('"','""')+'"'
-const mockBank=[...depthItems,...documentaryBank,...additionalBank,...reinforcementBank]
-const deck=[...memoryDeck(depthData).values()]
+const mockBank=[...depthItems,...documentaryBank,...additionalBank,...reinforcementBank,...general091]
+const lessonCases=Object.fromEntries(formModules.map(id=>[id,lessons091(id,lessons.get(id).lesson)]))
+const deck=[...memoryDeck(depthData,lessonCases).values()]
 const recortes=[...corpus,...additionalCorpus]
 const reserve=levels.map((_,i)=>Math.max(...Object.values(plans).map(a=>a[i]||0)))
 const formCounts=new Map(formModules.map(id=>{
@@ -164,7 +167,7 @@ const csv=[
    m.hasLesson?'pilot_available':'catalogued','blocked_review','pendente',
    m.topics.length,sum(m.topics,t=>depthData[t.id].examples.length),sum(m.topics,t=>byTopic(t.id).length),
    [...new Set(m.topics.map(t=>depthData[t.id].source))].join(' '),
-   deck.filter(c=>c.topic.startsWith(m.id+'.')).length,formCounts.get(m.id)||0,formCounts.has(m.id)?2:0,'guiado livre edital'])
+   deck.filter(c=>c.topic===m.id||c.topic.startsWith(m.id+'.')).length,formCounts.get(m.id)||0,formCounts.has(m.id)?2:0,'guiado livre edital reverso'])
 ].map(row=>row.map(csvField).join(',')).join('\n')+'\n'
 const csvPath=at('docs/COBERTURA.csv')
 if(checkOnly)assert.ok(existsSync(csvPath)&&readFileSync(csvPath,'utf8')===csv,'Inventário CSV desatualizado.')
@@ -194,7 +197,7 @@ const exclusive=Object.values(courseData).filter(row=>row.transfer).length
 write('# Cobertura editorial do Aprova Concursos','',
   `A versão local reúne **${nl} módulos com aula** entre ${n} módulos do catálogo. Há ${ne} exemplos resolvidos nas aulas, ${no} módulos com atividade objetiva e ${nw} com proposta discursiva. Restam **${nc} módulos somente com ementa**.`,'',
   `Há **${Object.keys(depthData).length} aprofundamentos** com **${depthExamples} exemplos adicionais**. O total com as seções principais é **${ne+depthExamples} exemplos**. Os ${mockBank.length} itens do simulado têm enunciados próprios. Mudar a ordem ou o formato em uma das [${blueprints.length} bancas](BANCAS.md) não aumenta a contagem. Consulte [o mapa por subtópico](SUBTOPICOS.csv) e [os critérios de revisão](REVISAO.md).`,'',
-  `Os ${deck.length} cartões incluem ${Object.keys(depthData).length} exemplos reaproveitados. O banco de simulado mantém ${depthItems.length} itens e acrescenta ${documentaryBank.length+additionalBank.length+reinforcementBank.length} questões documentais. Os ${formTotal} itens de reserva para [passagem](PROVAS_06.md) dos ${formModules.length} módulos objetivos ficam fora do simulado. Cada módulo tem duas formas montadas conforme a escolaridade. Em 346 módulos, cada forma inclui dois casos inéditos de aplicação e interpretação. Outras tarefas ainda compartilham cinco situações por caderno. Esse volume conta perguntas montáveis, não situações independentes ou equivalência de dificuldade.`,'',
+  `Os ${deck.length} cartões incluem ${deck.filter(c=>!c.level).length} exemplos reaproveitados. O simulado combina ${depthItems.length} itens do aprofundamento, ${documentaryBank.length+additionalBank.length+reinforcementBank.length} questões documentais e ${general091.length} novos casos da 0.9.1. Veja o [inventário dos bancos ativos](../reports/coverage091.json). Os ${formTotal} itens de reserva para [passagem](PROVAS_06.md) dos ${formModules.length} módulos objetivos ficam fora do simulado. Cada módulo tem duas formas montadas conforme a escolaridade. Em 346 módulos, cada forma inclui dois casos inéditos de aplicação e interpretação. Outras tarefas ainda compartilham cinco situações por caderno. Esse volume conta perguntas montáveis, não situações independentes ou equivalência de dificuldade.`,'',
   `Há ${recortes.length} recortes de concursos com ${sum(recortes,d=>d.documents.length)} referências e ${sum(recortes,d=>d.requirements.length)} exigências catalogadas. Todos têm banco documental de treino. Os recortes representam partes dos programas e aguardam revisão externa.`,'',
   '## Distribuição editorial do simulado','',
   join(['Nível','Demanda planejada','Itens']), '| --- | --- | ---: |',
@@ -206,7 +209,7 @@ write('# Cobertura editorial do Aprova Concursos','',
   `- **Objetiva** indica que o gerador produziu dois itens por nível em ${levels.length} níveis e o motor aceitou a estrutura das alternativas no formato de cinco opções. As formas de passagem reservadas são contadas à parte. A amostra não certifica o gabarito ou a dificuldade.`,
   '- **Discursiva** indica uma proposta vinculada à aula, com enunciado e rubrica. A correção automática é estimativa e requer revisão de conteúdo.',
   '- **Ementa** identifica módulos sem aula no registro da interface. O traço na atividade indica ausência de atividade disponível. Os números de subtópicos vêm do catálogo, inclusive quando há somente ementa.',
-  '- A disponibilidade se refere ao código-fonte local. A trilha guiada aplica a sequência. O estudo livre e o foco no edital permitem acesso direto. Este inventário não consulta dados de estudo, resultados individuais ou editais externos.','',
+  '- A disponibilidade se refere ao código-fonte local. A trilha guiada sugere uma sequência e permite estudar fora de ordem. O reverso sinaliza quando falta um par próprio. Este inventário não consulta dados de estudo, resultados individuais ou editais externos.','',
   '## Resumo por eixo','',
   join(['Eixo','Módulos','Subtópicos','Com aula','Exemplos','Objetiva','Discursiva','Só ementa']),
   '| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |')

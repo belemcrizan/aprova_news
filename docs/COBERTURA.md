@@ -2,9 +2,9 @@
 
 A versão local reúne **364 módulos com aula** entre 364 módulos do catálogo. Há 1811 exemplos resolvidos nas aulas, 359 módulos com atividade objetiva e 5 com proposta discursiva. Restam **0 módulos somente com ementa**.
 
-Há **594 aprofundamentos** com **1188 exemplos adicionais**. O total com as seções principais é **2999 exemplos**. Os 910 itens do simulado têm enunciados próprios. Mudar a ordem ou o formato em uma das [32 bancas](BANCAS.md) não aumenta a contagem. Consulte [o mapa por subtópico](SUBTOPICOS.csv) e [os critérios de revisão](REVISAO.md).
+Há **594 aprofundamentos** com **1188 exemplos adicionais**. O total com as seções principais é **2999 exemplos**. Os 940 itens do simulado têm enunciados próprios. Mudar a ordem ou o formato em uma das [32 bancas](BANCAS.md) não aumenta a contagem. Consulte [o mapa por subtópico](SUBTOPICOS.csv) e [os critérios de revisão](REVISAO.md).
 
-Os 618 cartões incluem 594 exemplos reaproveitados. O banco de simulado mantém 690 itens e acrescenta 220 questões documentais. Os 30156 itens de reserva para [passagem](PROVAS_06.md) dos 359 módulos objetivos ficam fora do simulado. Cada módulo tem duas formas montadas conforme a escolaridade. Em 346 módulos, cada forma inclui dois casos inéditos de aplicação e interpretação. Outras tarefas ainda compartilham cinco situações por caderno. Esse volume conta perguntas montáveis, não situações independentes ou equivalência de dificuldade.
+Os 1571 cartões incluem 1547 exemplos reaproveitados. O simulado combina 690 itens do aprofundamento, 220 questões documentais e 30 novos casos da 0.9.1. Veja o [inventário dos bancos ativos](../reports/coverage091.json). Os 30156 itens de reserva para [passagem](PROVAS_06.md) dos 359 módulos objetivos ficam fora do simulado. Cada módulo tem duas formas montadas conforme a escolaridade. Em 346 módulos, cada forma inclui dois casos inéditos de aplicação e interpretação. Outras tarefas ainda compartilham cinco situações por caderno. Esse volume conta perguntas montáveis, não situações independentes ou equivalência de dificuldade.
 
 Há 10 recortes de concursos com 46 referências e 70 exigências catalogadas. Todos têm banco documental de treino. Os recortes representam partes dos programas e aguardam revisão externa.
 
@@ -12,13 +12,13 @@ Há 10 recortes de concursos com 46 referências e 70 exigências catalogadas. T
 
 | Nível | Demanda planejada | Itens |
 | --- | --- | ---: |
-| L1 | Fundacional | 51 |
-| L2 | Básico | 134 |
-| L3 | Intermediário | 263 |
-| L4 | Avançado | 262 |
-| L5 | Difícil | 107 |
-| L6 | Especialista | 55 |
-| L7 | Extremo | 38 |
+| L1 | Fundacional | 53 |
+| L2 | Básico | 137 |
+| L3 | Intermediário | 269 |
+| L4 | Avançado | 267 |
+| L5 | Difícil | 114 |
+| L6 | Especialista | 60 |
+| L7 | Extremo | 40 |
 
 O inventário acompanha os 10 eixos e as 60 disciplinas da [matriz curricular](../data/MASTER_CURRICULUM_CONCURSOS_BRASIL.md), versão 1.0.0. Seus 594 registros de subtópicos descrevem o programa. Um registro pode reunir várias habilidades. Os números abaixo indicam o que foi localizado nos arquivos do projeto. A cobertura pedagógica de cada subtópico permanece por verificar.
 
@@ -30,7 +30,7 @@ O banco clássico inclui 350 aulas em estado de piloto com 350 casos de aplicaç
 - **Objetiva** indica que o gerador produziu dois itens por nível em 7 níveis e o motor aceitou a estrutura das alternativas no formato de cinco opções. As formas de passagem reservadas são contadas à parte. A amostra não certifica o gabarito ou a dificuldade.
 - **Discursiva** indica uma proposta vinculada à aula, com enunciado e rubrica. A correção automática é estimativa e requer revisão de conteúdo.
 - **Ementa** identifica módulos sem aula no registro da interface. O traço na atividade indica ausência de atividade disponível. Os números de subtópicos vêm do catálogo, inclusive quando há somente ementa.
-- A disponibilidade se refere ao código-fonte local. A trilha guiada aplica a sequência. O estudo livre e o foco no edital permitem acesso direto. Este inventário não consulta dados de estudo, resultados individuais ou editais externos.
+- A disponibilidade se refere ao código-fonte local. A trilha guiada sugere uma sequência e permite estudar fora de ordem. O reverso sinaliza quando falta um par próprio. Este inventário não consulta dados de estudo, resultados individuais ou editais externos.
 
 ## Resumo por eixo
 

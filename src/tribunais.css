@@ -18,3 +18,27 @@
 #courtLibrary #courtAlert:empty{margin:0}
 #courtLibrary progress{display:block;max-width:100%;width:100%;accent-color:var(--primary)}
 #courtLibrary .kicker{color:var(--primary);background:none;overflow-wrap:anywhere}
+
+#courtLibrary .courtSection{max-width:72ch;padding:clamp(1rem,2.5vw,1.5rem);margin-block:1rem}
+#courtLibrary .courtSection a{max-width:100%;white-space:normal}
+#courtLibrary #courtChoose label{font-size:.95rem}
+#courtLibrary #courtChoose .courtFilters{margin-block:1rem}
+#courtLibrary .courtAnswer{border-top:1px solid var(--border);padding-top:1rem}
+#courtLibrary .courtAnswer h4{font-size:1.05rem;margin-bottom:.4rem}
+#courtLibrary .courtStatus,#courtLibrary .courtNext{padding:.95rem 1.1rem;border-inline-start:.28rem solid var(--primary);border-radius:.8rem;background:var(--soft)}
+#courtLibrary .courtExample{background:var(--muted);border-radius:1rem;padding:1rem;margin-block:.85rem}
+#courtLibrary .courtCompare{list-style:none;margin:0;padding:0}
+#courtLibrary .courtCompare li{padding:1rem;border:1px solid var(--border);border-radius:1rem;background:var(--base)}
+#courtLibrary .courtAnswer li small{font-weight:700;color:var(--primary);margin:.25rem 0}
+#courtLibrary .courtCounts{margin-block:1rem}
+#courtLibrary .courtCounts table{width:100%;margin-block:1rem;border-collapse:collapse;table-layout:fixed;font-size:.9rem}
+#courtLibrary .courtCounts :is(th,td){padding:.45em .12em;overflow-wrap:anywhere;border-bottom:1px solid var(--border);text-align:center}
+#courtLibrary .courtCounts th:first-child{width:34%;text-align:left}
+#courtLibrary .courtCounts caption{text-align:left;font-weight:bold;color:var(--primary);padding-bottom:.5rem}
+#courtLibrary #courtTest :is(select,input,fieldset){min-width:0}
+#courtLibrary #courtConfirm:not(:empty){border-top:2px solid var(--border);margin-top:1rem}
+#courtLibrary .courtNext,#courtLibrary #courtJump{margin-bottom:1rem}
+#courtLibrary .courtReview summary{padding-block:.9rem}
+#courtLibrary #courtTest label{min-width:0}
+#courtLibrary .courtFilters label{min-width:0}
+#courtLibrary .courtCompare li p:last-child{margin-bottom:0}
