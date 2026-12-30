@@ -2,6 +2,7 @@ import {deepen} from './deepen.mjs'
 import {compileEvidence} from './evidence.mjs'
 import {compile} from './compile.mjs'
 import {readFileSync,writeFileSync} from 'node:fs'
+import {compileCases} from './independent.mjs'
 import {strict as assert} from 'node:assert'
 const text=readFileSync('data/MASTER_CURRICULUM_CONCURSOS_BRASIL.md','utf8').replace(/\r/g,'')
 const axes=[], disciplines=[], modules=[], boards=[], sources=[]
@@ -41,4 +42,4 @@ console.log(axes.length,'eixos,',disciplines.length,'disciplinas,',modules.lengt
 
 const data=compile(modules)
 deepen(catalog,data)
-compileEvidence(data)
+compileCases(data,compileEvidence(data))

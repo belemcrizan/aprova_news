@@ -12,6 +12,8 @@ import {memoryUI} from './memory.js'
 import {corpus} from './corpus.js'
 import {additionalCorpus} from './additional.js'
 import {registerEdition,asJudgment} from './editorial.js'
+import {independentData} from './independentData.js'
+import {registerIndependent} from './independent.js'
 import {centerItems} from './centerCases.js'
 import {measureItems} from './measures.js'
 import {attachReserves} from './reserves.js'
@@ -50,6 +52,7 @@ const content={...portuguese,...math,...reading,...expanded}
 const objectiveIds=attachReserves(content,{courseData,evidenceData,evidenceForm,formModules,passageForm,
  languageModules,languageForm,calculationModules,calculationForm,placeForm})
 registerEdition(content,courseData,evidenceData,measureItems,centerItems,catalog)
+registerIndependent(content,courseData,independentData,lessonPart,catalog)
 const lessons={...content,...writingLessons}
 const byId=Object.fromEntries(catalog.modules.map(m=>[m.id,m]))
 const subjects=Object.fromEntries(catalog.disciplines.map(d=>[d.id,d]))
@@ -503,7 +506,7 @@ function config(id,level=1){
 }
 function setupExam(id){
  const form=content[id]?.passageForm?.(id,state.history,plans[state.profile.school])
- const common=['D08.M06','D14.M03'].includes(id)?' Cada questão traz uma situação própria. Confira a unidade ou a medida pedida.':Object.hasOwn(evidenceData,id)?' Você vai analisar cinco situações em atividades diferentes. Anote um resultado por vez no rascunho.':''
+ const common=['D08.M06','D14.M03'].includes(id)?' Cada questão traz uma situação própria. Confira a unidade ou a medida pedida.':Object.hasOwn(evidenceData,id)?' Há dois casos independentes, um de aplicação e outro de interpretação. As demais tarefas retomam cinco situações. Use o rascunho para organizar uma resposta por vez.':''
  const context=form?'Caderno '+form.code+' · Questões reservadas à avaliação.'+common+' Em revisão editorial.':content[id]?.passageForm?'Você concluiu os cadernos A e B. A próxima prova usa o banco clássico e pode repetir situações das aulas. O critério de aprovação permanece o mesmo.':''
 
  pop('Prova de passagem',`<p class="lead">${esc(byId[id].title)} · ${esc(state.profile.school)}</p><p><b>${ruleFor(id)}</b></p><p>Você pode pular uma questão e voltar depois. As respostas em branco valem zero. A correção aparece depois da entrega.</p>
@@ -536,15 +539,27 @@ function practice(){
  ${!can(m.id)?link('materia/'+id,'Ver trilha','inline'):!state.studied[m.id]&&!direct()?link('aula/'+m.id,'Estudar aula '+icon('ArrowRight',15),'btn ghost'):'<div class="actions">'+link('aula/'+m.id,'Aula','inline')+button('configure:'+m.id,'Treinar','btn ghost')+button('exam:'+m.id,'Fazer prova')+'</div>'}</div>`).join('')}</div></section>`).join('')+
  '<p class="muted">Questões autorais. A banca do seu perfil serve como referência de estudo. A regra de aprovação é da plataforma.</p>'
 }
+function optionReview(q,choice){
+ const label=q.proposal?'Conferir os dois julgamentos':'Conferir cada alternativa'
+ const entries=q.options.map((option,i)=>{
+   const verdict=i===q.answer?'Correta':'Incorreta'
+   const picked=choice===i?' · sua escolha':''
+   const reason=i===q.answer?q.explanation:q.errors[i]
+   return `<li><b>${esc(option)}</b><p>${verdict}${picked}. ${esc(reason)}</p></li>`
+ })
+ return `<details class="reasons"><summary>${label}</summary><ol type="A">${entries.join('')}</ol></details>`
+}
 function feedback(q,choice){
  const correct=q.answer===choice
  const section=q.review?.[choice]??q.section
  return `<div class="callout ${correct?'sage':'amber'}" tabindex="-1"><div class="explanation"><b>${icon(correct?'CircleCheck':'Lightbulb')} ${correct?'Resposta correta':choice==null?'Questão em branco':'Vamos rever este ponto'}</b>
  ${choice!=null&&!correct?`<p><strong>Você marcou</strong> · ${esc(q.options[choice])}</p><p>${esc(q.errors[choice])}</p>`:''}
  <p><strong>Resposta</strong> · ${esc(q.options[q.answer])}${q.proposal?' — solução do item original: '+esc(q.right):''}</p><p class="preserve">${esc(q.explanation)}</p>
- ${!q.proposal?`<details class="reasons"><summary>Conferir cada alternativa</summary><ol type="A">${q.options.map((o,i)=>`<li><b>${esc(o)}</b><p>${esc(i===q.answer?'Correta. '+q.explanation:q.errors[i])}</p></li>`).join('')}</ol></details>`:''}</div>
+ ${q.proposal&&q.answer===1&&choice!==0?`<p><strong>Por que a proposta falha</strong> · ${esc(q.errors[0])}</p>`:''}
+ ${q.stimulusId?`<p><strong>Habilidade</strong> · ${esc(q.operation)}. Para revisar, volte à parte ${section} da aula.</p>`:''}
+ ${optionReview(q,choice)}</div>
  <div class="actions">${button('readCorrection',icon('Volume2',17)+'Ouvir explicação','inline')}
- ${!correct&&section&&can(q.module)?button('reviewPart:'+q.module+':'+section,icon('BookOpen',17)+'Rever parte '+section+' da aula','inline'):''}</div></div>`
+ ${(!correct||q.stimulusId)&&section&&can(q.module)?button('reviewPart:'+q.module+':'+section,icon('BookOpen',17)+'Rever parte '+section+' da aula','inline'):''}</div></div>`
 }
 function examText(q){
  const text=q.prompt+(q.context?' '+q.context:'')

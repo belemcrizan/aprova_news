@@ -43,7 +43,7 @@ test('Reforço inclui outra situação em duas famílias depois de treinar o rec
 })
 test('As referências de uma associação inversa incluem a situação descartada e a correta',()=>{
  for(const id of objectiveIds){
-   const [a,b]=currentForms(id)
+   const [a,b]=currentForms(id,undefined,'0.7.0')
    for(const form of [a,b]){
      for(const q of form.rows.filter(q=>q.stimulusIds)){
        const inverse=q.operation==='Reconstruir a situação'&&q.level===1

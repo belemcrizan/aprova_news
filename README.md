@@ -16,7 +16,18 @@ Para produzir uma cópia autônoma, use `npm run build` e abra `Aprova_Concursos
 
 > **Primeiro acesso.** No painel, abra **Por onde começo?** para uma orientação curta. Use **Ajustar leitura** para escolher o tamanho do texto, o espaçamento, a fonte alternativa, a velocidade da voz, o modo foco, o contraste, o tema ou a exibição da aula inteira. Nenhuma escolha exige informar diagnóstico.
 
-## Versão 0.7.0 em revisão
+## Versão 0.8.0 em revisão
+
+Os **346 módulos** que retomavam cinco situações por caderno receberam **1.384 questões autorais independentes**. Cada um tem duas questões de aplicação (L2) e duas de interpretação (L3), distribuídas em quatro partes da aula. Tanto A quanto B incluem uma de cada nível em todas as escolaridades. As demais questões desses cadernos ainda retomam cinco situações. Os outros 13 módulos objetivos mantêm seus bancos.
+
+Para experimentar, escolha **Estudo livre**, abra a primeira aula de Administração Geral (D46.M01) em um perfil de nível médio e faça a prova. Na primeira tentativa, confira as questões 7 e 13. Depois da entrega, abra uma questão, compare os motivos de cada opção, ouça a explicação ou volte à parte da aula indicada. No formato Certo ou Errado, confira o julgamento da proposta e a solução do problema. A segunda tentativa usa o outro caderno. Cadernos concluídos em versões anteriores continuam concluídos.
+
+Na trilha guiada, a aprovação requer **80% dos itens válidos** e os critérios críticos aplicáveis. Em uma prova sem anulações, são 16 de 20 ou 24 de 30. Treinar, pular uma aula ou fazer simulado não concede aprovação.
+
+- [Resultados e limites do lote](docs/EXECUCAO_08.md) · [Questões e justificativas](content/provas) · [Registro por ID](docs/CASOS_08.csv)
+- [Diversidade por módulo](docs/DIVERSIDADE_08.csv) · [Referências para revisão](docs/FONTES_08.md) · [Orientações de autoria](docs/AUTORIA_08.md)
+
+## Histórico da versão 0.7.0
 
 - **Discursivas → Aprova Escrita** reúne 42 treinos, 42 propostas independentes e 6 questões no formato de um recorte da Receita Federal. Escolha uma das seis faixas e uma dificuldade entre D1 e D7. Planeje, redija, entregue, compare com o espelho e reescreva. O laboratório registra evidências e autoavaliação. A avaliação humana de textos abertos continua pendente. [Como funciona](docs/ESCRITA_07.md).
 - **Matérias** pesquisa temas, glossário, texto de aulas e concursos. Experimente “regra de 3” ou “crase”. Em D08.M06, compare compras sem confundir limite de orçamento e troco. Nos cadernos de D08.M06 e D14.M03 há 168 situações novas. Nos outros 346 módulos de questões compostas, os comandos foram revistos e cada forma continua trabalhando cinco situações de base.
@@ -42,7 +53,7 @@ Para experimentar, abra **Matemática → Proporcionalidade** em estudo livre. L
 - [Notas e aprovação](docs/DOMINIO_E_NOTAS.md) · matrizes, correção e pendências.
 - [Cartões](docs/FLASHCARDS.md) · revisão com 618 cartões iniciais, criação pessoal e importação.
 - [Concursos documentados](docs/EDITAIS_E_PROVAS.md) e [simulados](docs/SIMULADOS.md) · dez recortes com questões dedicadas. Confira os [seis novos concursos](docs/RECORTES_06.md).
-- [Provas reservadas](docs/PROVAS_06.md) · 718 cadernos, com [inventário por módulo](docs/INVENTARIO_06.csv).
+- [Provas reservadas](docs/PROVAS_06.md) · 718 cadernos, com [inventário por módulo](docs/INVENTARIO_08.csv).
 
 ## Aprender no seu ritmo
 
@@ -88,7 +99,7 @@ O corretor local usa padrões de texto. Ele pode falhar diante de paráfrases, a
 
 ## Cobertura atual
 
-O [inventário por módulo](docs/COBERTURA.md) acompanha a [matriz curricular](data/MASTER_CURRICULUM_CONCURSOS_BRASIL.md). A versão 0.7.0 permite estudar **364 de 364 módulos**, em 60 disciplinas. São 359 módulos com prova objetiva e cinco oficinas discursivas. Há 1.811 exemplos resolvidos nas partes principais e mais 1.188 nos [594 aprofundamentos](docs/SUBTOPICOS.csv), totalizando 2.999. O banco específico de simulados reúne 910 questões autorais e 594 famílias agrupadas por registro curricular. O total não inclui mudanças de ordem, formato ou banca.
+O [inventário por módulo](docs/COBERTURA.md) acompanha a [matriz curricular](data/MASTER_CURRICULUM_CONCURSOS_BRASIL.md). A versão 0.8.0 permite estudar **364 de 364 módulos**, em 60 disciplinas. São 359 módulos com prova objetiva e cinco oficinas discursivas. Há 1.811 exemplos resolvidos nas partes principais e mais 1.188 nos [594 aprofundamentos](docs/SUBTOPICOS.csv), totalizando 2.999. O banco específico de simulados reúne 910 questões autorais e 594 famílias agrupadas por registro curricular. O total não inclui mudanças de ordem, formato ou banca.
 
 Cada uma das 350 aulas da expansão anterior tem cinco partes com explicação, caso, resolução e análise de erro típico. O aquecimento com três alternativas não vale nota. Em **Questões**, escolha uma das 59 matérias objetivas. Para praticar a escrita, use a oficina.
 
@@ -113,6 +124,7 @@ node scripts/coverage.mjs --check
 node scripts/inventory.mjs --check
 node scripts/essayInventory.mjs --check
 node scripts/audit07.mjs --full --check
+node scripts/audit08.mjs --check
 npm run rehearsal
 ```
 
@@ -130,11 +142,11 @@ python tests/provas06.py
 
 Para repetir a auditoria complementar, indique em `AXE_PATH` o caminho de uma cópia local confiável do arquivo `axe.min.js` do axe-core 4.14.1. Em seguida execute `python tests/axe.py` e `python tests/visual.py`. A biblioteca de testes não integra o HTML do estudante.
 
-Com `AXE_PATH` definido, execute também `python tests/experiencia07.py`, `python tests/escrita07.py` e `python tests/estudo07.py`. Para tempos e restauração do texto longo, mantenha o servidor ativo e execute `python tests/desempenho07.py`.
+Com `AXE_PATH` definido, execute também `python tests/experiencia07.py`, `python tests/escrita07.py`, `python tests/estudo07.py` e `python tests/reservas08.py`. Para tempos e restauração do texto longo, mantenha o servidor ativo e execute `python tests/desempenho07.py`.
 
-Repita os dez roteiros com o argumento `servidor` e `npm start` em outra sessão. Os detalhes de restauração e conferência estão em [operações](docs/OPERATIONS.md) e [migração de dados](docs/DATA_MIGRATION.md).
+Repita os onze roteiros com o argumento `servidor` e `npm start` em outra sessão. Os detalhes de restauração e conferência estão em [operações](docs/OPERATIONS.md) e [migração de dados](docs/DATA_MIGRATION.md).
 
-Consulte [o registro da versão](docs/EXECUCAO_07.md) e [o roteiro de acessibilidade](docs/ACESSIBILIDADE.md) antes de ampliar as atividades. Mantenha a versão do gerador, o vínculo às fontes e os IDs das tentativas antigas. Teste a leitura dos backups ao modificar o esquema.
+Consulte [o registro da versão](docs/EXECUCAO_08.md) e [o roteiro de acessibilidade](docs/ACESSIBILIDADE.md) antes de ampliar as atividades. Mantenha a versão do gerador, o vínculo às fontes e os IDs das tentativas antigas. Teste a leitura dos backups ao modificar o esquema.
 
 | Área do projeto | Responsabilidade |
 | --- | --- |

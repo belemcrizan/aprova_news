@@ -4,7 +4,7 @@ A versão local reúne **364 módulos com aula** entre 364 módulos do catálogo
 
 Há **594 aprofundamentos** com **1188 exemplos adicionais**. O total com as seções principais é **2999 exemplos**. Os 910 itens do simulado têm enunciados próprios. Mudar a ordem ou o formato em uma das [32 bancas](BANCAS.md) não aumenta a contagem. Consulte [o mapa por subtópico](SUBTOPICOS.csv) e [os critérios de revisão](REVISAO.md).
 
-Os 618 cartões incluem 594 exemplos reaproveitados. O banco de simulado mantém 690 itens e acrescenta 220 questões documentais. Os 30156 itens de reserva para [passagem](PROVAS_06.md) dos 359 módulos objetivos ficam fora do simulado. Cada módulo tem duas formas montadas conforme a escolaridade. Em 346 módulos, tarefas compostas compartilham situações dentro de cada forma. Esse volume conta perguntas montáveis, não situações independentes ou equivalência de dificuldade.
+Os 618 cartões incluem 594 exemplos reaproveitados. O banco de simulado mantém 690 itens e acrescenta 220 questões documentais. Os 30156 itens de reserva para [passagem](PROVAS_06.md) dos 359 módulos objetivos ficam fora do simulado. Cada módulo tem duas formas montadas conforme a escolaridade. Em 346 módulos, cada forma inclui dois casos inéditos de aplicação e interpretação. Outras tarefas ainda compartilham cinco situações por caderno. Esse volume conta perguntas montáveis, não situações independentes ou equivalência de dificuldade.
 
 Há 10 recortes de concursos com 46 referências e 70 exigências catalogadas. Todos têm banco documental de treino. Os recortes representam partes dos programas e aguardam revisão externa.
 
