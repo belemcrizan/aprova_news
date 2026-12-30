@@ -1,4 +1,12 @@
-# Revisão de conteúdo e dificuldade · versão 0.4.0
+# Revisão de conteúdo e dificuldade
+
+## Atualização de 0.5.0
+
+O método abaixo permanece a referência do lote original. Os [simulados](SIMULADOS.md) passaram a 770 itens por acréscimo de 80 casos autorais. Cada caso novo pertence a uma das famílias já existentes. Os 168 itens das [formas reservadas](ASSESSMENT_SPEC.md) têm finalidade distinta. O ajuste local por banca não constitui calibração psicométrica. O piloto dos [cartões](FLASHCARDS.md) usa uma agenda própria.
+
+Para revisar um item, registre ID, versão, finalidade, habilidade, família, demanda de raciocínio esperada e fonte com data. Resolva sem consultar a chave. Confronte o resultado e cada alternativa com o enunciado, teste as permutações e registre evidências. Revise clareza, leitura por voz, linguagem inclusiva, possibilidade de mais de uma resposta e exposição em treinos. Registre quem revisou, parecer, pendência e versão corrigida. Uma mudança de chave requer uma decisão de compatibilidade com o histórico antes da publicação.
+
+## Método e acervo de partida · 0.4.0
 
 ## O que o estudante encontra
 
@@ -47,7 +55,7 @@ Cada bloco requer dez observações elegíveis. O ajuste só afeta a próxima se
 
 | Prioridade | Trabalho | Evidência para concluir |
 | --- | --- | --- |
-| 1 | Revisar os 594 focos e as 690 questões com docentes e especialistas por área. | Registrar data, responsável, fonte aplicável, versão e justificativa individual para cada distrator. Recalcular itens quantitativos e confrontar normas com a data do edital. |
+| 1 | Revisar os 594 focos e as 770 questões de simulado e as reservas de prova com docentes e especialistas por área. | Registrar data, responsável, fonte aplicável, versão e justificativa individual para cada distrator. Recalcular itens quantitativos e confrontar normas com a data do edital. |
 | 2 | Desdobrar conceitos agrupados e verificar independência entre exemplos, treino, recuperação, simulado e passagem. | Mapa de objetivos secundários e famílias verificadas, com exercícios autônomos e duas formas independentes por matriz. Manter o piloto enquanto houver lacunas. |
 | 3 | Verificar a experiência com estudantes que usam tecnologia assistiva. | Evidências de leitura e navegação com pessoas, incluindo contas, acentuação, releitura, correção e fluxo de retomada. |
 | 4 | Ampliar os recortes documentais por organizadora. | Cargo, versão, retificações, distribuição por matéria, pesos e tempos validados no edital selecionado. |

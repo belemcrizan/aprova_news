@@ -1,7 +1,7 @@
 // Os enunciados são regenerados a partir do catálogo local. Tentativas em curso e
 // da versão anterior conservam a representação integral. Nunca confie em nota importada.
 const edition='0.3.0'
-const layout=items=>items.map(q=>[q.level,q.index,q.answer,q.objectiveId])
+const layout=items=>items.map(q=>[q.level,q.index,q.answer,q.objectiveId,...(q.itemId?[q.itemId]:[])])
 export function serializeProgress(state,content){
  const history=state.history.map(session=>{
    if(!content[session.module]?.expanded||session.engineVersion!==2)return session

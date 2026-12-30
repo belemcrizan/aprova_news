@@ -1,0 +1,127 @@
+{
+  "date": "2026-12-29",
+  "baselineCommit": "c15e0628c1a2b24fa76389485353b344133255cd",
+  "implementationCommit": "045ad856bca66b0ec8a513db0be7272e162765b2",
+  "releaseTarget": "0.5.0",
+  "delivery": "pilot",
+  "inventoryBefore": {
+    "modules": 364,
+    "topics": 594,
+    "examples": 2999,
+    "mockItems": 690,
+    "tests": 101,
+    "offlineBytes": 2676877
+  },
+  "inventoryAfter": {
+    "axes": 10,
+    "subjects": 60,
+    "modules": 364,
+    "objectiveModules": 359,
+    "essayModules": 5,
+    "topics": 594,
+    "examples": 2999,
+    "mockItems": 770,
+    "mockFamilies": 594,
+    "newDocumentaryItems": 80,
+    "reservedItems": 168,
+    "independentFormsPerPilot": 2,
+    "pilotModules": [
+      "D01.M04",
+      "D08.M07"
+    ],
+    "cards": {
+      "total": 618,
+      "reusedExamples": 594,
+      "new": 24
+    },
+    "organizerProfiles": 32,
+    "documentedPlans": 10,
+    "documentedOrganizers": 5,
+    "documentarySources": 46,
+    "documentaryRequirements": 70,
+    "relatedTopics": 94,
+    "plansWithDedicatedItems": [
+      "FLORES24",
+      "IBGE25",
+      "CAMARA23",
+      "PRF18"
+    ],
+    "offlineBytes": 2997530,
+    "offlineSha256": "d5eefe27b915c9f93248c0bef934037fd8d53a8a43d2af8649f52d0a6d6e11e0"
+  },
+  "tests": {
+    "node": "24.24.0",
+    "testCount": 134,
+    "failed": 0,
+    "skipped": 0,
+    "build": "pass",
+    "coverageCheck": "pass",
+    "chromium": [
+      "offline",
+      "servidor"
+    ],
+    "suites": [
+      "navegacao",
+      "acessibilidade",
+      "aprofundamento",
+      "autonomia"
+    ],
+    "axe": {
+      "version": "4.14.1",
+      "states": 45,
+      "violations": 0
+    },
+    "restored": [
+      "0.3.0",
+      "0.4.0",
+      "0.5.0"
+    ],
+    "syntheticHistory": {
+      "attempts": 359,
+      "items": 10770,
+      "bytes": 1225803,
+      "replayVerified": true
+    }
+  },
+  "technicalEvidence": "docs/EXECUCAO.md",
+  "gateEvidence": "docs/ROADMAP_EXECUTAVEL.md",
+  "gates": {
+    "G01": "inventory_preserved",
+    "G02": "partial",
+    "G03": "partial",
+    "G04": "partial",
+    "G05": "pilot",
+    "G06": "pending_independent_review",
+    "G07": "partial",
+    "G08": "partial",
+    "G09": "pilot",
+    "G10": "pending_human_review",
+    "G11": "tested_local",
+    "G12": "tested_local",
+    "E01": "tested_local",
+    "E02": "tested_local",
+    "E03": "tested_local",
+    "E04": "pilot",
+    "E05": "partial",
+    "E06": "pilot",
+    "E07": "partial",
+    "E08": "pilot",
+    "E09": "pilot",
+    "E10": "partial",
+    "E11": "pending_human_review",
+    "E12": "tested_local"
+  },
+  "editorialReview": "pending",
+  "humanAccessibilityReview": "pending",
+  "empiricalCalibration": "pending",
+  "latestPilot": "AP5-008",
+  "nextIndependent": [
+    "AP5-009",
+    "AP5-010",
+    "AP5-011",
+    "AP5-012",
+    "AP5-013",
+    "AP5-014"
+  ],
+  "deployment": "none"
+}

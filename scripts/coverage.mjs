@@ -2,14 +2,18 @@
 import assert from 'node:assert/strict'
 import {existsSync, readFileSync, writeFileSync} from 'node:fs'
 import {blueprints} from '../src/blueprints.js'
-import {depthData,depthItems} from '../src/depthData.js'
+import {depthData,depthItems,documentaryBank} from '../src/depthData.js'
+import {memoryDeck} from '../src/memory.js'
+import {formModules,passageForm,auditForms} from '../src/forms.js'
+import {corpus} from '../src/corpus.js'
+import {additionalCorpus} from '../src/additional.js'
 import {courseData} from '../src/courseData.js'
 import {materialize} from '../src/expansion.js'
 import {catalog} from '../src/catalog.js'
 import {portuguese} from '../src/portuguese.js'
 import {math} from '../src/math.js'
 import {writing, writingLessons} from '../src/writing.js'
-import {levels, formats, makeItem} from '../src/engine.js'
+import {levels, formats, makeItem, plans} from '../src/engine.js'
 
 const at = path => new URL('../' + path, import.meta.url)
 const read = path => readFileSync(at(path), 'utf8')
@@ -138,18 +142,29 @@ if(old){
 const fileNames=Object.fromEntries(Object.entries(courseData).map(([id,row])=>[id,row.source]))
 const lessonLink=m=>m.name==='expanded'?`[${fileNames[m.id]}](../content/${fileNames[m.id]})`:`[${m.name}.js](../src/${m.name}.js)`
 const csvField=x=>'"'+String(x).replaceAll('"','""')+'"'
-const byTopic=id=>depthItems.filter(q=>q.topicId===id)
+const mockBank=[...depthItems,...documentaryBank]
+const deck=[...memoryDeck(depthData).values()]
+const recortes=[...corpus,...additionalCorpus]
+const reserve=levels.map((_,i)=>Math.max(...Object.values(plans).map(a=>a[i]||0)))
+const formCounts=new Map(formModules.map(id=>{
+ const first=passageForm(id,[],reserve)
+ const second=passageForm(id,[{module:id,mode:'exam',formCode:first.code}],reserve)
+ return [id,auditForms([...first.rows,...second.rows]).items]
+}))
+const formTotal=sum([...formCounts.values()],x=>x)
+const byTopic=id=>mockBank.filter(q=>q.topicId===id)
 const depthExamples=sum(Object.values(depthData),t=>t.examples.length)
-const byLevel=levels.map((name,i)=>[i+1,name,depthItems.filter(q=>q.level===i+1).length])
+const byLevel=levels.map((name,i)=>[i+1,name,mockBank.filter(q=>q.level===i+1).length])
 assert.deepEqual(Object.keys(depthData),topics.map(t=>t.id))
 assert.ok(topics.every(t=>byTopic(t.id).length&&depthData[t.id].examples.length===2))
 const csv=[
- ['modulo','assunto','registros_curriculares','arquivo','partes','exemplos','atividade','casos_exclusivos','origem_caso','estado','revisao_independente','mapa_integral','objetivos_foco','exemplos_adicionais','itens_simulado','arquivos_aprofundamento'],
+ ['modulo','assunto','registros_curriculares','arquivo','partes','exemplos','atividade','casos_exclusivos','origem_caso','estado','revisao_independente','mapa_integral','objetivos_foco','exemplos_adicionais','itens_simulado','arquivos_aprofundamento','cartoes','reserva_exclusiva_05','formas_independentes_05','modos_de_estudo'],
  ...records.map(m=>[m.id,m.title,m.topics.map(t=>t.id).join(' '),fileNames[m.id]||m.name+'.js',
    m.sections,m.examples,m.kind,Number(!!courseData[m.id]?.transfer),courseData[m.id]?.caseSource||'',
    m.hasLesson?'pilot_available':'catalogued','blocked_review','pendente',
    m.topics.length,sum(m.topics,t=>depthData[t.id].examples.length),sum(m.topics,t=>byTopic(t.id).length),
-   [...new Set(m.topics.map(t=>depthData[t.id].source))].join(' ')])
+   [...new Set(m.topics.map(t=>depthData[t.id].source))].join(' '),
+   deck.filter(c=>c.topic.startsWith(m.id+'.')).length,formCounts.get(m.id)||0,formCounts.has(m.id)?2:0,'guiado livre edital'])
 ].map(row=>row.map(csvField).join(',')).join('\n')+'\n'
 const csvPath=at('docs/COBERTURA.csv')
 if(checkOnly)assert.ok(existsSync(csvPath)&&readFileSync(csvPath,'utf8')===csv,'Inventário CSV desatualizado.')
@@ -163,7 +178,7 @@ const topicCsv=[
 ].map(row=>row.map(csvField).join(',')).join('\n')+'\n'
 const boardDoc=[
  '# Referências dos simulados por banca','',
- 'Um recorte documental por perfil. O link permite conferir a regra de apresentação. Outros certames da mesma organizadora podem variar. Os casos da plataforma são autorais. A duração, o peso por disciplina e a nota de corte do concurso real não são reproduzidos.','',
+ 'Para o treino por organizadora, há uma referência de formato por perfil. Veja também os [recortes de editais e provas](EDITAIS_E_PROVAS.md). O link permite conferir a regra de apresentação. Outros certames da mesma organizadora podem variar. Os casos da plataforma são autorais. A duração, o peso por disciplina e a nota de corte do concurso real não são reproduzidos.','',
  'A pontuação local vale +1 por acerto e zero em branco. Os perfis de julgamento descontam um ponto por erro. Nos demais cada erro vale zero. A orientação de nível usa blocos individuais de dez casos elegíveis. Consulte [a metodologia](REVISAO.md).','',
  join(['ID','Perfil','Documento de referência','Formato','Pontuação por erro']),
  '| --- | --- | --- | --- | ---: |',
@@ -178,7 +193,9 @@ const newCount=Object.keys(courseData).length
 const exclusive=Object.values(courseData).filter(row=>row.transfer).length
 write('# Cobertura editorial do Aprova Concursos','',
   `A versão local reúne **${nl} módulos com aula** entre ${n} módulos do catálogo. Há ${ne} exemplos resolvidos nas aulas, ${no} módulos com atividade objetiva e ${nw} com proposta discursiva. Restam **${nc} módulos somente com ementa**.`,'',
-  `Há **${Object.keys(depthData).length} aprofundamentos** com **${depthExamples} exemplos adicionais**. O total com as seções principais é **${ne+depthExamples} exemplos**. Os ${depthItems.length} itens do simulado têm enunciados próprios. Mudar a ordem ou o formato em uma das [${blueprints.length} bancas](BANCAS.md) não aumenta a contagem. Consulte [o mapa por subtópico](SUBTOPICOS.csv) e [os critérios de revisão](REVISAO.md).`,'',
+  `Há **${Object.keys(depthData).length} aprofundamentos** com **${depthExamples} exemplos adicionais**. O total com as seções principais é **${ne+depthExamples} exemplos**. Os ${mockBank.length} itens do simulado têm enunciados próprios. Mudar a ordem ou o formato em uma das [${blueprints.length} bancas](BANCAS.md) não aumenta a contagem. Consulte [o mapa por subtópico](SUBTOPICOS.csv) e [os critérios de revisão](REVISAO.md).`,'',
+  `Os ${deck.length} cartões incluem ${Object.keys(depthData).length} exemplos reaproveitados. O banco de simulado mantém ${depthItems.length} itens e acrescenta ${documentaryBank.length} questões documentais. Os ${formTotal} itens exclusivos de [passagem](ASSESSMENT_SPEC.md) em ${formModules.join(' e ')} ficam fora do simulado. Cada um desses módulos tem duas formas, montadas conforme a escolaridade. Os demais seguem no piloto anterior.`,'',
+  `Há ${recortes.length} recortes de concursos com ${sum(recortes,d=>d.documents.length)} referências e ${sum(recortes,d=>d.requirements.length)} exigências catalogadas. Destes, ${corpus.length} têm banco documental de treino. Os recortes representam partes dos programas e aguardam revisão externa.`,'',
   '## Distribuição editorial do simulado','',
   join(['Nível','Demanda planejada','Itens']), '| --- | --- | ---: |',
   ...byLevel.map(([i,name,n])=>join(['L'+i,name,n])),'',
@@ -186,10 +203,10 @@ write('# Cobertura editorial do Aprova Concursos','',
   `O incremento inclui ${newCount} aulas em estado de piloto com ${exclusive} casos reservados à prova. O [CSV por módulo](COBERTURA.csv) indica os arquivos de autoria e os registros curriculares associados ao módulo. O [registro de execução](EXECUCAO.md) explicita as pendências. As recombinações dos casos não contam como novas questões editoriais independentes.`,'',
   '## Como usar o inventário','',
   '- **Aula** exige objetivo e pelo menos uma seção com título e explicação. A coluna de exemplos conta seções que contêm um problema e sua solução. O texto-modelo da oficina fica fora dessa contagem.',
-  `- **Objetiva** indica que o gerador produziu dois itens por nível em ${levels.length} níveis e o motor aceitou a estrutura das alternativas no formato de cinco opções. Treino e prova usam o mesmo gerador. A amostra não certifica o gabarito ou a dificuldade.`,
+  `- **Objetiva** indica que o gerador produziu dois itens por nível em ${levels.length} níveis e o motor aceitou a estrutura das alternativas no formato de cinco opções. As formas de passagem reservadas são contadas à parte. A amostra não certifica o gabarito ou a dificuldade.`,
   '- **Discursiva** indica uma proposta vinculada à aula, com enunciado e rubrica. A correção automática é estimativa e requer revisão de conteúdo.',
   '- **Ementa** identifica módulos sem aula no registro da interface. O traço na atividade indica ausência de atividade disponível. Os números de subtópicos vêm do catálogo, inclusive quando há somente ementa.',
-  '- A disponibilidade se refere ao código-fonte local. O acesso de cada estudante depende da progressão na disciplina. Este inventário não consulta dados de estudo, resultados individuais ou editais externos.','',
+  '- A disponibilidade se refere ao código-fonte local. A trilha guiada aplica a sequência. O estudo livre e o foco no edital permitem acesso direto. Este inventário não consulta dados de estudo, resultados individuais ou editais externos.','',
   '## Resumo por eixo','',
   join(['Eixo','Módulos','Subtópicos','Com aula','Exemplos','Objetiva','Discursiva','Só ementa']),
   '| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |')
@@ -246,6 +263,6 @@ for(const a of axes) {
 const out=report.join('\n')
 if(checkOnly) assert.ok(out===old,'O inventário mudou. Execute node scripts/coverage.mjs e confira as diferenças.')
 else if (old!==out) writeFileSync(output,out,'utf8')
-console.log(`${n} módulos, ${nt} subtópicos, ${nl} aulas, ${ne} exemplos principais e ${depthExamples} adicionais, ${depthItems.length} questões de simulado, ${no} geradores objetivos, ${nw} propostas e ${nc} ementas sem aula.`)
+console.log(`${n} módulos, ${nt} subtópicos, ${nl} aulas, ${ne} exemplos principais e ${depthExamples} adicionais, ${mockBank.length} questões de simulado, ${no} geradores objetivos, ${nw} propostas e ${nc} ementas sem aula.`)
 if(failures.length || notes.length) console.warn([...notes, ...failures].join('\n'))
 if(failures.length) process.exitCode=1

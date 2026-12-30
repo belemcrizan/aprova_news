@@ -1,5 +1,56 @@
-# Registro de execução · Aprova Concursos 0.4.0
+# Registro de execução · Aprova Concursos 0.5.0
 
+## Estudo por objetivo e domínio · 29 de dezembro de 2026
+
+A base revisada é [c15e062](https://github.com/belemcrizan/aprova_news/commit/c15e0628c1a2b24fa76389485353b344133255cd), após a integração da PR #3. A implementação e as suítes desta versão estão em [045ad85](https://github.com/belemcrizan/aprova_news/commit/045ad856bca66b0ec8a513db0be7272e162765b2). O registro e as orientações de uso seguem em um commit documental. A publicação da PR é separada da decisão de integrar ou hospedar.
+
+| Indicador | 0.4.0 | 0.5.0 |
+| --- | ---: | ---: |
+| Módulos com aula | 364 | 364 |
+| Atividades objetivas e oficinas | 359 e 5 | 359 e 5 |
+| Aprofundamentos e exemplos totais | 594 e 2.999 | 594 e 2.999 |
+| Itens do banco de simulados | 690 | 770 |
+| Famílias do banco de simulados | 594 | 594 |
+| Itens das novas reservas A e B | 0 | 168 |
+| Cartões de revisão no novo acervo | 0 | 618 |
+| Testes Node executados e aprovados | 101 | 134 |
+| Estados auditados com axe-core | 35 | 45 |
+| HTML autônomo em bytes | 2.676.877 | 2.997.530 |
+
+### Escopo e riscos
+
+O registro dos módulos e os geradores antigos permanecem. Acesso direto, prova elegível e melhor nota passaram a ser tratados separadamente. Em Estudo livre e Foco no edital, a aprovação de um assunto avançado não aprova os fundamentos pulados. A escolha de matriz e a origem da sessão ficam preservadas na retomada.
+
+Os registros de [editais](EDITAIS_E_PROVAS.md) cobrem 70 exigências agrupadas em dez recortes, com 46 referências, cinco organizadoras e 94 subtópicos distintos. Quatro possuem 20 exercícios dedicados cada. A revisão de fontes registra limitações específicas para UFPR e UFERSA. Os 32 perfis de formato continuam disponíveis. Os [cartões](FLASHCARDS.md) incluem 594 exemplos e 24 casos adicionais. As [formas de passagem](ASSESSMENT_SPEC.md) estão limitadas a D01.M04 e D08.M07. Depois das duas formas concluídas, as tentativas usam o banco clássico.
+
+### Verificação executada
+
+- Node.js 24.24.0. `npm test` terminou com 134 aprovados, zero falhas e zero ignorados. `npm run coverage`, `node scripts/coverage.mjs --check` e `npm run build` concluídos. SHA-256 do HTML `d5eefe27b915c9f93248c0bef934037fd8d53a8a43d2af8649f52d0a6d6e11e0`.
+- Chromium e Playwright. `navegacao.py`, `acessibilidade.py`, `aprofundamento.py` e `autonomia.py` passaram no HTML e no servidor local. Os percursos incluem retomada, teclado, contraste, tela de 320 px e ampliação interna de 200%. Em Proporcionalidade, 23/30 ficaram no histórico sem nota e 24/30 concederam aprovação. Ao retornar à sequência, os fundamentos omitidos continuaram pendentes.
+- `axe.py` com axe-core 4.14.1 no HTML. Nenhuma violação reportada nos 45 estados testados. A revisão humana de leitura, cognição e tecnologia assistiva continua pendente.
+- `compatibilidade.py` passou com cópias sintéticas construídas a partir de 0.3.0 e 0.4.0. A restauração da versão atual incluiu dez planos documentais, um plano manual revisado, sessão de simulado, cartões e provas anteriores. O teste também recusou uma URL insegura sem aplicar o backup.
+- `npm run rehearsal` gerou, serializou e recuperou 359 provas de nível superior, totalizando 10.770 itens. A cópia ocupou 1.225.803 bytes UTF-8. A execução medida levou 27 ms para serializar e 541 ms para interpretar, reconstituir e comparar. O resultado é de uma execução em memória com dados sintéticos, sem simular anos de anotações, cota de navegador ou concorrência.
+- Corrigidos durante a revisão o acesso a correções durante a prova, o retorno à recuperação após prova direta, a busca fora do escopo do plano, o evento de mudança de organizadora no editor e a troca de seleção documental para geral. O teste de compatibilidade agora exige que a correção permaneça reservada até a entrega e confirma seu acesso depois.
+
+### Medição local de interface
+
+Medianas de cinco execuções após aquecimento no mesmo ambiente, em páginas novas de 1.280 × 850. O início considera o fim de DOMContentLoaded ao abrir D08.M01. A mudança de parte e a busca incluem a leitura síncrona da largura após a ação. O termo procurado foi “crase”. Variações de máquina e cache afetam os resultados.
+
+| Ação em ms | Offline 0.4 | Offline 0.5 | Servidor 0.4 | Servidor 0.5 |
+| --- | ---: | ---: | ---: | ---: |
+| Carregamento inicial | 219,9 | 236,8 | 133,7 | 151,6 |
+| Próxima parte | 8,5 | 9,4 | 8,1 | 8,9 |
+| Busca no catálogo | 3,2 | 2,2 | 3,0 | 2,3 |
+
+O HTML cresceu em 320.653 bytes. A leitura aproximada do heap JS no Chromium passou de 10,0 para 11,2 MB. A pesquisa reutiliza um índice textual e calcula os filtros e permissões de cada sessão separadamente. O carregamento e a navegação entre partes ficaram mais lentos nesta amostra. Verificar dispositivos modestos no próximo ciclo.
+
+### Continuidade
+
+As evidências e pendências de G01 a G12 e E01 a E12 estão no [roteiro](ROADMAP_EXECUTAVEL.md) e no [registro estruturado](../reports/progress.json). O próximo lote deve ampliar autoria de cartões, aferir as formas de prova com revisão independente e fechar a matriz de um dos quatro concursos com treino dedicado. Consulte [operações](OPERATIONS.md), [privacidade](SECURITY_PRIVACY.md) e [migração e recuo](DATA_MIGRATION.md). Nenhuma homologação humana, integração em main ou publicação em produção foi realizada neste registro.
+
+---
+
+## Histórico da versão 0.4.0
 ## Aprofundamento e simulados · 29 de dezembro de 2026
 
 A base remota é [8e58ef3](https://github.com/belemcrizan/aprova_news/commit/8e58ef3d0c6224cdc41e481d122993c813790473), com a PR anterior integrada. A implementação testada está em [0bcdbd1](https://github.com/belemcrizan/aprova_news/commit/0bcdbd10d7fdb8a70568a5041cac3fedd01bc371). O registro de execução e o roteiro de compatibilidade acompanham o código em um commit complementar. A revisão e a integração da nova PR são etapas distintas da validação local.

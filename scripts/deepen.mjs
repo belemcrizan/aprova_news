@@ -1,5 +1,6 @@
 import {strict as assert} from 'node:assert'
 import {readFileSync, readdirSync, writeFileSync} from 'node:fs'
+import {documentaryItems} from '../src/corpus.js'
 import {blueprints} from '../src/blueprints.js'
 
 const norm=s=>s.normalize('NFC').toLowerCase().replace(/\s+/g,' ').trim()
@@ -41,8 +42,13 @@ export function deepen(catalog,base){
  assert.deepEqual(blueprints.map(b=>b.name),catalog.boards.map(b=>b.name))
  assert.equal(new Set(blueprints.map(b=>b.id)).size,32)
  for(const b of blueprints)assert([2,4,5].includes(b.choices)&&b.penalty===Number(b.choices===2)&&b.reference&&new URL(b.url).protocol==='https:')
+ const documentary=documentaryItems(readFileSync('content/trilhas/documental.banco','utf8'))
+ for(const q of documentary){
+   assert(topics.has(q.topicId)&&!bank.has(q.id)&&!prompts.has(norm(q.prompt))&&!examples.has(norm(q.prompt)),q.id+' vínculo inválido ou repetido')
+   prompts.add(norm(q.prompt))
+ }
  const items=[...bank.values()].sort((a,b)=>a.id.localeCompare(b.id))
  assert.equal(new Set(items.map(q=>q.level)).size,7)
- writeFileSync('src/depthData.js','// Gerado a partir de content/trilhas/.\nexport const depthData = '+JSON.stringify(Object.fromEntries(ids.map(id=>[id,topics.get(id)])))+'\nexport const depthItems = '+JSON.stringify(items)+'\n')
- console.log(topics.size,'aprofundamentos,',2*topics.size,'exemplos e',items.length,'questões autorais de simulado')
+ writeFileSync('src/depthData.js','// Gerado a partir de content/trilhas/.\nexport const depthData = '+JSON.stringify(Object.fromEntries(ids.map(id=>[id,topics.get(id)])))+'\nexport const depthItems = '+JSON.stringify(items)+'\nexport const documentaryBank = '+JSON.stringify(documentary)+'\n')
+ console.log(topics.size,'aprofundamentos,',2*topics.size,'exemplos e',items.length+documentary.length,'questões autorais de simulado')
 }

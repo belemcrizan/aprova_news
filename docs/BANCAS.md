@@ -1,6 +1,6 @@
 # Referências dos simulados por banca
 
-Um recorte documental por perfil. O link permite conferir a regra de apresentação. Outros certames da mesma organizadora podem variar. Os casos da plataforma são autorais. A duração, o peso por disciplina e a nota de corte do concurso real não são reproduzidos.
+Para o treino por organizadora, há uma referência de formato por perfil. Veja também os [recortes de editais e provas](EDITAIS_E_PROVAS.md). O link permite conferir a regra de apresentação. Outros certames da mesma organizadora podem variar. Os casos da plataforma são autorais. A duração, o peso por disciplina e a nota de corte do concurso real não são reproduzidos.
 
 A pontuação local vale +1 por acerto e zero em branco. Os perfis de julgamento descontam um ponto por erro. Nos demais cada erro vale zero. A orientação de nível usa blocos individuais de dez casos elegíveis. Consulte [a metodologia](REVISAO.md).
 

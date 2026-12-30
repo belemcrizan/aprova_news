@@ -178,3 +178,29 @@ header .actions{justify-content:flex-end}
  .depthList .row>svg{display:none}
  #depthListen .option{gap:.5rem;padding:.7rem}
 }
+
+/* A navegação, a leitura e a comprovação de domínio têm controles distintos. */
+.modeBar,.planNext{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;padding:1rem 1.2rem;background:var(--base);border:1px solid var(--border);border-radius:var(--curve);margin:0 0 1.2rem}
+.modeBar label{min-width:0;flex:0 1 13rem}
+.modeBar .grow{flex:1 1 14rem;min-width:0}
+.modeBar small{margin-top:.3rem}
+.modeBar select,.planForm :is(select,textarea,input:not([type=checkbox])),.memory :is(textarea,select,input:not([type=checkbox])){width:100%;min-width:0;max-width:100%}
+.memory,.memory :is(p,summary),.planForm,.docInfo,.planBlock,.planNext .inline,.planForm label{min-width:0;overflow-wrap:anywhere}
+.memory .actions,.planForm .actions,.planBlock .actions,.module .actions,.lessonTools,.prose .actions{flex-wrap:wrap}
+.planBlock,.docInfo{margin:1rem 0}
+.planTask{padding:1.1rem 0;border-top:1px solid var(--border)}
+.planTask h3{line-height:1.5}
+.planTask .actions,.planForm .actions{margin-top:.6rem}
+#focusPicks:empty{display:none}
+#focusError:not(:empty){padding:.8rem;border:2px solid var(--warn);border-radius:12px}
+.planBlock .inline,.docInfo .inline,.planNext .inline,.module .inline{text-align:left;white-space:normal}
+.docInfo summary,.planForm summary,.planBlock summary{cursor:pointer;padding:.5rem 0}
+.planForm details>label{margin-top:1rem}
+.planForm :is(details,fieldset,.two){min-width:0;max-width:100%}
+#diagnosticFeedback:not(:empty){padding:1rem;background:var(--soft);border-radius:12px}
+@media(max-width:650px){
+ .modeBar{align-items:stretch;flex-direction:column;gap:.65rem}
+ .modeBar label,.modeBar .grow{flex:auto}
+ .planForm .two{grid-template-columns:1fr}
+ .planBlock .docInfo{padding:.6rem}
+}

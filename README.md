@@ -16,6 +16,18 @@ Para produzir uma cópia autônoma, use `npm run build` e abra `Aprova_Concursos
 
 > **Primeiro acesso.** No painel, abra **Por onde começo?** para uma orientação curta. Use **Ajustar leitura** para escolher o tamanho do texto, o espaçamento, a fonte alternativa, a velocidade da voz, o modo foco, o contraste, o tema ou a exibição da aula inteira. Nenhuma escolha exige informar diagnóstico.
 
+## Novidades da versão 0.5.0
+
+Escolha o **Modo de estudo** no início. Em **Trilha guiada**, siga os pré-requisitos. Em **Estudo livre**, abra qualquer aula ou vá direto à prova. Em **Foco no edital**, monte uma seleção própria ou use um dos dez recortes documentados. Trocar o modo preserva as provas em andamento. Uma aprovação vale para o módulo avaliado na matriz correspondente. Os assuntos pulados seguem pendentes.
+
+Para experimentar, abra **Matemática → Proporcionalidade** em estudo livre. Leia os dois exemplos de porcentagem, faça o diagnóstico opcional ou inicie a prova direta. Em um perfil de nível médio, 23/30 ficam no histórico como tentativa. Com 24/30 válidos, o módulo recebe a nota de domínio. Confira o resultado em **Minha evolução**.
+
+- [Modos, editais e plano de hoje](docs/MODOS_DE_ESTUDO.md) · prioridades e duração das sessões.
+- [Notas e aprovação](docs/DOMINIO_E_NOTAS.md) · matrizes, correção e pendências.
+- [Cartões](docs/FLASHCARDS.md) · revisão com 618 cartões iniciais, criação pessoal e importação.
+- [Concursos documentados](docs/EDITAIS_E_PROVAS.md) e [simulados](docs/SIMULADOS.md) · dez recortes de estudo, quatro deles com questões dedicadas.
+- [Provas reservadas](docs/ASSESSMENT_SPEC.md) · duas formas por módulo para Acentuação e Proporcionalidade.
+
 ## Aprender no seu ritmo
 
 1. Em **Meu objetivo**, escolha a escolaridade do cargo e o formato das questões. O nome é opcional. Banca, esfera e instituição registram seu objetivo. Consulte o edital para conferir regras e pesos.
@@ -60,11 +72,11 @@ O corretor local usa padrões de texto. Ele pode falhar diante de paráfrases, a
 
 ## Cobertura atual
 
-O [inventário por módulo](docs/COBERTURA.md) acompanha a [matriz curricular](data/MASTER_CURRICULUM_CONCURSOS_BRASIL.md). A versão 0.4.0 permite estudar **364 de 364 módulos**, em 60 disciplinas. São 359 módulos com prova objetiva e cinco oficinas discursivas. Há 1.811 exemplos resolvidos nas partes principais e mais 1.188 nos [594 aprofundamentos](docs/SUBTOPICOS.csv), totalizando 2.999. O banco específico de simulados reúne 690 questões autorais e 594 famílias agrupadas por registro curricular. O total não inclui mudanças de ordem, formato ou banca.
+O [inventário por módulo](docs/COBERTURA.md) acompanha a [matriz curricular](data/MASTER_CURRICULUM_CONCURSOS_BRASIL.md). A versão 0.5.0 permite estudar **364 de 364 módulos**, em 60 disciplinas. São 359 módulos com prova objetiva e cinco oficinas discursivas. Há 1.811 exemplos resolvidos nas partes principais e mais 1.188 nos [594 aprofundamentos](docs/SUBTOPICOS.csv), totalizando 2.999. O banco específico de simulados reúne 770 questões autorais e 594 famílias agrupadas por registro curricular. O total não inclui mudanças de ordem, formato ou banca.
 
 Cada uma das 350 aulas da expansão anterior tem cinco partes com explicação, caso, resolução e análise de erro típico. O aquecimento com três alternativas não vale nota. Em **Questões**, escolha uma das 59 matérias objetivas. Para praticar a escrita, use a oficina.
 
-**Como interpretar as provas novas**. Um caso autoral de aplicação por módulo é reservado à prova. Os demais itens combinam as cinco situações, regras e erros estudados. As formas alternam os enunciados em relação à tentativa imediatamente anterior. A mesma situação pode retornar com outra pergunta. O resultado orienta o estudo individual. Faltam revisão editorial independente, validação empírica de dificuldade e novas formas independentes para as avaliações de passagem. Veja [o estado por módulo](docs/COBERTURA.csv) e [o guia de autoria](content/README.md).
+**Como interpretar o banco clássico das 350 aulas.** Um caso autoral de aplicação por módulo é reservado à prova. Os demais itens combinam as cinco situações, regras e erros estudados. As formas alternam os enunciados em relação à tentativa imediatamente anterior. A mesma situação pode retornar com outra pergunta. O resultado orienta o estudo individual. Faltam revisão editorial independente, validação empírica de dificuldade e formas independentes para os outros 357 módulos objetivos. Veja [o estado por módulo](docs/COBERTURA.csv) e [o guia de autoria](content/README.md).
 
 O catálogo original preserva 28 referências. Os 32 perfis de organizadoras e comissões ganharam um exemplo documental de formato por perfil. A aplicação não reproduz automaticamente todos os editais. A equivalência editorial de cada questão às provas reais exige curadoria. O uso pedagógico individual não oferece certificação oficial. Os gabaritos ficam no próprio aplicativo offline.
 
@@ -82,6 +94,7 @@ Se a gravação for suspensa, exporte as alterações antes de fechar a aba. Se 
 npm test
 npm run build
 node scripts/coverage.mjs --check
+npm run rehearsal
 ```
 
 Para atualizar o inventário depois de mudar as aulas, use `npm run coverage`. Edite as fontes. O catálogo compilado e o HTML serão substituídos ao gerar a próxima versão.
@@ -90,15 +103,22 @@ Para os testes adicionais de interface, use Python com Playwright e Chromium. O 
 
 ```sh
 python tests/navegacao.py
-python tests/acessibilidade.py\npython tests/aprofundamento.py
+python tests/acessibilidade.py
+python tests/aprofundamento.py
+python tests/autonomia.py
 ```
 
 Para repetir a auditoria complementar, indique em `AXE_PATH` o caminho de uma cópia local confiável do arquivo `axe.min.js` do axe-core 4.14.1. Em seguida execute `python tests/axe.py`. A biblioteca de testes não integra o HTML do estudante.
+
+Repita os quatro roteiros com o argumento `servidor` e `npm start` em outra sessão. Os detalhes de restauração e conferência estão em [operações](docs/OPERATIONS.md) e [migração de dados](docs/DATA_MIGRATION.md).
 
 Consulte [o registro da versão](docs/EXECUCAO.md) e [o roteiro de acessibilidade](docs/ACESSIBILIDADE.md) antes de ampliar as atividades. Mantenha a versão do gerador, o vínculo às fontes e os IDs das tentativas antigas. Teste a leitura dos backups ao modificar o esquema.
 
 | Área do projeto | Responsabilidade |
 | --- | --- |
+| `src/plan.js` e `src/focus.js` | Foco, mapeamento e planejamento local |
+| `src/corpus.js` e `src/additional.js` | Fontes, provas e limites por cargo |
+| `src/forms.js` e `src/memory.js` | Provas de passagem adicionais e cartões |
 | `src/app.js` e folhas de estilo | Fluxo de estudo, telas e preferências |
 | `src/support.js` e `src/guides.js` | Leitura, soletração, orientação inicial e aquecimento |
 | `src/numbers.js` | Quadro de valor posicional e reta numérica |
