@@ -226,11 +226,11 @@ export const studyMode=state=>typeof state.studyMode==='string'&&Object.hasOwn(s
 export function studyOrigin(state){
  const mode=studyMode(state)
  const focus=mode==='edital'?state.focuses?.findLast(f=>f.id===state.activeFocus):null
- return {edition:'0.6.0',mode,focusId:focus?.id??null,revision:focus?.revision??null}
+ return {edition:'0.7.0',mode,focusId:focus?.id??null,revision:focus?.revision??null}
 }
 export function originMode(origin){
  if(origin===undefined)return 'guided'
- if(!['0.5.0','0.6.0'].includes(origin?.edition)||typeof origin.mode!=='string'||!Object.hasOwn(studyModes,origin.mode)||
+ if(!['0.5.0','0.6.0','0.7.0'].includes(origin?.edition)||typeof origin.mode!=='string'||!Object.hasOwn(studyModes,origin.mode)||
    !(origin.focusId===null&&origin.revision===null||origin.mode==='edital'&&typeof origin.focusId==='string'&&/^[a-z0-9-]{8,80}$/i.test(origin.focusId)&&Number.isSafeInteger(origin.revision)&&origin.revision>0))
    throw Error('Origem da tentativa inválida.')
  return origin.mode
@@ -294,7 +294,8 @@ function buildSession(state,contents,id,mode,level,skill,seed,legacy,origin,repl
  const size=mode==='exam'?plans[school]:Array.from({length:level},(_,i)=>i===level-1?5:0)
  if(!size||!formats.includes(format))throw Error('Perfil inválido.')
  const lesson=contents[id],items=[],seen=new Set()
- const group=lesson.priorMake&&replay&&origin?.edition!=='0.6.0'?{...lesson,make:lesson.priorMake}:lesson
+ const current=origin?.edition==='0.7.0'
+ const group=lesson.priorMake&&replay&&!current&&origin?.edition!=='0.6.0'?{...lesson,make:lesson.priorMake}:lesson
  const isPilot=!legacy&&id===pilot
  const bank=mode==='exam'?'exam':skill?'recovery':'practice'
  const layout=isPilot?(mode==='exam'?structures[size.length]:{[level-1]:practiceStructures(group,level,skill,seed)}):null
@@ -304,12 +305,12 @@ function buildSession(state,contents,id,mode,level,skill,seed,legacy,origin,repl
  // Tentativas antigas sempre voltam ao gerador original, mesmo após novos bancos.
  if(replay&&mode==='exam'&&group.passageForm){
    const ap6=['AP6-A','AP6-B'].includes(replay.formCode)
-   if((ap6&&origin?.edition!=='0.6.0')||(origin?.edition==='0.6.0'&&replay.formCode===undefined)){
+   if((ap6&&!current&&origin?.edition!=='0.6.0')||((current||origin?.edition==='0.6.0')&&replay.formCode===undefined)){
      throw Error('Código da prova incompatível com a versão de origem.')
    }
  }
  const useForms=mode==='exam'&&group.passageForm&&(!replay||replay.formCode!==undefined)
- const form=useForms?group.passageForm(id,state.history,size):null
+ const form=!useForms?null:current&&group.currentForm?group.currentForm(state.history,size):group.passageForm(id,state.history,size)
  const formCode=useForms?(form?.code||'classic'):undefined
  if(replay&&replay.formCode!==formCode)throw Error('Versão da forma incompatível com o histórico.')
  if(form){
@@ -318,6 +319,13 @@ function buildSession(state,contents,id,mode,level,skill,seed,legacy,origin,repl
      const item=makeItem(raw,format,((seed+index*911)*7919)>>>0)
      const question={...item,id:sid+'-'+index,level:raw.level,module:id,index,seed,bank:'exam',
        family:raw.family,section:raw.section,objectiveId:raw.objectiveId,objective:raw.objective,itemId:raw.itemId}
+     if(current){
+       question.revision=raw.revision||1
+       const key=i=>raw.optionIds?.[i]||raw.itemId+'.R'+(i+1)
+       question.optionIds=question.proposal?[raw.itemId+'.true',raw.itemId+'.false']:question.options.map(v=>key(raw.options.indexOf(v)))
+       if(question.proposal)question.proposalId=key(raw.options.indexOf(question.proposal))
+       if(raw.stimulusIds)question.stimulusIds=raw.stimulusIds
+     }
      if(raw.reviewSections)question.review=question.options.map(o=>raw.reviewSections[raw.options.indexOf(question.proposal??o)])
      if(isPilot){
        Object.assign(question,pilotMetadata(raw.skill))
@@ -331,7 +339,8 @@ function buildSession(state,contents,id,mode,level,skill,seed,legacy,origin,repl
      const ix=group.expanded?j+5*retry:isPilot?layout[i][j]+4*retry:j+retry*n
      const v=group.expanded?seed:isPilot?(seed+items.length*127+Math.floor(retry/64)*431)%100000+1:(seed+Math.floor(retry/3)*431)%100000+1
      const special=group.transfer&&bank==='exam'&&i===2&&j===n-1&&retry===0
-     const raw=special?group.transfer:group.expanded?group.make(i+1,ix,v,bank,skill):group.make(i+1,ix,v)
+     const initial=special?group.transfer:group.expanded?group.make(i+1,ix,v,bank,skill):group.make(i+1,ix,v)
+     const raw=current&&group.currentTraining?group.currentTraining(initial):initial
      if(seen.has(raw.prompt)||exclude.has(raw.prompt))continue
      if(isPilot&&bankOf(raw.prompt)!==bank)continue
      const candidate={...makeItem(raw,format,((seed+items.length*911+retry)*7919)>>>0,legacy),id:sid+'-'+items.length,level:i+1,module:id,index:ix,seed:v}

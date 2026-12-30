@@ -1,7 +1,7 @@
 // Preferências funcionais, sem coletar diagnóstico nem depender de serviços remotos.
 export const sizes = [1, 1.12, 1.25, 1.4, 1.6, 1.8, 2]
 export const rates = [0.65, 0.8, 1, 1.15, 1.3]
-const flags = ['dark','focusMode','spacious','plainFont','contrast','wholeLesson','narrowReading','explicitMath']
+const flags = ['dark','focusMode','spacious','plainFont','contrast','wholeLesson','narrowReading','explicitMath','reduceMotion','readingGuide']
 const explanations={guided:'Guiado',visual:'Visual',direct:'Direto'}
 
 export function readingPreferences(source) {
@@ -18,9 +18,43 @@ export function applyReading(profile, node=document.documentElement) {
   node.classList.toggle('largeType',prefs.zoom>=1.4)
   node.style.setProperty('--zoom',prefs.zoom)
   node.dataset.explanation=prefs.explanation
+  if(node===globalThis.document?.documentElement)setupGuide(prefs.readingGuide)
 }
 
-export function readingForm(profile) {
+// A faixa acompanha apenas o trecho de leitura. Não captura toques, foco ou rolagem.
+let guideController
+function setupGuide(enabled){
+  if(!enabled){guideController?.abort();guideController=null;return}
+  if(guideController)return
+  guideController=new AbortController()
+  const {signal}=guideController
+  let last
+  const clear=()=>{
+    if(!last)return
+    last.classList.remove('guideLine')
+    last.style.removeProperty('--line-top')
+    last=null
+  }
+  function point(event){
+    const el=event.target.closest('main :is(.prose,.question,.studybox,.lesson) :is(p,li,dd,legend), main .option')
+    if(el!==last)clear()
+    if(!el)return
+    last=el
+    const style=getComputedStyle(el)
+    const height=parseFloat(style.lineHeight)||parseFloat(style.fontSize)*1.6
+    const top=parseFloat(style.paddingTop)
+    const pos=event.clientY-el.getBoundingClientRect().top-top
+    el.style.setProperty('--line-top',(top+Math.floor(Math.max(0,pos)/height)*height)+'px')
+    el.classList.add('guideLine')
+  }
+  signal.addEventListener('abort',clear)
+  document.addEventListener('pointermove',point,{signal,passive:true})
+  document.addEventListener('pointerdown',point,{signal,passive:true})
+  document.addEventListener('focusin',clear,{signal})
+  document.addEventListener('pointerleave',clear,{signal})
+}
+
+export function readingForm(profile,confirm=false) {
   const prefs=readingPreferences(profile)
   const select=(name,title,list,describe)=>`<label>${title}
     <select name="${name}">${list.map(n=>`<option value="${n}" ${prefs[name]===n?'selected':''}>${describe(n)}</option>`).join('')}</select>
@@ -29,7 +63,7 @@ export function readingForm(profile) {
     <input type="checkbox" name="${key}" ${prefs[key]?'checked':''}>
     <span>${title}<small>${help}</small></span></label>`
   return `<form id="settings">
-    <p>Escolha o que facilita seu estudo. Você pode mudar tudo a qualquer momento.</p>
+    ${confirm?'<p tabindex="-1" id="confirmDefaults">A prévia voltou ao padrão. Confirme para salvar os ajustes abaixo ou feche a janela para manter os anteriores. Seu progresso será preservado.</p>':'<p>Escolha o que facilita seu estudo. Você pode mudar tudo a qualquer momento.</p>'}
     <div class="two">
       ${select('zoom','Tamanho do texto',sizes,n=>Math.round(100*n)+'%')}
       ${select('rate','Ritmo da voz',rates,n=>n.toLocaleString('pt-BR')+'×'+(n===1?' · normal':''))}
@@ -45,12 +79,14 @@ export function readingForm(profile) {
       ${flag('spacious','Mais espaço para ler','Afasta letras, palavras e linhas.')}
       ${flag('plainFont','Letra alternativa','Usa Verdana ou Arial, conforme o dispositivo.')}
       ${flag('focusMode','Modo foco','Recolhe o menu lateral. Abra o botão Menu quando precisar.')}
+      ${flag('readingGuide','Marcador de linha','Mova o ponteiro ou toque sobre o texto da aula ou da questão. A faixa acompanha a linha.')}
+      ${flag('reduceMotion','Reduzir movimento','Desativa animações e transições. A preferência do dispositivo também é respeitada.')}
       ${flag('contrast','Alto contraste','Reforça os contornos e a diferença entre texto e fundo.')}
       ${flag('dark','Tema escuro','Usa um fundo escuro em todas as telas.')}
       ${flag('wholeLesson','Aula inteira','Mostra todas as partes juntas, em vez de uma por vez.')}
     </div>
     <div class="spread gap"><button type="button" data-do="resetReading" class="inline">Restaurar padrão</button>
-    <button class="btn">Aplicar ajustes</button></div>
+    <button class="btn">${confirm?'Confirmar ajustes':'Aplicar ajustes'}</button></div>
     <small>O botão Ouvir usa uma voz em português instalada no dispositivo. Sem essa voz, o texto continua disponível.</small>
   </form>`
 }

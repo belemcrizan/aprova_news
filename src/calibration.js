@@ -58,7 +58,7 @@ export function createCalibration(catalog,boards,items,plans,shuffle){
      bin.count++
      if(correct)bin.correct++
      if(s.answers[i]===null)bin.blanks++
-     if(s.focus||s.target!==target||Math.abs(q.level-target)>1)continue
+     if(s.selection?.kind==='diagnostic'||s.focus||s.target!==target||Math.abs(q.level-target)>1)continue
      n++;total++
      if(correct)hits++
      if(n===10){
@@ -70,7 +70,7 @@ export function createCalibration(catalog,boards,items,plans,shuffle){
    }
    return {initial,target,n,hits,total,previous,levels,up,down}
  }
- function inventory(rounds,{area,repeat,target,focus,topics,subject,exact,document},isOpen){
+ function inventory(rounds,{area,repeat,target,focus,topics,subject,exact,document,kind},isOpen){
    const seen=new Set(rounds.flatMap(s=>s.ids))
    const allowed=topics?new Set(topics):null
    const open=new Map()
@@ -78,7 +78,8 @@ export function createCalibration(catalog,boards,items,plans,shuffle){
      if(!open.has(q.module))open.set(q.module,isOpen(q.module))
      return open.get(q.module)&&(!focus||q.topicId===focus)&&scope(q,area)&&(repeat||!seen.has(q.id))&&
        (!allowed||allowed.has(q.topicId))&&(!subject||q.module.startsWith(subject+'.'))&&
-       (!exact||q.level===target)&&(!document||q.corpusId===document)
+       (!exact||q.level===target)&&(!document||q.corpusId===document)&&
+       (kind!=='diagnostic'||q.level<=3)
    })
    return {pool,eligible:new Set(pool.map(q=>q.family)).size,seen}
  }
@@ -87,6 +88,7 @@ export function createCalibration(catalog,boards,items,plans,shuffle){
    const {pool:available,seen}=inventory(rounds,params,isOpen)
    const pool=shuffle(available,seed)
    const families=new Set([...seen].map(id=>bank.get(id).family))
+   const originals=new Set(available.filter(q=>q.corpusId===params.document&&q.source!=='reforco.banco'&&!seen.has(q.id)).map(q=>q.family))
    const ids=[],used=new Set()
    // Intercalar núcleo, apoio e desafio. Dar preferência a famílias novas
    // dentro de cada faixa e reservar reprises para o fim.
@@ -98,7 +100,10 @@ export function createCalibration(catalog,boards,items,plans,shuffle){
      // Na prática dirigida automática, começar pelo item de base daquele
      // aprofundamento. O nível manual sempre assume a prioridade quando escolhido.
      const introductory=params.auto&&params.focus&&!params.exact&&q.id===params.focus+'.Q1'&&!seen.has(q.id)
-     const delta=introductory?-1:Number(seen.has(q.id))*100+Math.abs(q.level-center)*2+Number(families.has(q.family))
+     // No primeiro caderno documental preserve a sequência de famílias original.
+     // O reforço entra quando o respectivo caso já apareceu ou em outro modo.
+     const reserve=params.document&&q.source==='reforco.banco'&&originals.has(q.family)?20:0
+     const delta=introductory?-1:Number(seen.has(q.id))*100+reserve+Math.abs(q.level-center)*2+Number(families.has(q.family))
      if(delta<cost){best=q;cost=delta}
     }
     if(!best)break
@@ -124,10 +129,12 @@ export function createCalibration(catalog,boards,items,plans,shuffle){
     valid(int(s.started,1,8640000000000000)&&(s.finished===null?i===rounds.length-1:int(s.finished,s.started,8640000000000000)))
     valid(Array.isArray(s.ids)&&sizes.includes(s.ids.length)&&int(s.pos,0,s.ids.length-1)&&Array.isArray(s.answers)&&s.answers.length===s.ids.length)
     valid(typeof s.focus==='string'&&(!s.focus||s.ids.length===1&&bank.has(s.focus+'.Q1')))
+    if(s.clock!==undefined)valid(s.clock&&[5,10,15,30,60,120].includes(s.clock.minutes)&&int(s.clock.elapsed,0,Number.MAX_SAFE_INTEGER))
     if(s.marks!==undefined)valid(Array.isArray(s.marks)&&s.marks.length===s.ids.length&&s.marks.every(v=>typeof v==='boolean'))
     if(s.selection){
       const {kind,document,subject,exact}=s.selection
-      valid(['all','focus','mistakes','cumulative','document'].includes(kind)&&typeof exact==='boolean'&&typeof document==='string'&&typeof subject==='string')
+      valid(['all','focus','mistakes','cumulative','document','diagnostic'].includes(kind)&&typeof exact==='boolean'&&typeof document==='string'&&typeof subject==='string')
+      if(kind==='diagnostic')valid(s.ids.length===5&&s.target===2&&!exact&&!s.focus&&s.ids.every(id=>bank.get(id)?.level<=3))
       valid((!subject||axis.has(subject))&&(kind==='document'?document.length>0:!document))
       valid(s.ids.every(id=>{
         const q=bank.get(id)

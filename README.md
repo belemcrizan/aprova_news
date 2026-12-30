@@ -16,7 +16,15 @@ Para produzir uma cópia autônoma, use `npm run build` e abra `Aprova_Concursos
 
 > **Primeiro acesso.** No painel, abra **Por onde começo?** para uma orientação curta. Use **Ajustar leitura** para escolher o tamanho do texto, o espaçamento, a fonte alternativa, a velocidade da voz, o modo foco, o contraste, o tema ou a exibição da aula inteira. Nenhuma escolha exige informar diagnóstico.
 
-## Novidades da versão 0.6.0
+## Versão 0.7.0 em revisão
+
+- **Discursivas → Aprova Escrita** reúne 42 treinos, 42 propostas independentes e 6 questões no formato de um recorte da Receita Federal. Escolha uma das seis faixas e uma dificuldade entre D1 e D7. Planeje, redija, entregue, compare com o espelho e reescreva. O laboratório registra evidências e autoavaliação. A avaliação humana de textos abertos continua pendente. [Como funciona](docs/ESCRITA_07.md).
+- **Matérias** pesquisa temas, glossário, texto de aulas e concursos. Experimente “regra de 3” ou “crase”. Em D08.M06, compare compras sem confundir limite de orçamento e troco. Nos cadernos de D08.M06 e D14.M03 há 168 situações novas. Nos outros 346 módulos de questões compostas, os comandos foram revistos e cada forma continua trabalhando cinco situações de base.
+- **Simulados** oferece um diagnóstico de cinco questões, meta de tempo opcional, desempenho por nível e 22 questões por concurso em 20 famílias. Comece pelo caderno de 20 e faça o reforço em outra rodada. As dez referências têm cobertura parcial. O diagnóstico e o simulado orientam a revisão. A aprovação requer a prova de passagem, 80% e os critérios adicionais aplicáveis.
+- **Meus editais** permite filtrar o acervo. Para montar um plano, cole as exigências ou acrescente um arquivo de texto local em UTF-8. Confira o que foi sugerido e confirme os vínculos antes de salvar. A versão atual não extrai texto de PDF.
+- [Resultados, pendências e roteiro da versão](docs/EXECUCAO_07.md) · [Guia para autores](docs/EDITORIAL_07.md) · [Design e acessibilidade](docs/DESIGN_07.md) · [Fontes](docs/FONTES_07.md).
+
+## Histórico da versão 0.6.0
 
 Cada um dos **359 módulos objetivos** tem dois cadernos de passagem, A e B. Nas 348 aulas com questões compostas, cinco situações próprias de cada caderno são retomadas em tarefas diferentes. A terceira tentativa usa o banco clássico, com aviso antes de iniciar. As cinco oficinas preservam a avaliação por critérios de escrita.
 
@@ -80,7 +88,7 @@ O corretor local usa padrões de texto. Ele pode falhar diante de paráfrases, a
 
 ## Cobertura atual
 
-O [inventário por módulo](docs/COBERTURA.md) acompanha a [matriz curricular](data/MASTER_CURRICULUM_CONCURSOS_BRASIL.md). A versão 0.6.0 permite estudar **364 de 364 módulos**, em 60 disciplinas. São 359 módulos com prova objetiva e cinco oficinas discursivas. Há 1.811 exemplos resolvidos nas partes principais e mais 1.188 nos [594 aprofundamentos](docs/SUBTOPICOS.csv), totalizando 2.999. O banco específico de simulados reúne 890 questões autorais e 594 famílias agrupadas por registro curricular. O total não inclui mudanças de ordem, formato ou banca.
+O [inventário por módulo](docs/COBERTURA.md) acompanha a [matriz curricular](data/MASTER_CURRICULUM_CONCURSOS_BRASIL.md). A versão 0.7.0 permite estudar **364 de 364 módulos**, em 60 disciplinas. São 359 módulos com prova objetiva e cinco oficinas discursivas. Há 1.811 exemplos resolvidos nas partes principais e mais 1.188 nos [594 aprofundamentos](docs/SUBTOPICOS.csv), totalizando 2.999. O banco específico de simulados reúne 910 questões autorais e 594 famílias agrupadas por registro curricular. O total não inclui mudanças de ordem, formato ou banca.
 
 Cada uma das 350 aulas da expansão anterior tem cinco partes com explicação, caso, resolução e análise de erro típico. O aquecimento com três alternativas não vale nota. Em **Questões**, escolha uma das 59 matérias objetivas. Para praticar a escrita, use a oficina.
 
@@ -92,7 +100,7 @@ O catálogo original preserva 28 referências. Os 32 perfis de organizadoras e c
 
 As preferências, tentativas, anotações e respostas ficam no armazenamento deste navegador. As tentativas concluídas dos novos módulos usam formato compacto. Ao restaurar, o aplicativo reconstrói os itens na ordem do histórico e compara versão, composição e gabarito. O arquivo aberto do disco e o servidor local usam espaços separados. O navegador pode limitar a persistência de arquivos locais ou apagar dados de navegação privada.
 
-Em **Leitura e preferências → Dados locais**, use **Exportar** antes de trocar o endereço, o perfil do navegador ou o arquivo. Guarde a cópia JSON em local privado. Use **Restaurar** no destino e confira o resumo antes de substituir o histórico. Exporte a sessão atual primeiro. A exclusão local exige confirmação. Não compartilhe backups ou redações no repositório.
+Em **Preferências → Dados locais**, use **Exportar** antes de trocar o endereço, o perfil do navegador ou o arquivo. Guarde a cópia JSON em local privado. Use **Restaurar** no destino e confira o resumo antes de substituir o histórico. Exporte a sessão atual primeiro. A exclusão local exige confirmação. Não compartilhe backups ou redações no repositório.
 
 Se a gravação for suspensa, exporte as alterações antes de fechar a aba. Se outra aba foi usada, compare as cópias antes de substituir qualquer versão. Uma mudança futura no gerador ou gabarito precisa de migração testada. Conserve uma cópia da versão usada para estudar.
 
@@ -103,6 +111,8 @@ npm test
 npm run build
 node scripts/coverage.mjs --check
 node scripts/inventory.mjs --check
+node scripts/essayInventory.mjs --check
+node scripts/audit07.mjs --full --check
 npm run rehearsal
 ```
 
@@ -120,9 +130,11 @@ python tests/provas06.py
 
 Para repetir a auditoria complementar, indique em `AXE_PATH` o caminho de uma cópia local confiável do arquivo `axe.min.js` do axe-core 4.14.1. Em seguida execute `python tests/axe.py` e `python tests/visual.py`. A biblioteca de testes não integra o HTML do estudante.
 
-Repita os sete roteiros com o argumento `servidor` e `npm start` em outra sessão. Os detalhes de restauração e conferência estão em [operações](docs/OPERATIONS.md) e [migração de dados](docs/DATA_MIGRATION.md).
+Com `AXE_PATH` definido, execute também `python tests/experiencia07.py`, `python tests/escrita07.py` e `python tests/estudo07.py`. Para tempos e restauração do texto longo, mantenha o servidor ativo e execute `python tests/desempenho07.py`.
 
-Consulte [o registro da versão](docs/EXECUCAO.md) e [o roteiro de acessibilidade](docs/ACESSIBILIDADE.md) antes de ampliar as atividades. Mantenha a versão do gerador, o vínculo às fontes e os IDs das tentativas antigas. Teste a leitura dos backups ao modificar o esquema.
+Repita os dez roteiros com o argumento `servidor` e `npm start` em outra sessão. Os detalhes de restauração e conferência estão em [operações](docs/OPERATIONS.md) e [migração de dados](docs/DATA_MIGRATION.md).
+
+Consulte [o registro da versão](docs/EXECUCAO_07.md) e [o roteiro de acessibilidade](docs/ACESSIBILIDADE.md) antes de ampliar as atividades. Mantenha a versão do gerador, o vínculo às fontes e os IDs das tentativas antigas. Teste a leitura dos backups ao modificar o esquema.
 
 | Área do projeto | Responsabilidade |
 | --- | --- |
@@ -139,3 +151,9 @@ Consulte [o registro da versão](docs/EXECUCAO.md) e [o roteiro de acessibilidad
 | `src/writing.js` | Oficina de escrita |
 | `assets/` e `src/icons.js` | Fontes DM Sans, ícones Lucide e licenças correspondentes |
 | `scripts/` e `tests/` | Geração, execução local e verificação |
+
+## Reversão e publicação manual
+
+Exporte uma cópia em **Preferências → Dados locais** e mantenha o HTML usado para gerá-la. Para reverter, restaure os dois em perfil separado. Confira o [guia de migração](docs/DATA_MIGRATION.md) antes de substituir dados.
+
+Após homologação e autorização, gere o HTML com `npm run build`, confira o SHA-256 e teste o arquivo offline. Para um site estático, prepare uma pasta de publicação vazia e copie somente o HTML validado como `index.html`. Confira projeto, diretório público, domínio, versão anterior e rota de prévia. Publique manualmente nesse destino, valide uma tentativa sintética e mantenha o artefato anterior para reversão. Não envie a raiz do repositório nem backups. Esta PR não altera hospedagem.

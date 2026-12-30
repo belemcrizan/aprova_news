@@ -1,5 +1,5 @@
 // Navegação e planejamento. Nenhuma destas ações grava uma nota ou libera uma prova.
-export function focusUI({catalog,corpus,depthData,model,latestFocus,focusList,coverageOf,planFor,mappingLabels,safeReference,
+export function focusUI({mappingTools,bindMapping,filterDocuments,catalog,corpus,depthData,model,latestFocus,focusList,coverageOf,planFor,mappingLabels,safeReference,
   getState,getReview,formModules,subjects,byId,content,blueprints,plans,studyModes,studyMode,mastery,day,uid,
   title,link,row,badge,button,back,dt,pct,esc,icon,go,render,save,notify,download}){
  const $=s=>document.querySelector(s)
@@ -45,6 +45,8 @@ export function focusUI({catalog,corpus,depthData,model,latestFocus,focusList,co
   <p>Essas condições descrevem o concurso. No Aprova, o simulado é um treino autoral e a prova do módulo exige ao menos 80%.</p>
   <ul>${d.documents.map(x=>`<li>${external(x.url,x.title)} · ${esc(x.locator)}</li>`).join('')}</ul>
   <p>${esc(d.note||'Confira o caderno e as retificações para o seu cargo.')}</p>
+  ${d.id==='RFB22'?link('escrita/receita','Praticar discursivas da Receita','btn ghost'):''}
+  <details><summary>O que está mapeado neste recorte</summary><ul>${d.requirements.map(r=>`<li>${esc(r.title)} · ${esc(mappingLabels[r.status])}${r.topics.length?' · '+r.topics.map(t=>esc(t)).join(', '):''}</li>`).join('')}</ul></details>
   ${d.mockRequirements?`<p>Assuntos adicionais do treino documental</p><ul>${d.mockRequirements.map(r=>`<li>${esc(r.title)} · ${esc(r.locator)}</li>`).join('')}</ul>`:''}
   <div class="actions">${link('foco/'+d.id,'Usar este recorte')}${link('simulados/'+d.id,'Treinar este concurso','btn ghost')}</div></details>`
  }
@@ -102,7 +104,7 @@ export function focusUI({catalog,corpus,depthData,model,latestFocus,focusList,co
     switcher(false,true)+`<div class="actions planBlock">${link('foco','Montar meu foco')}${link('materias','Explorar catálogo','btn ghost')}</div>
     ${list.length>1?`<section class="card prose planBlock"><h2>Meus planos</h2><div class="actions">${list.map(x=>button('activate:'+x.id,esc(x.name),x===active()?'btn':'btn ghost','aria-pressed="'+(x===active())+'"')).join('')}</div></section>`:''}
     ${f?planSection(f):''}
-    <section class="block"><h2>Concursos documentados</h2><p class="muted">Abra um recorte para verificar os documentos, a versão e os limites antes de montar seu plano.</p>${corpus.map(docInfo).join('')}</section>
+    <section class="block"><h2>Concursos documentados</h2><p class="muted">Abra um recorte para verificar os documentos, a versão e os limites antes de montar seu plano.</p><label>Buscar por cargo, órgão, ano ou banca<input id="filterDoc" type="search" placeholder="Exemplo · Receita Federal"></label><p role="status" id="foundDoc"></p>${corpus.map(docInfo).join('')}</section>
     <details class="card prose planBlock"><summary>Mais ${catalog.sources.length} referências curriculares</summary>
     <p>Consulte o documento e use a seleção manual. Cada referência ainda precisa de mapeamento para o cargo escolhido.</p>
     <ul>${catalog.sources.map(s=>'<li>'+external(s.url,s.name)+'</li>').join('')}</ul></details>`
@@ -134,6 +136,7 @@ export function focusUI({catalog,corpus,depthData,model,latestFocus,focusList,co
      <p>Use uma exigência por linha. Um texto sem código fica como pendência. Para incluir vínculos, separe com uma barra vertical o texto, os códigos, o estado, a página ou seção e a justificativa.</p>
      <p>Exemplo · Porcentagens | D08.M07.T01 | partial | Anexo II | Revisar índices</p>
      <label>Texto e vínculos<textarea name="text" maxlength="40000" rows="6">${esc(old?.text)}</textarea></label>
+     ${mappingTools()}
      <ul>${Object.entries(mappingLabels).map(([k,v])=>`<li>${k} · ${v}</li>`).join('')}</ul>
      <p>Use apenas texto que possa guardar neste dispositivo. Confira os vínculos, as exceções e as retificações antes de salvar.</p>
     </details>`}
@@ -146,8 +149,10 @@ export function focusUI({catalog,corpus,depthData,model,latestFocus,focusList,co
    <div class="actions"><button type="submit" class="btn">Salvar e focar neste edital</button>${link('editais','Cancelar','btn ghost')}</div></form>`
  }
  function bind(){
+  if($('#filterDoc'))filterDocuments($('#filterDoc'))
   const form=$('#focusForm')
   if(!form)return
+  if(form.elements.text)bindMapping(form,catalog,esc)
   const doc=docFor(form.dataset.source),old=focusList(getState()).find(f=>f.id===form.dataset.existing)
   const selected=new Set(old?.selected),priority=new Set(old?.priority)
   const d=$('#pickSubject'),m=$('#pickModule'),t=$('#pickTopic')

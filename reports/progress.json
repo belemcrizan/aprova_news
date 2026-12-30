@@ -1,18 +1,17 @@
 {
   "date": "2026-12-29",
-  "baselineCommit": "01a218ecc039a268ea0891b6be72a2c987cbdfea",
-  "implementationCommit": "e235f684d871c5c7a76f879fcad8cabcdf5285bd",
-  "releaseTarget": "0.6.0",
+  "baselineCommit": "020681b40b0f725c3de6215dd6832c6c63a62b1b",
+  "implementationCommit": "291047f9f4328c5a74dc438eb04f83a53bada42d",
+  "releaseTarget": "0.7.0",
   "delivery": "pilot",
   "inventoryBefore": {
-    "modules": 364,
-    "topics": 594,
-    "examples": 2999,
-    "mockItems": 770,
-    "tests": 134,
-    "offlineBytes": 2997530,
-    "formModules": 2,
-    "documentaryItems": 80
+    "mockItems": 890,
+    "mockFamilies": 594,
+    "documentaryItems": 200,
+    "tests": 163,
+    "offlineBytes": 3615947,
+    "essayWorkshops": 5,
+    "moduleBanksWithoutRecurringPairs": 11
   },
   "inventoryAfter": {
     "axes": 10,
@@ -22,132 +21,229 @@
     "essayModules": 5,
     "topics": 594,
     "examples": 2999,
-    "mockItems": 890,
+    "cards": 618,
+    "reservationForms": 718,
+    "reservationCapacity": 30156,
+    "moduleBanksWithoutRecurringPairs": 13,
+    "modulesWithRecurringPairs": 346,
+    "newReservationScenarios": 168,
+    "revisedPromptsIncludingReplacements": 29232,
+    "mockItems": 910,
     "mockFamilies": 594,
-    "newDocumentaryItems": 120,
-    "reservedItems": 30156,
-    "independentFormsPerPilot": 2,
-    "cards": {
-      "total": 618,
-      "reusedExamples": 594,
-      "new": 24
+    "documentaryItems": 220,
+    "documentaryExams": 10,
+    "boards": 32,
+    "byMockLevel": {
+      "1": 51,
+      "2": 134,
+      "6": 55,
+      "3": 263,
+      "4": 262,
+      "5": 107,
+      "7": 38
     },
-    "organizerProfiles": 32,
-    "documentedPlans": 10,
-    "documentedOrganizers": 5,
-    "documentarySources": 46,
-    "documentaryRequirements": 70,
-    "relatedTopics": 94,
-    "plansWithDedicatedItems": [
-      "FLORES24",
-      "IBGE25",
-      "CAMARA23",
-      "PRF18",
-      "TJDFT22",
-      "RFB22",
-      "SEFMG22",
-      "PEROLANDIA24",
-      "UFPR23",
-      "UFERSA24"
-    ],
-    "offlineBytes": 3615947,
-    "offlineSha256": "2208ff12cbd2069b7ec14d2320771f3eda142d26a950aabc63bb38521b099e60",
-    "documentaryItems": 200,
-    "additionalDocumentaryLinks": 22,
-    "formModules": 359,
-    "reservedForms": 718,
-    "newFormModules": 357,
-    "newDirectItems": 756,
-    "composedModules": 348,
-    "composedTasks": 29232,
-    "composedCaseCount": 3480,
-    "numericPartsRewritten": 115,
-    "numericModulesRewritten": 23
+    "newWritingTasks": 90,
+    "writingCriteria": 333,
+    "writingTopics": 61,
+    "writingExamples": 270,
+    "writingBands": 6,
+    "writingLevels": 7
+  },
+  "triage": {
+    "rows": 43981,
+    "flaggedRows": 16172,
+    "trainingSample": 12565,
+    "classicTransfer": 350,
+    "review": "pending"
   },
   "tests": {
-    "node": "24.24.0",
-    "testCount": 163,
+    "node": 194,
     "failed": 0,
-    "skipped": 0,
-    "build": "pass",
-    "coverageCheck": "pass",
-    "chromium": [
-      "offline",
-      "servidor"
+    "browserRuns": 30,
+    "restoreFrom": [
+      "0.3",
+      "0.4",
+      "0.5",
+      "0.6",
+      "0.7"
     ],
-    "suites": [
-      "navegacao",
-      "acessibilidade",
-      "aprofundamento",
-      "autonomia",
-      "provas06",
-      "visual",
-      "axe"
-    ],
-    "axe": {
-      "version": "4.14.1",
-      "states": 53,
-      "violations": 0,
-      "main": 45,
+    "axePerMode": {
+      "axe": 45,
       "visual": 8,
-      "environments": 2
+      "escrita07": 8,
+      "experiencia07": 7,
+      "estudo07": 4
     },
-    "restored": [
-      "0.3.0",
-      "0.4.0",
-      "0.5.0"
-    ],
+    "axesViolations": 0,
     "syntheticHistory": {
       "attempts": 359,
       "items": 10770,
-      "bytes": 1128685,
-      "replayVerified": true
+      "bytes": 1128865,
+      "codeUnits": 1128143,
+      "serializeMs": 34,
+      "parseReplayCompareMs": 612
+    }
+  },
+  "measurement": {
+    "summary": [
+      "p50",
+      "p95"
+    ],
+    "unit": "ms, heap in bytes",
+    "before": {
+      "arquivo": {
+        "abertura": [
+          238.05,
+          298.4
+        ],
+        "parte": [
+          11.6,
+          13.4
+        ],
+        "heap": [
+          13400000.0,
+          13400000
+        ],
+        "busca": [
+          2.45,
+          3.1
+        ],
+        "item": [
+          7.55,
+          11.2
+        ],
+        "entrega": [
+          17.3,
+          18.9
+        ],
+        "restaurar": [
+          275.3,
+          345.8
+        ]
+      },
+      "servidor": {
+        "abertura": [
+          181.6,
+          228.9
+        ],
+        "parte": [
+          11.95,
+          13.2
+        ],
+        "heap": [
+          13400000.0,
+          13400000
+        ],
+        "busca": [
+          2.8,
+          4.9
+        ],
+        "item": [
+          7.8,
+          11.3
+        ],
+        "entrega": [
+          17.4,
+          27.1
+        ],
+        "restaurar": [
+          140.35,
+          183.6
+        ]
+      }
     },
-    "inventoryCheck": "pass",
-    "matrixSessions": 10770
+    "after": {
+      "arquivo": {
+        "abertura": [
+          250.65,
+          285.7
+        ],
+        "parte": [
+          10.75,
+          13.3
+        ],
+        "heap": [
+          14300000.0,
+          14300000
+        ],
+        "busca": [
+          18.95,
+          21.8
+        ],
+        "item": [
+          6.75,
+          10
+        ],
+        "entrega": [
+          19.8,
+          23.8
+        ],
+        "restaurar": [
+          218.5,
+          410.5
+        ],
+        "escrita": [
+          3.55,
+          3.8
+        ]
+      },
+      "servidor": {
+        "abertura": [
+          188.25,
+          240.8
+        ],
+        "parte": [
+          11.75,
+          23.9
+        ],
+        "heap": [
+          14300000.0,
+          14300000
+        ],
+        "busca": [
+          19.35,
+          42.1
+        ],
+        "item": [
+          8.1,
+          10.6
+        ],
+        "entrega": [
+          19.25,
+          48.3
+        ],
+        "restaurar": [
+          134.0,
+          174.4
+        ],
+        "escrita": [
+          3.7,
+          5
+        ]
+      }
+    }
   },
-  "technicalEvidence": "docs/EXECUCAO.md",
-  "gateEvidence": "docs/ROADMAP_EXECUTAVEL.md",
+  "offlineBytes": 3897733,
+  "sha256": "a128275d03c5e5f3f139ea0127180cada8f0e16da9158aeed02ba549861341b6",
   "gates": {
-    "G01": "inventory_preserved",
-    "G02": "partial",
-    "G03": "partial",
-    "G04": "partial",
-    "G05": "pilot",
-    "G06": "pending_independent_review",
-    "G07": "partial",
-    "G08": "partial",
-    "G09": "pilot",
-    "G10": "pending_human_review",
-    "G11": "tested_local",
-    "G12": "tested_local",
-    "E01": "tested_local",
-    "E02": "tested_local",
-    "E03": "tested_local",
-    "E04": "pilot",
-    "E05": "partial",
-    "E06": "pilot",
-    "E07": "partial",
-    "E08": "pilot",
-    "E09": "pilot",
-    "E10": "partial",
-    "E11": "pending_human_review",
-    "E12": "tested_local"
+    "G0": "PASS",
+    "G1": "PENDENTE",
+    "G2": "PENDENTE",
+    "G3": "PENDENTE",
+    "G4": "PASS",
+    "G5": "PASS",
+    "G6": "PASS",
+    "G7": "PENDENTE",
+    "G8": "PASS",
+    "G9": "PASS",
+    "G10": "PASS",
+    "G11": "PASS",
+    "G12": "PASS",
+    "G13": "PASS",
+    "G14": "PENDENTE"
   },
-  "editorialReview": "pending",
-  "humanAccessibilityReview": "pending",
-  "empiricalCalibration": "pending",
-  "latestPilot": "AP6-001",
-  "nextIndependent": [
-    "AP5-009",
-    "AP5-010",
-    "AP5-011",
-    "AP5-012",
-    "AP5-013",
-    "AP5-014"
-  ],
-  "deployment": "none",
-  "moduleReview": "docs/INVENTARIO_06.csv",
-  "passageForms": "docs/PROVAS_06.md",
-  "documentaryMocks": "docs/RECORTES_06.md"
+  "independentTeachingReview": false,
+  "screenReadersTested": false,
+  "psychometricCalibration": false,
+  "deployed": false
 }
