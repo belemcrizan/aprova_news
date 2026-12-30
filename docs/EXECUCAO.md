@@ -1,6 +1,6 @@
 # Registro de execução · Aprova Concursos 0.6.0
 
-Para a edição mais recente, consulte [execução e testes da 0.7](EXECUCAO_07.md). Este documento preserva a linha de base anterior.
+Para a edição mais recente, consulte [execução e testes da 0.8](EXECUCAO_08.md). Este documento preserva a linha de base anterior.
 
 ## Entrega de 29 de dezembro de 2026
 
