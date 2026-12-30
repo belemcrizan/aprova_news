@@ -1,18 +1,12 @@
 {
   "date": "2026-12-30",
-  "baselineCommit": "264a44418d370c73721d79a74197807a0f4cf2a4",
-  "implementationCommit": "294bcdabb92a188a4dfa1719680c43203f7af969",
-  "releaseTarget": "0.8.0",
+  "baselineCommit": "7b0852c55f4904c2caa1409f2b636703e9693aaa",
+  "implementationCommit": "5b6bfd978c8ae7807178ac6c8e9e044085baf269",
+  "releaseTarget": "0.9.0",
   "delivery": "pilot",
-  "scope": "Provas de passagem nos 346 módulos com cinco situações recorrentes por forma",
+  "baseline": "reports/progress08.json",
+  "scope": "Acesso, aprendizagem, estudo reverso, simulados e tribunais",
   "inventoryBefore": {
-    "tests": 194,
-    "offlineBytes": 3897733,
-    "contextsPerTargetForm": 5,
-    "mockItems": 910,
-    "reserveCapacity": 30156
-  },
-  "inventoryAfter": {
     "axes": 10,
     "subjects": 60,
     "modules": 364,
@@ -40,200 +34,82 @@
     "contextsPerTargetForm": 7,
     "recurringContextsPerTargetForm": 5
   },
-  "editorialChecks": {
-    "warnings": {
-      "command": 12,
-      "emphasis": 16
+  "inventoryAfter": {
+    "edition": "0.9.0",
+    "modules": 364,
+    "subjects": 60,
+    "topics": 594,
+    "reverse": {
+      "units": 60,
+      "pendingTopics": 534,
+      "writing": 1,
+      "questions": 120,
+      "optionNotes": 480,
+      "withSource": 33
     },
-    "pendingExternalReview": 1384,
-    "distinctContextTarget": 0.8,
-    "targetMetForExpandedForms": false
-  },
-  "checks": {
-    "tests": 202,
-    "failures": 0,
-    "skipped": 0,
-    "boundaryExams": 10770,
-    "additionalQuantitativeChecks": 116,
-    "browserRuns": 34,
-    "axeRuns": 158,
-    "axeViolationsDetected": 0,
-    "progressReplay": {
-      "attempts": 359,
-      "items": 10770,
-      "bytes": 1130249,
-      "codeUnits": 1129527,
-      "serializeMs": 26,
-      "parseReplayCompareMs": 576
-    }
-  },
-  "performance": {
-    "0.7": {
-      "arquivo": {
-        "abertura": [
-          219.5,
-          227.3
-        ],
-        "parte": [
-          11.5,
-          16
-        ],
-        "heap": [
-          14300000.0,
-          14300000
-        ],
-        "busca": [
-          17.95,
-          21.1
-        ],
-        "item": [
-          6.6,
-          15.2
-        ],
-        "entrega": [
-          20.75,
-          27.8
-        ],
-        "restaurar": [
-          177.7,
-          193.3
-        ],
-        "escrita": [
-          3.45,
-          4.6
-        ]
-      },
-      "servidor": {
-        "abertura": [
-          208.9,
-          324.8
-        ],
-        "parte": [
-          11.35,
-          12.9
-        ],
-        "heap": [
-          14300000.0,
-          14300000
-        ],
-        "busca": [
-          18.2,
-          20.9
-        ],
-        "item": [
-          7.0,
-          13.5
-        ],
-        "entrega": [
-          22.85,
-          27.6
-        ],
-        "restaurar": [
-          163.25,
-          227.3
-        ],
-        "escrita": [
-          4.05,
-          56.1
-        ]
-      }
+    "courts": {
+      "editions": [
+        "TJSP25",
+        "TJDFT22",
+        "TRF324",
+        "CPNUJE24",
+        "TST17",
+        "TRT225",
+        "STJ24",
+        "STF13"
+      ],
+      "units": 16,
+      "questions": 56,
+      "optionNotes": 217
     },
-    "0.8": {
-      "arquivo": {
-        "abertura": [
-          277.45,
-          435.6
-        ],
-        "parte": [
-          12.3,
-          21.5
-        ],
-        "heap": [
-          17100000.0,
-          17100000
-        ],
-        "busca": [
-          19.15,
-          40.3
-        ],
-        "item": [
-          9.25,
-          21.4
-        ],
-        "entrega": [
-          24.75,
-          144.4
-        ],
-        "restaurar": [
-          227.5,
-          348.3
-        ],
-        "escrita": [
-          4.2,
-          5.5
-        ]
-      },
-      "servidor": {
-        "abertura": [
-          166.7,
-          209.1
-        ],
-        "parte": [
-          11.2,
-          13.7
-        ],
-        "heap": [
-          17100000.0,
-          17100000
-        ],
-        "busca": [
-          22.95,
-          26.9
-        ],
-        "item": [
-          7.4,
-          15.4
-        ],
-        "entrega": [
-          22.5,
-          149.4
-        ],
-        "restaurar": [
-          138.3,
-          240.5
-        ],
-        "escrita": [
-          3.65,
-          9.2
-        ]
-      }
-    }
+    "mocks": {
+      "total": 910,
+      "withDistractorNotes": 280,
+      "pending": 630
+    },
+    "reserved": {
+      "modules": 359,
+      "forms": 718,
+      "capacity": 30156,
+      "recurring": 346,
+      "contextsPerRecurringForm": 7
+    },
+    "newPrompts": 176,
+    "externalReview": false
   },
-  "offlineBytes": 4584216,
-  "sha256": "5d8ce56f7e626842e329379653ff0c0297dec07e11ce743c3fd01be2d835fccd",
-  "gateDefinition": "docs/EXECUCAO_08.md",
+  "tests": 220,
+  "results": "reports/qa09.json",
+  "performance": "reports/performance09.json",
   "gates": {
-    "G0": "PASS",
-    "G1": "PASS",
-    "G2": "PASS",
-    "G3": "PARCIAL",
-    "G4": "PENDENTE",
-    "G5": "PARCIAL",
-    "G6": "PARCIAL",
-    "G7": "PARCIAL",
-    "G8": "PASS_NOVOS",
-    "G9": "PARCIAL",
-    "G10": "REGRESSAO_PASS",
-    "G11": "REGRESSAO_PASS",
-    "G12": "PASS_ESCOPO",
-    "G13": "PARCIAL",
-    "G14": "PASS",
-    "G15": "MEDIDO",
-    "G16": "REGRESSAO_PASS",
-    "G17": "PENDENTE",
-    "G18": "PASS_ESCOPO"
+    "G00": "Verificado",
+    "G01": "Verificado no motor",
+    "G02": "Verificado no escopo",
+    "G03": "Piloto",
+    "G04": "Piloto",
+    "G05": "Parcial",
+    "G06": "Parcial",
+    "G07": "Parcial",
+    "G08": "Parcial",
+    "G09": "Piloto",
+    "G10": "Parcial",
+    "G11": "Piloto",
+    "G12": "Parcial",
+    "G13": "Parcial",
+    "G14": "Parcial",
+    "G15": "Piloto",
+    "G16": "Parcial",
+    "G17": "Piloto",
+    "G18": "Parcial",
+    "G19": "Parcial",
+    "G20": "Verificado na amostra",
+    "G21": "Medido",
+    "G22": "Parcial",
+    "G23": "Pendente",
+    "G24": "Pendente",
+    "G25": "Documentado"
   },
   "independentTeachingReview": false,
+  "independentLegalReview": false,
   "screenReadersTested": false,
   "psychometricCalibration": false,
   "deployed": false

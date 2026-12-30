@@ -68,7 +68,7 @@ test('Uma prova aberta na 0.6 mantém texto e chave, e a próxima usa a versão 
     assert.deepEqual(saved.items,old.items)
     const next=createSession(s,modules,id,'exam',1,'',525)
     assert(next.formCode.endsWith('-B'))
-    assert.equal(next.origin.edition,'0.8.0')
+    assert.equal(next.origin.edition,'0.9.0')
     assert.equal(assess(next).n,30)
     for(const q of next.items)assert.equal(new Set(q.optionIds).size,q.options.length)
    }

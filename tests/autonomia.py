@@ -60,8 +60,10 @@ with sync_playwright() as pw:
     p.goto(url)
     try:
         go("aula/D01.M13")
-        assert not l(".unit").count()
-        click("explore:D01.M13:aula")
+        assert l(".unit").count() and state()['studyMode']=='guided'
+        go('inicio')
+        mode('free')
+        go('aula/D01.M13')
         assert l(".unit").first.is_visible() and state()['studyMode']=='free'
         assert not state()['history']
         click('part:2')
@@ -111,9 +113,9 @@ with sync_playwright() as pw:
         go('aula/D08.M07')
         assert l('.unit').first.is_visible()
         go('aula/D08.M08')
-        assert not l('.unit').count()
+        assert l('.unit').count() and state()['studyMode']=='guided'
         go('aula/D08.M02')
-        assert not l('.unit').count()
+        assert l('.unit').count() and state()['studyMode']=='guided'
         go('evolucao')
         assert '1 de 364' in l('#mastery').inner_text()
         go('foco')
@@ -180,6 +182,7 @@ with sync_playwright() as pw:
         l('.planTask').first.wait_for()
         assert state()['activeFocus']!=plan
         go('simulados')
+        click('mockMode:personal')
         l('[name=kind]').select_option('document')
         l('[name=document]').select_option('IBGE25')
         assert l('[name=organizer]').is_disabled()

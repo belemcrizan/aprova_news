@@ -40,3 +40,13 @@ A chave `aprova.news.estudos.v1` permanece. A ausência de modo carrega a trilha
 `tests/compatibilidade.py` produz dados de teste com a versão fornecida como argumento. Ele abre um histórico com aprovação e tentativa em curso no HTML atual, testa a reserva do gabarito e a retomada. `tests/autonomia.py` testa exportação e restauração do conjunto atual com plano retificado, dez recortes, notas, cartões, simulado e rejeição de referência insegura. `npm run rehearsal` sintetiza 359 provas do perfil superior em memória, compara os itens reconstituídos e as melhores notas.
 
 Para voltar, abra o HTML anterior em armazenamento separado e restaure a cópia feita com aquela versão. Preserve a cópia recente para voltar à 0.6.0. A leitura de campos novos por versões anteriores não foi homologada. Um recuo de código não converte automaticamente o progresso.
+
+## Da 0.8 para a 0.9
+
+1. Exporte uma cópia antes de trocar de arquivo ou endereço. Conserve o JSON e a versão que o gerou. O navegador pode isolar arquivos locais de caminhos diferentes e separa o servidor local do endereço hospedado.
+2. Abra a nova versão em um perfil separado. Importe primeiro uma cópia de teste. Confira a escolaridade, a última posição, as marcações, o caderno, a aprovação anterior e um rascunho. A importação substitui o estado após confirmação.
+3. Os modos e a origem das tentativas anteriores continuam vinculados à versão que as criou. As novas usam origem 0.9.0. Consultar material protegido após confirmação grava `assisted-v1` na tentativa e remove a possibilidade de ganhar domínio com ela. Fechar e reabrir conserva a condição.
+4. Confira separadamente favoritos, fila, ajuda e revisão marcada em Estudo reverso, e a última sessão em Tribunais. Antes de repetir, exporte o material que deseja conservar. Um novo par pode substituir rascunhos e uma nova rodada do tribunal substitui a sessão daquela edição.
+5. Se algo falhar, preserve os dois arquivos e não sobrescreva a cópia anterior. Para voltar, reabra o HTML antigo no perfil anterior ou restaure a cópia anterior em um perfil separado. Dados criados em 0.9 não têm garantia de leitura em versões anteriores.
+
+O ensaio de compatibilidade criou uma tentativa e uma aprovação sintéticas com cada versão de 0.3 a 0.9 e importou no destino 0.9 pelos dois caminhos. Esse cenário não abrange todas as combinações possíveis de versões, histórico e navegador. Veja os resultados em [qa09](../reports/qa09.json).

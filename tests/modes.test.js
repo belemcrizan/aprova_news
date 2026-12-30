@@ -24,13 +24,13 @@ function deliver(s,t,hits){
  submit(s,t,content)
  submit(s,t,content)
 }
-test('MODE-01 · modo guiado é padrão. Apenas a escolha explícita de outro modo permite pular',()=>{
+test('MODE-01 · modo guiado é padrão. Todos os modos permitem acesso sem crédito',()=>{
  const s=fresh(),id='D14.M03'
  for(const old of [undefined,'unknown','constructor',{},null]){
   s.studyMode=old
   assert.equal(studyMode(s),'guided')
-  assert.equal(canStudy(s,id,content),false)
-  assert.throws(()=>start(s,id))
+  assert(canStudy(s,id,content)&&!unlocked(s,id,content))
+  assert.equal(start(s,id).module,id)
  }
  for(const mode of ['free','edital']){
   s.studyMode=mode
@@ -90,14 +90,14 @@ test('GATE-02 · acesso livre mantém crítica de Numeração, brancos e insufic
 })
 test('Oficinas diretas mantêm a nota e a revisão exigida sem aprovar a oficina anterior',()=>{
  const s=fresh(),id='D05.M05'
- assert(!canWrite(s,id,writingLessons))
+ assert(canWrite(s,id,writingLessons)&&!mastery(s).size)
  s.studyMode='edital'
  assert(canWrite(s,id,writingLessons))
  const evaluate=(score,needsReview)=>writingCredit(s.essays,id,{score,needsReview},studyOrigin(s))
  assert(!evaluate(79,false)&&!evaluate(100,true)&&evaluate(80,false))
  s.essays.push({id:'resposta-045',module:id,score:80,passed:true,pending:false,when:5,origin:studyOrigin(s)})
  s.studyMode='guided'
- assert(canWrite(s,id,writingLessons)&&!canWrite(s,'D05.M04',writingLessons))
+ assert(canWrite(s,id,writingLessons)&&canWrite(s,'D05.M04',writingLessons))
  assert.equal(mastery(s).size,1)
 })
 test('EDIT-01/02 · recortes se sobrepõem sem contar o mesmo módulo duas vezes',()=>{
@@ -162,7 +162,7 @@ test('SIM-01/02/03 · os 690 itens iniciais e os novos permitem treino sem repet
  assert.equal(small.ids[0].slice(0,11),'D08.M07.T01')
 })
 
-test('MODE-07 · a volta ao modo guiado permite recuperar um erro real da prova direta sem liberar o módulo',()=>{
+test('MODE-07 · a volta ao modo guiado permite recuperar um erro real da prova direta sem aprovar o módulo',()=>{
  const s=fresh(),id='D14.M03'
  s.studyMode='free'
  const exam=start(s,id)
@@ -172,6 +172,6 @@ test('MODE-07 · a volta ao modo guiado permite recuperar um erro real da prova 
  assert.throws(()=>createSession(s,content,id,'practice',q.level,'habilidade diferente'))
  const retry=s.sessions.practice=createSession(s,content,id,'practice',q.level,q.skill)
  deliver(s,retry,5)
- assert(!passed(s,id)&&!canStudy(s,id,content)&&!mastery(s).size)
- assert.throws(()=>start(s,id))
+ assert(!passed(s,id)&&canStudy(s,id,content)&&!mastery(s).size)
+ assert.equal(start(s,id).module,id)
 })

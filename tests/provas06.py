@@ -120,6 +120,8 @@ def run(page):
         assert page.url.endswith("#balanco/" + str(index))
         assert "20 de 20 acertos" in find("main").inner_text()
         assert title in find("h1").inner_text()
+        assert find(".mockReview[open]").count()==1
+        click("mockAll")
         assert [label.split(" · ")[0] for label in find(".mockReview > small").all_text_contents()] == ids
         assert find(".mockReview .worked").count() == 20
         assert not state()["history"] and state()["mocks"][-1]["finished"]
@@ -160,13 +162,14 @@ def run(page):
         assert "exam" not in state()["sessions"] and state()["history"][-1]["formCode"] == code
         passed = hits >= 24
         assert ("Módulo aprovado" in find("h1").inner_text()) == passed
-        assert bool(find('main a[href="#aula/D46.M02"]').count()) == passed
+        assert find('main a[href="#aula/D46.M02"]').count()>0
+        assert ("Nota de domínio adquirida" in find("main").inner_text()) == passed
         if passed:
             assert "80%" in find(".resultbig").inner_text()
         else:
             assert "faltou um acerto" in find("main").inner_text()
         route("aula/D46.M02")
-        assert bool(find(".unit").count()) == passed
+        assert find(".unit").count() > 0
         return {q["itemId"] for q in items}
 
     page.goto(URL)
@@ -189,6 +192,8 @@ def run(page):
     assert len(state()["mocks"]) == len(CONCURSOS)
     for i, test in enumerate(state()["mocks"]):
         route("balanco/" + str(i))
+        assert find(".mockReview[open]").count()==1
+        click("mockAll")
         assert [label.split(" · ")[0] for label in find(".mockReview > small").all_text_contents()] == test["ids"]
     print("OK · 10 concursos × 20 questões, retomada e cópia, AP6-A 23/30, AP6-B 24/30 e avanço guiado.", URL)
 

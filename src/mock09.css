@@ -1,0 +1,54 @@
+/* Seleção por intenção e uma correção por vez. Sem altura fixa para os controles. */
+.mockHub{display:grid;align-items:start;grid-template-columns:minmax(15rem,4fr) minmax(20rem,6fr);gap:1.4rem}
+.mockHub .card{margin:0}
+.mockKinds,.mockOptionsGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem}
+.mockKind{position:relative;text-align:start;background:var(--base);border:1px solid var(--border);border-radius:14px;padding:1rem;min-width:0;overflow-wrap:anywhere}
+.mockKind small{margin-top:.45rem;font-size:.91rem;line-height:1.45}
+.mockKind[aria-pressed=true]{background:var(--soft);border-color:var(--primary);color:var(--primary);box-shadow:inset 4px 0 var(--primary)}
+.mockKind[aria-pressed=true] small{color:var(--fg)}
+.mockKind:hover{border-color:var(--primary)}
+.mockHub .mockPick{grid-template-columns:minmax(6rem,2fr) minmax(0,4fr)}
+.mockHub .mockPick,.mockHub [data-source-picker]{margin-top:1rem}
+.mockHub #mockForm details,.mockCorrections .mockReview details,.mockInstant details{border-top:1px solid var(--border);margin-top:.7rem}
+.mockHub #mockForm summary,.mockInstant summary,.mockResult summary{padding:.6rem 0;line-height:1.5;cursor:pointer}
+.mockHub .mockOptionsGrid,.mockCorrections .mockOptionsGrid{margin:.9rem 0}
+.mockOptionsGrid label,.mockOptionsGrid input,.mockOptionsGrid select,.mockHub label,#mockPage select{min-width:0;max-width:100%;overflow-wrap:anywhere}
+.mockOptionsGrid select,.mockOptionsGrid input,#mockPage select,.mockCorrections textarea{display:block;width:100%;margin-block:.4rem .7rem}
+.mockHub .check{gap:.75rem}
+.mockHub #boardInfo{font-size:.95rem;line-height:1.55;background:var(--muted);margin-block:.9rem;padding:.5rem 1rem;border-radius:12px}
+.mockHub #boardInfo p{margin-block:.55rem}
+.mockHub #boardInfo p+p{color:var(--dim)}
+.mockHub .mockShort{padding-top:.4rem;border-top:1px solid var(--border)}
+#beginMock{width:100%}
+.mockLinks{margin-block:1rem}
+.mockSide{position:static}
+.mockSide .mockMap .cell{min-width:0}
+.mockSide summary{cursor:pointer;padding-block:.7rem}
+.mockInstant{padding-block:1rem;margin-top:1rem;border-top:1px solid var(--border)}
+.mockInstant h2,.mockCorrections h2,.mockReview summary,#mockSetup{scroll-margin-block-start:6rem}
+.mockCorrections,.mockResult,.mockHub,.mockReview,.mockInstant{overflow-wrap:anywhere;min-inline-size:0}
+.mockResult .inline,.mockReviewNav .inline,.mockHub .inline,.mockInstant .inline{white-space:normal;text-align:start}
+.mockReviewNav{margin-bottom:.8rem}
+.mockResult li+li,.mockReasons li+li{margin-top:.65rem}
+.mockCorrections .mockReview{box-shadow:none;background:var(--base)}
+.mockResult .studybox{position:static}
+.mockCorrections #mockPage .mockReview{margin-bottom:0}
+.largeType .mockHub,.focusMode .mockHub{grid-template-columns:minmax(0,1fr)}
+.largeType .mockOptionsGrid,.largeType .mockKinds{grid-template-columns:minmax(0,1fr)}
+@media(max-width:1080px){.mockHub{grid-template-columns:minmax(0,1fr)}.mockKinds{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){
+ .mockKinds{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .mockOptionsGrid{grid-template-columns:minmax(0,1fr)}
+ .mockKind{padding:.75rem}
+ .mockKind small{font-size:.875rem}
+ .mockCorrections #mockPage .mockReview{padding:.7rem}
+}
+/* No celular a configuração vem primeiro e o seletor continua acessível. */
+@media(max-width:550px){
+ .mockHub{gap:.85rem}
+ .mockKinds{display:flex;flex-wrap:wrap}
+ .mockKind{flex:1 1 8.3rem}
+ .mockKind small{display:none}
+ .mockKind[aria-pressed=true] small{display:block}
+}
+@media(forced-colors:active){.mockKind[aria-pressed=true]{outline:2px solid Highlight}}

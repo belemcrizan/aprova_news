@@ -23,6 +23,10 @@ import {calculationModules,calculationForm} from './calculationForms.js'
 import {evidenceForm} from './evidence.js'
 import {evidenceData} from './evidenceData.js'
 import {formModules,passageForm} from './forms.js'
+import {tribunalUI} from './tribunais.js'
+import {mockComments09} from './mockComments09.js'
+import {units09} from './units09.js'
+import {reverseUI,validateReverse} from './reverse09.js'
 import {studyUI} from './study.js'
 import {createCalibration} from './calibration.js'
 import {blueprints} from './blueprints.js'
@@ -43,7 +47,7 @@ import {reading} from './reading.js'
 import {math} from './math.js'
 import {portuguese} from './portuguese.js'
 import {writing,writingLessons,review} from './writing.js'
-import {studyModes,studyMode,studyOrigin,originMode,mastery,canStudy,canWrite,guidedWriting,writingCredit,shuffle,levels,plans,formats,fresh,uid,day,previous,attempts,reviewPlan,passed,unlocked,assess,score,submit,createSession,replaySession} from './engine.js'
+import {allowConsultation,studyModes,studyMode,studyOrigin,originMode,mastery,canStudy,canWrite,guidedWriting,writingCredit,shuffle,levels,plans,formats,fresh,uid,day,previous,attempts,reviewPlan,passed,unlocked,assess,score,submit,createSession,replaySession} from './engine.js'
 
 const $=q=>document.querySelector(q)
 const root=$('#app'),modal=$('#modal'),storageKey='aprova.news.estudos.v1'
@@ -80,7 +84,7 @@ const wrote=id=>state.essays.some(e=>e.module===id&&e.passed)
 const signed=id=>id.startsWith('D05')?wrote(id):passed(state,id)
 const openable=id=>id.startsWith('D05')?canWrite(state,id,writingLessons):can(id)
 const guidedEligible=id=>id.startsWith('D05')?guidedWriting(state.essays,id):unlocked(state,id,content)
-const direct=()=>studyMode(state)!=='guided'
+const independentExam=()=>state.sessions.exam&&!state.sessions.exam.consultation
 function notify(message){
  const node=$('#flash')
  node.textContent=message
@@ -97,9 +101,13 @@ const planner=focusUI({mappingTools,bindMapping,filterDocuments,catalog,corpus:d
 const memory=memoryUI({catalog,depthData,esc,link,button,title,back,icon,uid,save,render,go,pop,notify,reader,download,
  getState:()=>state,getFocus:planner.scope,getErrors:()=>rows.filter(r=>!r.correct).map(r=>r.s.module),canRead:openable})
 const calibration=createCalibration(catalog,blueprints,[...depthItems,...documentaryBank,...additionalBank,...reinforcementBank],plans,shuffle)
-const study=studyUI({calibration,corpus:documents,planner,studyOrigin,originMode,getErrors:()=>rows.filter(r=>!r.correct),depthData,catalog,blueprints,byId,subjects,levels,difficultyHelp,
- esc,back,link,button,row,badge,title,icon,dt,pct,readingList,openable,shuffle,getState:()=>state,save,go,pop,render,notify})
+const tribunals=tribunalUI({esc,link,title,getState:()=>state,save,reader})
+const study=studyUI({mockComments09,calibration,corpus:documents,planner,studyOrigin,originMode,getErrors:()=>rows.filter(r=>!r.correct),depthData,catalog,blueprints,byId,subjects,levels,difficultyHelp,
+ esc,back,link,button,row,badge,title,icon,dt,pct,readingList,openable,shuffle,getState:()=>state,save,go,pop,render,notify,download,humanize,reverseShortcut:id=>reverse.shortcut(id,'btn ghost')})
 const essayLab=createEssayLab({bank:essayBank,getState:()=>state,save,go,render,notify,esc,link,button,back,title,icon,download,uid,pop})
+const reverse=reverseUI({bank:units09,getState:()=>state,esc,link,back,button,title,icon,subjects,byId,render,go,save,notify,dt,reader,
+ scope:()=>{const f=latestFocus(state);return f?new Set(model.detail(f).selected):null},
+ errors:()=>rows.filter(r=>!r.correct).map(r=>r.s.module)})
 let partToFocus=0
 function validData(x){
  const cleanId=id=>typeof id==='string'&&/^[a-z0-9-]{8,80}$/i.test(id)
@@ -163,6 +171,8 @@ function validData(x){
  for(const f of x.focuses||[])if(f.sourceId)requireValid(f.board===blueprints.find(b=>b.id===model.detail(f).doc.board)?.name)
  memory.validate(x)
  essayLab.validate(x)
+ validateReverse(x,units09)
+ tribunals.validate(x)
  return x
 }
 try{stored=localStorage.getItem(storageKey)||'';if(stored)state=validData(JSON.parse(stored))}catch{blocked=true}
@@ -183,7 +193,7 @@ function pop(heading,body){
  humanize(modal)
  modal.setAttribute('aria-labelledby','modalTitle');modal.showModal()
 }
-const pages=[['inicio','House','Início'],['materias','LibraryBig','Matérias'],['praticar','ListChecks','Questões'],['redacao','NotebookPen','Discursivas'],['simulados','Target','Simulados'],['flashcards','BookMarked','Cartões'],['editais','Target','Meus editais'],['evolucao','TrendingUp','Minha evolução'],['erros','BookMarked','Caderno de erros'],['fontes','FileText','Editais e fontes']]
+const pages=[['inicio','House','Início'],['materias','LibraryBig','Matérias'],['reverso','BookOpenCheck','Estudo reverso'],['praticar','ListChecks','Questões'],['redacao','NotebookPen','Discursivas'],['simulados','Target','Simulados'],['flashcards','BookMarked','Cartões'],['editais','Target','Meus editais'],['tribunais','FileText','Tribunais'],['evolucao','TrendingUp','Minha evolução'],['erros','BookMarked','Caderno de erros'],['fontes','FileText','Editais e fontes']]
 function nav(page){
  const active=({foco:'editais',diagnostico:'materias',ajuda:'materias',topico:'materias',simulado:'simulados',balanco:'simulados',aula:'materias',materia:'materias',prova:'praticar',treino:'praticar',resultado:'evolucao',escrita:'redacao',correcao:'redacao',texto:'redacao'})[page]||page
  return `<div class="brand">${link('inicio','<span class="mark">'+icon('BookOpenCheck',25)+'</span>Aprova','logo')}<small>CONCURSOS</small></div>
@@ -223,13 +233,14 @@ function home(){
  const person=state.profile.name.trim().split(' ')[0]
  const interests=[...new Set([...(state.profile.interests||[]),'D01','D02','D08','D05'])].slice(0,4)
  return `${title(person?period+', '+person+'!':first?'Vamos começar?':'Meu estudo','',button('profile',icon('Target',18)+'<span>'+esc(state.profile.school)+' · '+esc(boardLabel())+'</span>'+icon('ChevronDown',16),'btn ghost target'))}
+ ${reverse.home()}
  <div class="dashboard">
  <section class="hero"><canvas id="scene" aria-hidden="true"></canvas><div>
  <div class="kicker">${icon(session?'ListChecks':'BookOpen',17)} ${kind}</div>
  <h2>${esc(subjects[m.discipline].title)}</h2><p>Módulo ${id.slice(-2)} · ${esc(m.title)}</p>
  ${link(target,(resume?'Continuar de onde parei':'Começar aula')+icon('ArrowRight',18),'btn bright')}</div></section>
  ${first?`<section class="card welcome"><h2>Como avançar</h2><ol>
- <li>Leia a aula e os exemplos.</li><li>Treine com as dicas.</li><li>Faça a prova. Acerte ao menos <strong>80%</strong> e cumpra os critérios do módulo.</li></ol>
+ <li>Escolha qualquer tema.</li><li>Comece pela aula ou por uma questão.</li><li>Faça a prova. Acerte ao menos <strong>80%</strong> e cumpra os critérios do módulo.</li></ol>
  ${link('materias','Escolher outra matéria '+icon('ArrowRight',16),'inline')}</section>`:activity()}</div>
  <div class="startLine">
  ${button('tour',icon('CircleHelp',18)+'Por onde começo?','inline')}
@@ -257,20 +268,20 @@ function catalogProgress(){
  for(const s of state.history)if(s.mode==='exam'&&!mastered.has(s.module))review.add(s.module)
  for(const e of state.essays)if(!mastered.has(e.module))review.add(e.module)
  return {selected:new Set(planner.scope()||[]),interests:new Set(state.profile.interests),
-   restricted:state.sessions.exam?.module,objective:new Set(Object.keys(content)),started,mastered,review}
+   restricted:independentExam()?state.sessions.exam.module:null,objective:new Set(Object.keys(content)),started,mastered,review}
 }
 function resultRow(hit){
  const {id,topic,discipline:d,part,label,where}=hit
  const allowed=openable(id),blocked=id===searchProgress.restricted
  const whereText=(topic||id)+' · '+d.title+' · '+where
- const text=row(badge(blocked||!allowed?'LockKeyhole':'BookOpen'),label,whereText+(blocked?' · Conclua a prova':!allowed?' · Ver pré-requisito':''))
+ const text=row(badge(blocked||!allowed?'LockKeyhole':'BookOpen'),label,whereText+(blocked?' · Prova em andamento':!allowed?' · Ver pré-requisito':''))
  if(part&&allowed&&!blocked)return button('reviewPart:'+id+':'+part,text,'row')
  return link(topic?'topico/'+topic:'aula/'+id,text,'row')
 }
 function catalogList(){
  searchIndex??=courseIndex(catalog,id=>{
    const lesson=lessonView(id)
-   return {...lesson,glossary:(guides[id]||lesson.guide)?.glossary||[]}
+   return {...lesson,glossary:[...((guides[id]||lesson.guide)?.glossary||[]),...(reverse.access(id)?[[units09[id].title,units09[id].concept]]:[])]}
  },depthData,documents,blueprints)
  const {hits,courses,exams}=searchCourses(searchIndex,filter,searchProgress)
  const total=courses.reduce((n,x)=>n+x.modules.length,0)
@@ -332,31 +343,25 @@ function library(){
  <div id="results"><p class="muted" role="status" id="resultStatus" tabindex="-1">${result.status}</p><div id="resultList">${result.body}</div></div>`
 }
 
-function explore(id,route='aula'){
- return `<p>Na trilha guiada, os módulos anteriores exigem 80% e os demais critérios da prova. Você pode explorar agora sem ganhar uma aprovação.</p>
- <div class="actions">${button('explore:'+id+':'+route,'Ver o conteúdo mesmo assim')+link('editais','Focar no edital','btn ghost')}</div><small>Ao explorar, você ativa o estudo livre. Pode voltar à trilha guiada a qualquer momento.</small>`
-}
-function discipline(d,requested=''){
+function discipline(d){
  const ms=listModules(d.id),progress=catalogProgress()
  const saved=progress.interests.has(d.id)
  const interest=button('interest:'+d.id,icon('Star',17)+(saved?'Remover interesse':'Marcar interesse'),'btn ghost interest','aria-pressed="'+saved+'"')
  const approved=ms.filter(m=>progress.mastered.has(m.id)).length
  const next=ms.find(m=>!progress.mastered.has(m.id)&&openable(m.id))
- const warn=requested?`<div class="card prose planBlock"><h2>${esc(byId[requested.slice(0,7)].title)}</h2>
- ${next?link('aula/'+next.id,'Estudar primeiro · '+esc(next.title),'inline'):''}${explore(requested,requested.length>7?'topico':'aula')}</div>`:''
  const recommended=next?link('aula/'+next.id,(state.studied[next.id]?'Continuar':'Começar')+' módulo '+next.id.slice(-2)+' '+icon('ArrowRight',17),'btn'):''
- return back('materias','Matérias')+title(d.title,d.goal,interest)+planner.switcher()+warn+`<section class="trail">
+ return back('materias','Matérias')+title(d.title,d.goal,interest)+planner.switcher()+`<section class="trail">
  <div class="spread gap"><div><h2>Trilha de estudo</h2><small>${approved} de ${ms.length} com aprovação · Abra cada módulo para ver os assuntos.</small></div>${recommended}</div>
  <div class="card rows">${ms.map((m,i)=>{
  const allowed=openable(m.id),done=progress.mastered.has(m.id),inFocus=m.topics.some(t=>progress.selected.has(t.id))
  const review=progress.review.has(m.id)
  const status=[next===m?'Recomendado':'',done?'Dominado':progress.started.has(m.id)?'Em andamento':'',review?'A revisar':'',
-   !allowed?'Pré-requisito pendente':!guidedEligible(m.id)?'Pré-requisito pendente na trilha guiada':'',inFocus?'No edital':'',expanded[m.id]?'Piloto':''].filter(Boolean)
+   !allowed?'Pré-requisito pendente':!guidedEligible(m.id)?'Fundamento para revisar':'',inFocus?'No edital':'',expanded[m.id]?'Piloto':''].filter(Boolean)
  const lead=`<span class="num ${allowed?'jade':''}">${done?icon('Check'):!allowed?icon('LockKeyhole',16):pad(i+1)}</span>`
- const practice=direct()?(content[m.id]?button('exam:'+m.id,'Fazer avaliação direta','btn ghost')+button('configure:'+m.id,'Treinar','inline'):link('texto/'+m.id,'Responder agora','btn ghost')):''
+ const practice=content[m.id]?button('exam:'+m.id,'Fazer avaliação direta','btn ghost')+button('configure:'+m.id,'Treinar','inline'):link('texto/'+m.id,'Responder agora','btn ghost')
  return `<details class="module${next===m?' recommended':''}"><summary class="row">${row(lead,m.title,['Módulo '+pad(i+1),lessons[m.id].sections.length+' partes',...status].join(' · '),icon('ChevronDown'))}</summary>
  <div class="details"><ul>${m.topics.map(t=>'<li>'+(allowed?link('topico/'+t.id,esc(t.title),'inline'):esc(t.title))+'</li>').join('')}</ul>
- ${allowed?'<div class="actions">'+link('aula/'+m.id,(done||review?'Rever aula':state.readingAt?.[m.id]?'Continuar na parte '+state.readingAt[m.id]:'Abrir aula')+icon('ArrowRight',16))+practice+'</div>':(next?link('aula/'+next.id,'Estudar primeiro · '+esc(next.title),'inline'):'')+explore(m.id)}</div></details>`
+ <div class="actions">${link('aula/'+m.id,(done||review?'Rever aula':state.readingAt?.[m.id]?'Continuar na parte '+state.readingAt[m.id]:'Abrir aula')+icon('ArrowRight',16))+practice}${reverse.access(m.id)?reverse.shortcut(m.id):''}</div></div></details>`
  }).join('')}</div></section>`
 }
 
@@ -410,7 +415,7 @@ function lesson(id){
  const index=`<label class="partPicker">Parte da aula
    <select id="part" name="part">${l.sections.map((x,i)=>`<option value="${i+1}" ${part===i+1?'selected':''}>${i+1} de ${total} · ${esc(x.title)}</option>`).join('')}</select></label>`
  const summary=`<section class="sideGuide">
-   <h2>${task?'Sua atividade':direct()?'Como demonstrar domínio':'Como avançar'}</h2>
+   <h2>${task?'Sua atividade':'Como demonstrar domínio'}</h2>
    <p>${task?'Escreva sua resposta e confira os comentários. Para avançar, alcance 80 de 100 pontos e resolva os alertas de revisão.':ruleFor(id)}</p>
    ${task?'<small>Você pode guardar um rascunho e voltar depois.</small>':`<small>${esc(state.profile.school)} · ${plans[state.profile.school].length} níveis na prova</small>${button('profile','Ajustar objetivo','textlink')}`}
    <div class="actions">${actions}</div>
@@ -421,7 +426,8 @@ function lesson(id){
    <p class="lead">${esc(g?.goal||l.objective)}</p>
    ${id==='D60.M01'?'<p class="callout">Confira a data indicada pela questão. A <a class="inline" href="https://planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc142.htm" target="_blank" rel="noreferrer">EC 142/2026 (abre em outra aba)</a> mudou a competência ferroviária. Compare o texto anterior com o atual na parte 3.</p>':''}
    ${baseAdvice(id)}
-   <div class="actions lessonTools">${link('flashcards/'+id,'Cartões','inline')}${link('diagnostico/'+id,'Diagnóstico opcional','inline')}${link('ajuda/'+id,'Preciso de ajuda','inline')}</div>
+   ${reverse.lesson(id)}
+   <div class="actions lessonTools">${reverse.access(id)?reverse.shortcut(id):''}${link('flashcards/'+id,'Cartões','inline')}${link('diagnostico/'+id,'Diagnóstico opcional','inline')}${link('ajuda/'+id,'Preciso de ajuda','inline')}</div>
    ${button('depthJump',icon('BookOpen',17)+(m.topics.length===1?'Ver aprofundamento':'Ver '+m.topics.length+' aprofundamentos'),'inline')}
    ${g?`<details id="guide" ${part===1&&!whole&&state.profile.explanation!=='direct'?'open':''}><summary>Passo a passo e exemplo rápido</summary>${starterGuide(g,esc,button)}</details>`:''}
    <div class="sectionNav">${index}${button('whole',whole?'Uma parte por vez':'Ver aula inteira','inline')}</div>
@@ -515,7 +521,7 @@ function setupExam(id){
  <p class="sub">${plans[state.profile.school].map((v,i)=>v+' no nível '+(i+1)+' ('+levels[i].toLowerCase()+')').join(' · ')}</p><div class="actions">${button('close','Voltar','btn ghost')+button('startExam:'+id,'Iniciar prova '+icon('ArrowRight',16))}</div>`)
 }
 function start(id,mode,level=1,skill='',format=state.profile.format){
- if(mode==='practice'&&state.sessions.exam?.module===id)return pop('Prova em andamento',examNotice())
+ if(mode==='practice'&&independentExam()&&state.sessions.exam.module===id)return go('aula/'+id)
  if(state.sessions[mode]){
   const s=state.sessions[mode]
   return pop('Tentativa em andamento',`<p>Há uma tentativa aberta em ${esc(byId[s.module].title)}. Você pode retomá-la ou descartar esta tentativa para começar outra.</p>${mode==='exam'&&s.formCode&&s.formCode!=='classic'?'<p>Descartar apaga suas respostas. Ao recomeçar este módulo, você verá o mesmo caderno. Para receber o resultado, retome e entregue a prova.</p>':''}
@@ -536,7 +542,7 @@ function practice(){
  <select id="practiceSubject">${choices.map(d=>`<option value="${d.id}" ${selected===d.id?'selected':''}>${d.id} · ${esc(d.title)}</option>`).join('')}</select></label>
  <p>Para escrever e revisar um texto, abra a ${link('redacao','Oficina de discursivas','inline')}.</p></div>`+
  [selected].map(id=>`<section class="block">${cardhead(subjects[id].title)}<div class="card rows">${listModules(id).filter(m=>content[m.id]).map(m=>`<div class="row flexwrap">${row(badge(can(m.id)?'BookOpen':'LockKeyhole',can(m.id)?'jade':'neutral'),m.title,!can(m.id)?'Requer aprovação no módulo anterior':passed(state,m.id)?'Aprovado · Revisão disponível':'Módulo '+m.id.slice(-2),'')}
- ${!can(m.id)?link('materia/'+id,'Ver trilha','inline'):!state.studied[m.id]&&!direct()?link('aula/'+m.id,'Estudar aula '+icon('ArrowRight',15),'btn ghost'):'<div class="actions">'+link('aula/'+m.id,'Aula','inline')+button('configure:'+m.id,'Treinar','btn ghost')+button('exam:'+m.id,'Fazer prova')+'</div>'}</div>`).join('')}</div></section>`).join('')+
+ ${!can(m.id)?link('materia/'+id,'Ver trilha','inline'):'<div class="actions">'+link('aula/'+m.id,'Aula','inline')+button('configure:'+m.id,'Treinar','btn ghost')+button('exam:'+m.id,'Fazer prova')+'</div>'}</div>`).join('')}</div></section>`).join('')+
  '<p class="muted">Questões autorais. A banca do seu perfil serve como referência de estudo. A regra de aprovação é da plataforma.</p>'
 }
 function optionReview(q,choice){
@@ -572,7 +578,7 @@ function question(s){
  const option=(x,j)=>`<label class="option ${checked&&j===q.answer?'right':''}"><input type="radio" name="choice" value="${j}" ${checked?'disabled':''} ${choice===j?'checked':''}><span>${String.fromCharCode(65+j)}</span>${esc(x)}</label>`
  const total=s.items.length,done=Object.values(s.answers).filter(x=>x!=null).length
  return back('praticar','Pausar e sair')+title(exam?'Prova de passagem':'Treino rápido',byId[s.module].title+' · '+s.school+' · '+s.format,button('voice',icon('Volume2')+'Ouvir questão','btn ghost'))+
- `<div class="reading"><div class="card prose question"><div class="spread"><strong>Questão ${pad(i+1)} de ${total}</strong>${exam?button('mark',icon(s.marked[q.id]?'BookmarkCheck':'Bookmark',17)+(s.marked[q.id]?'Revisar depois':'Marcar'),'inline'):'<small>L'+q.level+' · '+levels[q.level-1]+'</small>'}</div>
+ `${s.consultation?'<p class="callout amber">Prova com consulta · prática sem nota de domínio.</p>':''}<div class="reading"><div class="card prose question"><div class="spread"><strong>Questão ${pad(i+1)} de ${total}</strong>${exam?button('mark',icon(s.marked[q.id]?'BookmarkCheck':'Bookmark',17)+(s.marked[q.id]?'Revisar depois':'Marcar'),'inline'):'<small>L'+q.level+' · '+levels[q.level-1]+'</small>'}</div>
  <progress aria-label="Posição na atividade" value="${i+1}" max="${total}"></progress><div id="listen"><fieldset><legend>${examText(q)}${q.proposal?`<span class="proposition">${esc(asJudgment(q.prompt,q.proposal))}</span>`:''}</legend>
  ${q.options.map(option).join('')}</fieldset></div>
  <div class="actions minor">${checked?'':button('clearChoice','Limpar escolha','inline')}${exam||checked?'':button('hint',icon('Lightbulb',17)+'Ver dica','inline')}
@@ -600,17 +606,17 @@ function result(s){
  const counts=Object.fromEntries([...new Set(s.items.map(q=>q.level))].map(n=>[n,s.items.filter(q=>q.level===n)]))
  const canAdvance=approved&&next&&content[next.id]&&guidedEligible(next.id)
  const missing=Math.max(0,Math.ceil(r.n*4/5)-r.ok)
- const message=!exam?'Treino formativo. Esta tentativa não concede nota de domínio.':
-   approved?'Nota de domínio adquirida · '+pct(r.ok,r.n)+'. '+(canAdvance?'Próxima aula liberada — '+next.title:seq.every(x=>signed(x.id))?'Matéria concluída.':'A aprovação vale para este módulo e sua matriz. Outros pré-requisitos permanecem como estavam.'):
+ const message=r.assisted?'Tentativa com consulta. Suas respostas e a correção ficam disponíveis para estudar. Para obter domínio, faça outra prova sem consultar o conteúdo.':!exam?'Treino formativo. Esta tentativa não concede nota de domínio.':
+   approved?'Nota de domínio adquirida · '+pct(r.ok,r.n)+'. '+(canAdvance?'Próxima aula sugerida · '+next.title:seq.every(x=>signed(x.id))?'Matéria concluída.':'A aprovação vale para este módulo e sua matriz. Outros pré-requisitos permanecem como estavam.'):
    'Resultado da tentativa — não aprovado. '+(missing?('Para chegar a 80%, '+(missing===1?'faltou um acerto.':'faltaram '+missing+' acertos.')):'O percentual global foi suficiente. Falta atingir o mínimo em uma habilidade.')+
    (passed(state,s.module)?' Sua aprovação anterior permanece válida.':' Sem nota de domínio. Você pode revisar e tentar de novo.')
  const criteria=(r.checks||[]).map(c=>`<p class="callout ${5*c.ok>=4*c.n?'sage':'amber'}"><b>${esc(c.skill)}</b><br>${c.ok} de ${c.n} acertos. Mínimo de ${Math.ceil(.8*c.n)} para avançar.</p>`).join('')
  const breakdown=r.objectives?.length?`<details class="breakdown"><summary>Ver o resultado por habilidade</summary>${expanded[m.id]?'<p>Quando a questão envolve mais de um assunto, ela conta uma vez na parte inicial. Na correção, você pode rever a primeira parte em que sua resposta divergiu.</p>':''}${r.objectives.map(o=>`<div class="spread gap"><span>${esc(o.title)} · <b>${o.ok} de ${o.n}</b></span>${o.section?button('reviewPart:'+m.id+':'+o.section,'Rever parte '+o.section,'inline'):link('aula/'+m.id,'Rever aula','inline')}</div>`).join('')}</details>`:''
  return back('evolucao','Minha evolução')+title(approved?'Módulo aprovado':exam?'Resultado da prova':'Treino concluído',m.title+' · '+dt(s.finished))+
- `<div class="card prose"><div class="resultbig">${r.ok} de ${r.n} <span>${pct(r.ok,r.n)}</span></div><p>${r.wrong} erros · ${r.blank} em branco</p><p>${esc(message)}</p><small>${esc(studyModes[originMode(s.origin)])} · ${esc(s.school)} · ${esc(s.formCode||s.origin?.edition||'Edição anterior')}</small>
- ${direct()&&next&&!canAdvance?link('aula/'+next.id,'Estudar o próximo módulo','inline'):''}${criteria}${breakdown}
+ `<div class="card prose"><div class="resultbig">${r.ok} de ${r.n} <span>${pct(r.ok,r.n)}</span></div><p>${r.wrong} erros · ${r.blank} em branco</p><p>${esc(message)}</p><small>${s.consultation?'Consulta · ':''}${esc(studyModes[originMode(s.origin)])} · ${esc(s.school)} · ${esc(s.formCode||s.origin?.edition||'Edição anterior')}</small>
+ ${next&&!canAdvance?link('aula/'+next.id,'Estudar o próximo módulo','inline'):''}${criteria}${breakdown}
  <div class="levelscores">${Object.entries(counts).map(([n,items])=>`<small>L${n} · ${items.filter(x=>s.answers[x.id]===x.answer).length}/${items.length}</small>`).join('')}</div>
- <div class="actions">${canAdvance?link('aula/'+next.id,'Avançar '+icon('ArrowRight',16)):can(m.id)?button('exam:'+m.id,exam?'Nova tentativa':'Fazer prova'):button('profile','Rever objetivo')}${link('aula/'+m.id,'Rever aula','btn ghost')}${wrong.length?button('retry:'+s.id+':'+s.items.indexOf(wrong[0]),'Treinar dificuldade','btn ghost'):''}</div></div>
+ <div class="actions">${canAdvance?link('aula/'+next.id,'Avançar '+icon('ArrowRight',16)):can(m.id)?button('exam:'+m.id,exam?'Nova tentativa':'Fazer prova'):button('profile','Rever objetivo')}${link('aula/'+m.id,'Rever aula','btn ghost')}${reverse.access(m.id)?reverse.shortcut(m.id):''}${wrong.length?button('retry:'+s.id+':'+s.items.indexOf(wrong[0]),'Treinar dificuldade','btn ghost'):''}</div></div>
  <section class="block"><h2>Correção comentada</h2><div class="card rows">${s.items.map((q,i)=>{
  const good=s.answers[q.id]===q.answer
  return `<details class="module"><summary class="row">${row(badge(good?'Check':'Lightbulb',good?'jade':'orange'),pad(i+1)+' · '+(q.objective||q.skill),good?'Acerto':s.answers[q.id]==null?'Em branco':'Revisar',icon('ChevronDown'))}</summary><div class="details prose"><p class="preserve">${esc(q.prompt+(q.context?' '+q.context:''))} ${q.proposal?'Proposta — '+esc(q.proposal):''}</p>${feedback(q,s.answers[q.id])}</div></details>`
@@ -622,8 +628,8 @@ function lab(){
  return title('Oficina de discursivas','Leia o exemplo, responda à proposta e use os comentários para reescrever.')+
  `<section class="card prose"><h2>Aprova Escrita</h2>
  <p>Escolha uma das seis faixas de estudo e uma dificuldade de D1 a D7. Planeje a resposta, escreva e compare sua versão com o espelho de correção.</p>
- <div class="actions">${link('escrita','Escolher proposta')}${link('escrita/receita','Discursivas da Receita Federal','btn ghost')}</div>
- ${essayLab.resume()}</section><h2>Cinco oficinas com progressão</h2><div class="card rows">${listModules('D05').map(m=>{
+ <div class="actions">${link('escrita','Escolher proposta')}${link('reverso/D05.M01','Começar com uma questão','btn ghost')}${link('escrita/receita','Discursivas da Receita Federal','btn ghost')}</div>
+ ${essayLab.resume()}</section><h2>Cinco oficinas para escolher</h2><div class="card rows">${listModules('D05').map(m=>{
  const t=taskFor(m.id),active=openable(m.id)
  return link(active?(state.drafts[m.id]?.trim()?'texto/':'aula/')+m.id:'materia/D05',row(badge(active?'PenLine':'Lock',active?'purple':'neutral'),m.id.slice(-2)+' · '+t.title,active?(state.drafts[m.id]?.trim()?'Continuar texto · ':'')+m.title+' · '+t.genre+' · '+t.minWords+' a '+t.maxWords+' palavras':'Conclua a proposta anterior com 80% para avançar.'),'row')
  }).join('')}</div><p class="muted">As cinco propostas são autorais. A análise local oferece uma estimativa por critérios. Uma paráfrase válida pode precisar de leitura humana.</p>`+essayHistory()
@@ -636,7 +642,7 @@ function editor(id){
  return back('aula/'+id,'Voltar à aula')+title(t.title,t.genre+' · '+t.theme,button('voice',icon('Volume2',17)+'Ouvir proposta','btn ghost'))+`<div class="reading"><div class="card prose"><h2>Proposta</h2><p id="essayPrompt">${esc(t.prompt)}</p><details><summary>Critérios da correção</summary><p>O conteúdo vale 60 pontos, em quatro quesitos de 15. O atendimento ao comando vale 15, a organização vale 15 e a linguagem vale 10. A análise usa indícios do texto e pode exigir revisão.</p></details>
  <label>Sua resposta<textarea id="writing" rows="11" maxlength="16000" placeholder="Escreva sua resposta aqui…">${esc(state.drafts[id])}</textarea></label>
  <div class="spread gap"><small><span id="words">${(state.drafts[id]||'').trim().split(/\s+/).filter(Boolean).length}</span> palavras · Faixa de ${t.minWords} a ${t.maxWords}</small>${button('evaluate:'+id,'Corrigir texto '+icon('ArrowRight',17))}</div>
- <small class="sub">A estimativa é local. Com 80 de 100 pontos e sem alertas de revisão, a próxima proposta é liberada.</small></div>
+ <small class="sub">A estimativa é local. Com 80 de 100 pontos e sem alertas de revisão, você conquista a aprovação nesta oficina.</small></div>
  <aside class="card studybox" aria-label="Controles da atividade"><h2>Como desenvolver</h2><p>${esc(t.guide)}</p>${t.hints.map((h,i)=>`<details><summary>Dica ${i+1}</summary><p>${esc(h)}</p></details>`).join('')}<details><summary>Exemplo de outro tema</summary><p>${esc(t.example)}</p></details></aside></div>`
 }
 function responsePage(e){
@@ -704,7 +710,7 @@ function notebook(){
  <section class="block">${cardhead(mistakes.length+' registros',`<select id="errFilter" aria-label="Filtrar erros"><option value="">Todos os módulos</option>${tags.map(t=>'<option value="'+t+'">'+esc(byId[t].title)+'</option>').join('')}</select>`)}
  <div class="card rows">${mistakes.map(({q,s,choice,when})=>`<details class="module" data-module="${s.module}"><summary class="row">${row(badge('Lightbulb','orange'),q.skill,dt(when)+' · '+byId[s.module].title+' · L'+q.level+(choice==null?' · Em branco':''),icon('ChevronDown'))}</summary>
  <article class="details prose"><p class="preserve">${esc(q.prompt+(q.context?' '+q.context:''))} ${q.proposal?'Proposta — '+esc(q.proposal):''}</p>${feedback(q,choice)}<label>Minha anotação<textarea data-note="${esc(q.id)}" rows="2" maxlength="2000">${esc(state.notes[q.id])}</textarea></label>
- <div class="actions">${button('retry:'+s.id+':'+s.items.indexOf(q),'Treinar novamente')}${link('aula/'+s.module,'Rever aula','inline')}</div></article></details>`).join('')}</div></section>`)
+ <div class="actions">${button('retry:'+s.id+':'+s.items.indexOf(q),'Treinar novamente')}${link('aula/'+s.module,'Rever aula','inline')}${reverse.shortcut(s.module)}</div></article></details>`).join('')}</div></section>`)
 }
 function sources(){
  const selected=catalog.boards.find(b=>b.name===state.profile.board)
@@ -759,7 +765,7 @@ function ideaFor(id){
  return prior&&openable(prior)?prior:id
 }
 function baseAdvice(id){
- if(!direct()||guidedEligible(id))return ''
+ if(guidedEligible(id))return ''
  if(state.hiddenBases?.includes(id))return button('showBase:'+id,'Mostrar sugestão de revisão','inline')
  return `<section class="worked"><b>Antes de começar</b><p>Há fundamentos sem aprovação registrada. Se ajudar, reveja ${esc(byId[ideaFor(id)].title)} e volte a esta parte.</p>
  <div class="actions">${link('ajuda/'+id,'Revisão curta','inline')}${button('hideBase:'+id,'Ir direto ao assunto','inline')}</div></section>`
@@ -769,7 +775,7 @@ function helpPage(id,diagnose){
  const g=guides[basis]??lessons[basis].guide,check=g?.check
  const part=state.readingAt?.[id]||1
  const nav=link('aula/'+id,'Voltar à parte '+part,'btn ghost')
- const options=`<div class="actions">${nav}${link('topico/'+m.topics[0].id,'Outra explicação','inline')}${direct()&&content[id]?button('exam:'+id,'Fazer avaliação direta','inline'):''}</div>`
+ const options=`<div class="actions">${nav}${link('topico/'+m.topics[0].id,'Outra explicação','inline')}${content[id]?button('exam:'+id,'Fazer avaliação direta','inline'):''}</div>`
  if(diagnose&&check)return back('aula/'+id,m.title)+title('Diagnóstico opcional','Uma pergunta de aquecimento sobre '+byId[basis].title+'. Você pode pular. Esta atividade não vale nota.',button('voice',icon('Volume2')+'Ouvir pergunta','btn ghost'))+
   `<section class="card prose" id="depthListen"><form id="diagnostic" data-id="${id}" data-basis="${basis}">
   <fieldset><legend>${esc(check.prompt)}</legend>${check.choices.map((v,i)=>`<label class="option"><input type="radio" name="response" value="${i}" required><span>${String.fromCharCode(65+i)}</span>${esc(v)}</label>`).join('')}</fieldset>
@@ -784,7 +790,7 @@ function helpPage(id,diagnose){
 }
 function checkDiagnostic(form,index){
  const {id,basis}=form.dataset
- if(state.sessions.exam||!openable(id)||!openable(basis)||form.hidden)return
+ if(independentExam()||!openable(id)||!openable(basis)||form.hidden)return
  const check=(guides[basis]??lessons[basis].guide).check
  if(!check.choices[index])return
  const correct=check.correct===index
@@ -797,12 +803,14 @@ function checkDiagnostic(form,index){
  output.focus()
 }
 function examNotice(){
- return `<p>Termine a prova para consultar os materiais relacionados e as correções. As respostas já marcadas estão preservadas.</p>${link('prova','Retomar prova')}`
+ return `<p>Você pausou a prova. As respostas e a posição estão guardadas. Para estudar este conteúdo agora, mude a tentativa para prática com consulta. Ela continuará com correção e resultado, sem conceder domínio. Essa mudança vale só para esta tentativa e não pode ser desfeita.</p>
+ <p>Ajustar a leitura, ouvir a questão ou usar o rascunho mantém a prova independente.</p>
+ <div class="actions">${link('prova','Retomar prova')}${button('consult','Quero consultar o conteúdo','btn ghost')}${link('materias','Explorar a biblioteca','inline')}</div>`
 }
 function protectedByExam(view,id){
  const exam=state.sessions.exam
- if(!exam)return false
- if(['diagnostico','ajuda','erros','balanco'].includes(view))return true
+ if(!independentExam())return false
+ if(['diagnostico','ajuda','erros','balanco','simulados','simulado','flashcards','reverso','tribunais'].includes(view))return true
  if(['aula','topico'].includes(view))return id?.slice(0,7)===exam.module
  if(view==='treino')return state.sessions.practice?.module===exam.module
  if(view==='resultado')return state.history.some(s=>s.id===id&&s.module===exam.module)
@@ -820,6 +828,8 @@ function render(keep=false){
  const m=known?byId[id]:null
  let body
  if(protectedByExam(view,id))body=title('Prova em andamento')+'<section class="card prose">'+examNotice()+'</section>'
+ else if(view==='tribunais')body=tribunals.page()
+ else if(view==='reverso')body=reverse.page(id)
  else if(view==='editais')body=planner.page()
  else if(view==='foco')body=planner.editor(id)
  else if(view==='flashcards')body=memory.page(id)
@@ -834,7 +844,10 @@ function render(keep=false){
    body=lesson(id)
   } else body=discipline(subjects[m.discipline],id)
  }
- else if(view==='topico'&&Object.hasOwn(depthData,id))body=openable(id.slice(0,7))?study.topic(id):discipline(subjects[id.slice(0,3)],id)
+ else if(view==='topico'&&Object.hasOwn(depthData,id)){
+   const mid=id.slice(0,7)
+   body=study.topic(id)+(units09[mid]?.topic===id?'<div class="actions">'+reverse.shortcut(mid,'btn ghost')+'</div>':'')
+ }
  else if(view==='simulados')body=study.hub(Object.hasOwn(depthData,id)&&openable(id.slice(0,7))?id:'',id==='edital',id)
  else if(view==='simulado')body=study.running()
  else if(view==='balanco'&&/^\d+$/.test(id))body=study.result(id)
@@ -843,10 +856,10 @@ function render(keep=false){
  else if(view==='resultado'){const s=state.history.find(h=>h.id===id);body=s?result(s):evolution()}
  else if(view==='escrita')body=essayLab.page(id,route()[2])
  else if(view==='redacao')body=lab()
- else if(view==='texto')body=m&&taskFor(id)&&openable(id)&&(direct()||state.studied[id])?editor(id):lab()
+ else if(view==='texto')body=m&&taskFor(id)&&openable(id)?editor(id):lab()
  else if(view==='correcao'){const e=state.essays.find(h=>h.id===id);body=e?responsePage(e):lab()}
- else if(view==='evolucao')body=evolution()
- else if(view==='erros')body=notebook()
+ else if(view==='evolucao')body=evolution()+reverse.history()
+ else if(view==='erros')body=notebook()+reverse.history()
  else if(view==='fontes')body=sources()
  else body=home()
  const today=new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'})
@@ -866,7 +879,11 @@ function render(keep=false){
  bindTextLab(root)
  study.bind()
  planner.bind()
- if(view==='flashcards')memory.bind(root)
+ if(!protectedByExam(view,id)){
+   if(view==='flashcards')memory.bind(root)
+   if(view==='reverso')reverse.bind(id)
+   if(view==='tribunais')tribunals.bind()
+ }
  if(state.modeRecovered){delete state.modeRecovered;notify('Modo desconhecido. Restauramos a trilha guiada e preservamos seus resultados.')}
  document.title=($('#main h1')?.textContent||'Estudos')+' · Aprova'
  if(!keep){
@@ -888,7 +905,8 @@ function act(action,trigger){
  if(key.startsWith('mock')||key==='spellMock')return study.action(key,id,item=>reader.play(trigger,item.proposal?spell(item.proposal):item.options.map((x,i)=>'Opção '+String.fromCharCode(65+i)+'. '+spell(x)).join('\n'),state.profile.rate||1))
  if(['activate','focusSchool','planReset','pin','later','exportPlan','exportFocus'].includes(key))return planner.action(key,id)
  switch(key){
- case 'explore':planner.setMode('free');go((idx==='topico'?'topico/':'aula/')+id);break
+ case 'consult':if(independentExam())pop('Transformar em prática com consulta?',`<p>Você conservará as respostas e o caderno. Mesmo com 80% ou mais, esta tentativa não contará como aprovação.</p><div class="actions">${button('close','Cancelar','btn ghost')+button('acceptConsult','Confirmar consulta')}</div>`);break
+ case 'acceptConsult':if(independentExam()){allowConsultation(state.sessions.exam);save();render();notify('Consulta registrada. A prova foi mantida como prática.')}break
  case 'hideBase':state.hiddenBases=[...new Set([...(state.hiddenBases||[]),id])];next();break
  case 'showBase':state.hiddenBases=(state.hiddenBases||[]).filter(x=>x!==id);next();break
  case 'depthJump':$('.depthList h2')?.focus();break
@@ -941,7 +959,7 @@ function act(action,trigger){
  case 'next':if(s.pos<s.items.length-1){s.pos++;next()}else if(s.mode==='practice'&&s.checked[q.id])finish(s);break
  case 'confirmSubmit':{
    const blanks=s.items.filter(x=>s.answers[x.id]==null).length
-   pop('Entregar prova?',`<p>${s.items.length-blanks} de ${s.items.length} respondidas · ${blanks} em branco · ${s.items.filter(x=>s.marked[x.id]).length} marcadas para revisão.</p><p>Ao confirmar, as questões sem resposta valem zero e a tentativa será encerrada.</p><div class="actions">${button('close','Voltar à prova','btn ghost')+button('finish:'+s.id,'Confirmar entrega')}</div>`);break
+   pop('Entregar prova?',`<p>${s.items.length-blanks} de ${s.items.length} respondidas · ${blanks} em branco · ${s.items.filter(x=>s.marked[x.id]).length} marcadas para revisão.</p>${s.consultation?'<p>Esta tentativa com consulta não concede domínio.</p>':''}<p>Ao confirmar, as questões sem resposta valem zero e a tentativa será encerrada.</p><div class="actions">${button('close','Voltar à prova','btn ghost')+button('finish:'+s.id,'Confirmar entrega')}</div>`);break
  }
  case 'finish':if(s?.mode==='exam'&&s.id===id)finish(s);break
  case 'retry':{const old=[...state.history,state.sessions.practice].find(h=>h?.id===id),item=old.items[Number(idx)];start(old.module,'practice',item.level,item.skill);break}
@@ -1008,6 +1026,7 @@ document.addEventListener('change',async e=>{
  const el=e.target
  if(el.id==='studyMode'){
    planner.setMode(el.value)
+   if(el.value==='reverse')return go('reverso')
    render(true);$('#studyMode')?.focus()
    notify(studyModes[studyMode(state)]+' ativado. Suas notas foram preservadas.')
    return

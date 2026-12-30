@@ -9,3 +9,11 @@ A restauração valida o formato, as referências, os vínculos, as versões e a
 O usuário controla o código e as chaves de resposta no próprio dispositivo. As restrições de interface evitam revelar respostas durante uma prova no fluxo normal. Elas não substituem supervisão ou certificação independente.
 
 **Antes de publicar uma alteração**, inspecione o diff, o inventário de fontes, autorizações de uso, o HTML gerado e os diretórios a publicar. Exclua backups, anotações, arquivos de teste com dados reais, segredos, prompts privados e configurações locais. O pacote gerado inclui os avisos das fontes e dos ícones. O registro de teste usa somente dados sintéticos. Para reportar falha, informe versão, navegador, rota e passos reproduzíveis sem anexar o histórico de uma pessoa.
+
+## Estudo reverso, preferências e tribunais na edição 0.9
+
+Rascunhos, confiança, indicação de dificuldade, favoritos, revisões, sessões de tribunais e preferências de leitura ficam no mesmo perfil local de estudo. Uma cópia do progresso pode incluir esses dados. Guarde-a em local privado. Para comunicar um problema, indique versão, rota, ID e passos com um exemplo fictício. Não anexe o histórico real, textos ou dados de inscrição.
+
+Os caminhos de consulta ajudam a distinguir prática de avaliação independente. O código e o acervo viajam no HTML. Quem controla o aparelho também controla armazenamento, relógio e ferramentas de desenvolvimento. Esse modelo não oferece inviolabilidade de prova, fiscalização externa ou credencial profissional. Abrir um portal de referência sai do uso offline e sujeita a visita às regras do portal.
+
+Os testes usam perfis sintéticos e cobrem texto hostil e inconsistências em registros de teste. Eles não constituem auditoria independente de segurança. Prefira revisar a versão e conferir o hash da cópia que pretende usar.

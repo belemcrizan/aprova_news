@@ -1,0 +1,240 @@
+{
+  "date": "2026-12-30",
+  "baselineCommit": "264a44418d370c73721d79a74197807a0f4cf2a4",
+  "implementationCommit": "294bcdabb92a188a4dfa1719680c43203f7af969",
+  "releaseTarget": "0.8.0",
+  "delivery": "pilot",
+  "scope": "Provas de passagem nos 346 módulos com cinco situações recorrentes por forma",
+  "inventoryBefore": {
+    "tests": 194,
+    "offlineBytes": 3897733,
+    "contextsPerTargetForm": 5,
+    "mockItems": 910,
+    "reserveCapacity": 30156
+  },
+  "inventoryAfter": {
+    "axes": 10,
+    "subjects": 60,
+    "modules": 364,
+    "objectiveModules": 359,
+    "essayWorkshops": 5,
+    "topics": 594,
+    "examples": 2999,
+    "mockItems": 910,
+    "cards": 618,
+    "boardProfiles": 32,
+    "reserveCapacity": 30156,
+    "forms": 718,
+    "expandedModules": 346,
+    "expandedForms": 692,
+    "newCases": 1384,
+    "newCasesPerForm": 2,
+    "newStimuli": 1384,
+    "newObjectiveOperationKeys": 1384,
+    "newCasesByLevel": {
+      "L2": 692,
+      "L3": 692
+    },
+    "correctExplanations": 1384,
+    "distractorExplanations": 5536,
+    "contextsPerTargetForm": 7,
+    "recurringContextsPerTargetForm": 5
+  },
+  "editorialChecks": {
+    "warnings": {
+      "command": 12,
+      "emphasis": 16
+    },
+    "pendingExternalReview": 1384,
+    "distinctContextTarget": 0.8,
+    "targetMetForExpandedForms": false
+  },
+  "checks": {
+    "tests": 202,
+    "failures": 0,
+    "skipped": 0,
+    "boundaryExams": 10770,
+    "additionalQuantitativeChecks": 116,
+    "browserRuns": 34,
+    "axeRuns": 158,
+    "axeViolationsDetected": 0,
+    "progressReplay": {
+      "attempts": 359,
+      "items": 10770,
+      "bytes": 1130249,
+      "codeUnits": 1129527,
+      "serializeMs": 26,
+      "parseReplayCompareMs": 576
+    }
+  },
+  "performance": {
+    "0.7": {
+      "arquivo": {
+        "abertura": [
+          219.5,
+          227.3
+        ],
+        "parte": [
+          11.5,
+          16
+        ],
+        "heap": [
+          14300000.0,
+          14300000
+        ],
+        "busca": [
+          17.95,
+          21.1
+        ],
+        "item": [
+          6.6,
+          15.2
+        ],
+        "entrega": [
+          20.75,
+          27.8
+        ],
+        "restaurar": [
+          177.7,
+          193.3
+        ],
+        "escrita": [
+          3.45,
+          4.6
+        ]
+      },
+      "servidor": {
+        "abertura": [
+          208.9,
+          324.8
+        ],
+        "parte": [
+          11.35,
+          12.9
+        ],
+        "heap": [
+          14300000.0,
+          14300000
+        ],
+        "busca": [
+          18.2,
+          20.9
+        ],
+        "item": [
+          7.0,
+          13.5
+        ],
+        "entrega": [
+          22.85,
+          27.6
+        ],
+        "restaurar": [
+          163.25,
+          227.3
+        ],
+        "escrita": [
+          4.05,
+          56.1
+        ]
+      }
+    },
+    "0.8": {
+      "arquivo": {
+        "abertura": [
+          277.45,
+          435.6
+        ],
+        "parte": [
+          12.3,
+          21.5
+        ],
+        "heap": [
+          17100000.0,
+          17100000
+        ],
+        "busca": [
+          19.15,
+          40.3
+        ],
+        "item": [
+          9.25,
+          21.4
+        ],
+        "entrega": [
+          24.75,
+          144.4
+        ],
+        "restaurar": [
+          227.5,
+          348.3
+        ],
+        "escrita": [
+          4.2,
+          5.5
+        ]
+      },
+      "servidor": {
+        "abertura": [
+          166.7,
+          209.1
+        ],
+        "parte": [
+          11.2,
+          13.7
+        ],
+        "heap": [
+          17100000.0,
+          17100000
+        ],
+        "busca": [
+          22.95,
+          26.9
+        ],
+        "item": [
+          7.4,
+          15.4
+        ],
+        "entrega": [
+          22.5,
+          149.4
+        ],
+        "restaurar": [
+          138.3,
+          240.5
+        ],
+        "escrita": [
+          3.65,
+          9.2
+        ]
+      }
+    }
+  },
+  "offlineBytes": 4584216,
+  "sha256": "5d8ce56f7e626842e329379653ff0c0297dec07e11ce743c3fd01be2d835fccd",
+  "gateDefinition": "docs/EXECUCAO_08.md",
+  "gates": {
+    "G0": "PASS",
+    "G1": "PASS",
+    "G2": "PASS",
+    "G3": "PARCIAL",
+    "G4": "PENDENTE",
+    "G5": "PARCIAL",
+    "G6": "PARCIAL",
+    "G7": "PARCIAL",
+    "G8": "PASS_NOVOS",
+    "G9": "PARCIAL",
+    "G10": "REGRESSAO_PASS",
+    "G11": "REGRESSAO_PASS",
+    "G12": "PASS_ESCOPO",
+    "G13": "PARCIAL",
+    "G14": "PASS",
+    "G15": "MEDIDO",
+    "G16": "REGRESSAO_PASS",
+    "G17": "PENDENTE",
+    "G18": "PASS_ESCOPO"
+  },
+  "independentTeachingReview": false,
+  "screenReadersTested": false,
+  "psychometricCalibration": false,
+  "deployed": false
+}

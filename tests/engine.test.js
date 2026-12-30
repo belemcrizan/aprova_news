@@ -159,16 +159,17 @@ for(const school of Object.keys(plans))for(const format of formats){
   })
 }
 
-test('Somente o envio de uma prova aprovada libera o dependente e o segundo envio é idempotente',()=>{
+test('Somente o envio de uma prova aprovada satisfaz a recomendação do dependente e o segundo envio é idempotente',()=>{
   const state=fresh()
   assert.equal(previous(first),null)
   assert.equal(previous(second),first)
   assert.throws(()=>previous('D01.M00'))
   assert.equal(unlocked(state,'D99.M01',lessons),false)
-  assert.throws(()=>start(state))
+  assert.equal(start(state).module,first)
   state.studied[first]=1
   state.studied[second]=1
-  assert.throws(()=>start(state,second))
+  assert.equal(start(state,second).module,second)
+  assert(!passed(state,first))
   const practice=start(state,first,4,'practice',4)
   assert.ok(practice.items.every(q=>q.level===4))
   respond(practice)
