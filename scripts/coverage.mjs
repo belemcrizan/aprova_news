@@ -2,9 +2,10 @@
 import assert from 'node:assert/strict'
 import {existsSync, readFileSync, writeFileSync} from 'node:fs'
 import {blueprints} from '../src/blueprints.js'
-import {depthData,depthItems,documentaryBank} from '../src/depthData.js'
+import {depthData,depthItems,documentaryBank,additionalBank} from '../src/depthData.js'
 import {memoryDeck} from '../src/memory.js'
-import {formModules,passageForm,auditForms} from '../src/forms.js'
+import {formsOf,objectiveIds as formModules} from './registry.mjs'
+import {auditForms} from '../src/forms.js'
 import {corpus} from '../src/corpus.js'
 import {additionalCorpus} from '../src/additional.js'
 import {courseData} from '../src/courseData.js'
@@ -142,13 +143,12 @@ if(old){
 const fileNames=Object.fromEntries(Object.entries(courseData).map(([id,row])=>[id,row.source]))
 const lessonLink=m=>m.name==='expanded'?`[${fileNames[m.id]}](../content/${fileNames[m.id]})`:`[${m.name}.js](../src/${m.name}.js)`
 const csvField=x=>'"'+String(x).replaceAll('"','""')+'"'
-const mockBank=[...depthItems,...documentaryBank]
+const mockBank=[...depthItems,...documentaryBank,...additionalBank]
 const deck=[...memoryDeck(depthData).values()]
 const recortes=[...corpus,...additionalCorpus]
 const reserve=levels.map((_,i)=>Math.max(...Object.values(plans).map(a=>a[i]||0)))
 const formCounts=new Map(formModules.map(id=>{
- const first=passageForm(id,[],reserve)
- const second=passageForm(id,[{module:id,mode:'exam',formCode:first.code}],reserve)
+ const [first,second]=formsOf(id,reserve)
  return [id,auditForms([...first.rows,...second.rows]).items]
 }))
 const formTotal=sum([...formCounts.values()],x=>x)
@@ -158,7 +158,7 @@ const byLevel=levels.map((name,i)=>[i+1,name,mockBank.filter(q=>q.level===i+1).l
 assert.deepEqual(Object.keys(depthData),topics.map(t=>t.id))
 assert.ok(topics.every(t=>byTopic(t.id).length&&depthData[t.id].examples.length===2))
 const csv=[
- ['modulo','assunto','registros_curriculares','arquivo','partes','exemplos','atividade','casos_exclusivos','origem_caso','estado','revisao_independente','mapa_integral','objetivos_foco','exemplos_adicionais','itens_simulado','arquivos_aprofundamento','cartoes','reserva_exclusiva_05','formas_independentes_05','modos_de_estudo'],
+ ['modulo','assunto','registros_curriculares','arquivo','partes','exemplos','atividade','casos_exclusivos','origem_caso','estado','revisao_independente','mapa_integral','objetivos_foco','exemplos_adicionais','itens_simulado','arquivos_aprofundamento','cartoes','reserva_exclusiva_06','formas_independentes_06','modos_de_estudo'],
  ...records.map(m=>[m.id,m.title,m.topics.map(t=>t.id).join(' '),fileNames[m.id]||m.name+'.js',
    m.sections,m.examples,m.kind,Number(!!courseData[m.id]?.transfer),courseData[m.id]?.caseSource||'',
    m.hasLesson?'pilot_available':'catalogued','blocked_review','pendente',
@@ -194,13 +194,13 @@ const exclusive=Object.values(courseData).filter(row=>row.transfer).length
 write('# Cobertura editorial do Aprova Concursos','',
   `A versão local reúne **${nl} módulos com aula** entre ${n} módulos do catálogo. Há ${ne} exemplos resolvidos nas aulas, ${no} módulos com atividade objetiva e ${nw} com proposta discursiva. Restam **${nc} módulos somente com ementa**.`,'',
   `Há **${Object.keys(depthData).length} aprofundamentos** com **${depthExamples} exemplos adicionais**. O total com as seções principais é **${ne+depthExamples} exemplos**. Os ${mockBank.length} itens do simulado têm enunciados próprios. Mudar a ordem ou o formato em uma das [${blueprints.length} bancas](BANCAS.md) não aumenta a contagem. Consulte [o mapa por subtópico](SUBTOPICOS.csv) e [os critérios de revisão](REVISAO.md).`,'',
-  `Os ${deck.length} cartões incluem ${Object.keys(depthData).length} exemplos reaproveitados. O banco de simulado mantém ${depthItems.length} itens e acrescenta ${documentaryBank.length} questões documentais. Os ${formTotal} itens exclusivos de [passagem](ASSESSMENT_SPEC.md) em ${formModules.join(' e ')} ficam fora do simulado. Cada um desses módulos tem duas formas, montadas conforme a escolaridade. Os demais seguem no piloto anterior.`,'',
-  `Há ${recortes.length} recortes de concursos com ${sum(recortes,d=>d.documents.length)} referências e ${sum(recortes,d=>d.requirements.length)} exigências catalogadas. Destes, ${corpus.length} têm banco documental de treino. Os recortes representam partes dos programas e aguardam revisão externa.`,'',
+  `Os ${deck.length} cartões incluem ${Object.keys(depthData).length} exemplos reaproveitados. O banco de simulado mantém ${depthItems.length} itens e acrescenta ${documentaryBank.length+additionalBank.length} questões documentais. Os ${formTotal} itens de reserva para [passagem](PROVAS_06.md) dos ${formModules.length} módulos objetivos ficam fora do simulado. Cada módulo tem duas formas montadas conforme a escolaridade. Há tarefas compostas que compartilham situações dentro de uma forma. Esse volume conta perguntas montáveis, não situações independentes ou equivalência de dificuldade.`,'',
+  `Há ${recortes.length} recortes de concursos com ${sum(recortes,d=>d.documents.length)} referências e ${sum(recortes,d=>d.requirements.length)} exigências catalogadas. Todos têm banco documental de treino. Os recortes representam partes dos programas e aguardam revisão externa.`,'',
   '## Distribuição editorial do simulado','',
   join(['Nível','Demanda planejada','Itens']), '| --- | --- | ---: |',
   ...byLevel.map(([i,name,n])=>join(['L'+i,name,n])),'',
   `O inventário acompanha os ${axes.length} eixos e as ${disciplines.length} disciplinas da [matriz curricular](../data/MASTER_CURRICULUM_CONCURSOS_BRASIL.md), versão ${catalog.version}. Seus ${nt} registros de subtópicos descrevem o programa. Um registro pode reunir várias habilidades. Os números abaixo indicam o que foi localizado nos arquivos do projeto. A cobertura pedagógica de cada subtópico permanece por verificar.`,'',
-  `O incremento inclui ${newCount} aulas em estado de piloto com ${exclusive} casos reservados à prova. O [CSV por módulo](COBERTURA.csv) indica os arquivos de autoria e os registros curriculares associados ao módulo. O [registro de execução](EXECUCAO.md) explicita as pendências. As recombinações dos casos não contam como novas questões editoriais independentes.`,'',
+  `O banco clássico inclui ${newCount} aulas em estado de piloto com ${exclusive} casos de aplicação reservados à prova. O [CSV por módulo](COBERTURA.csv) indica os arquivos de autoria e os registros curriculares associados ao módulo. O [registro de execução](EXECUCAO.md) explicita as pendências. As recombinações dos casos não contam como novas questões editoriais independentes.`,'',
   '## Como usar o inventário','',
   '- **Aula** exige objetivo e pelo menos uma seção com título e explicação. A coluna de exemplos conta seções que contêm um problema e sua solução. O texto-modelo da oficina fica fora dessa contagem.',
   `- **Objetiva** indica que o gerador produziu dois itens por nível em ${levels.length} níveis e o motor aceitou a estrutura das alternativas no formato de cinco opções. As formas de passagem reservadas são contadas à parte. A amostra não certifica o gabarito ou a dificuldade.`,
@@ -238,8 +238,8 @@ write(`- **Revisar cada objetivo.** Os ${nl} módulos com aula correspondem a ${
 const untagged=objective.filter(m=>!m.tagged)
 if(untagged.length) write(`- **Vincular os itens ao currículo.** Em ${untagged.length} módulos, a amostra incluiu itens sem identificador de subtópico válido do próprio módulo. Confira o vínculo no gerador e sua preservação nas tentativas.`)
 if(no) {
-  const ncq = sum(objective,m=>m.critical)
-  write(`- **Revisar as provas.** ${ncq ? `Há listas de competências críticas em ${ncq} dos ${no} módulos com questões objetivas.` : `Os ${no} módulos com questões objetivas ainda não identificam competências críticas no material.`} Defina quais competências exigem corte próprio e confira a quantidade de itens por competência em cada escolaridade. Audite duas formas independentes de cada prova, as justificativas e os distratores.`)
+  const ncq = sum(objective,m=>m.critical||m.id==='D08.M01')
+  write(`- **Revisar as provas.** ${ncq ? `Há critérios de competência crítica em ${ncq} dos ${no} módulos com questões objetivas.` : `Os ${no} módulos com questões objetivas ainda não identificam competências críticas no material.`} Defina quais competências exigem corte próprio e confira a quantidade de itens por competência em cada escolaridade. Audite duas formas independentes de cada prova, as justificativas e os distratores.`)
 }
 if(nw) write(`- **Revisar as discursivas.** Confronte as ${nw} propostas com exemplos de textos completos, incompletos e com paráfrases. Registre divergências entre a rubrica aplicada por uma pessoa e a estimativa automática.`)
 write('','## Registro do autor','',start+manual+end,'',

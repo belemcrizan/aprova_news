@@ -1,4 +1,4 @@
-"""Restaurar uma cópia sintética da edição 0.3.0 ou 0.4.0. Informe o HTML antigo como primeiro argumento."""
+"""Restaurar uma cópia sintética da edição 0.3.0, 0.4.0 ou 0.5.0. Informe o HTML antigo como primeiro argumento."""
 import os, sys
 from playwright.sync_api import sync_playwright
 from pathlib import Path
@@ -23,6 +23,21 @@ with sync_playwright() as pw:
     l('[data-do^="finish:"]').click()
     l('.resultbig').wait_for()
     assert 'aprovado' in l('h1').inner_text()
+    # A edição 0.5 identifica a origem da tentativa. As versões 0.3 e 0.4
+    # continuam pelo percurso original, sem depender desse campo opcional.
+    legacy_rail = (state()['history'][-1].get('origin') or {}).get('edition') == '0.5.0'
+    if legacy_rail:
+        p.evaluate('location.hash="aula/D60.M01"')
+        click('configure:D60.M01')
+        l('#trainForm button.btn').click()
+        l('.question').wait_for()
+        practice=state()['sessions']['practice']
+        assert practice['module']=='D60.M01'
+        assert any(q['skill']=='Polícia Ferroviária Federal' for q in practice['items'])
+        l('.option').nth(practice['items'][0]['answer']).click()
+        click('check')
+        click('next')
+        assert state()['sessions']['practice']['pos']==1
     p.evaluate('location.hash="aula/D46.M02"')
     click('exam:D46.M02')
     click('startExam:D46.M02')
@@ -49,6 +64,13 @@ with sync_playwright() as pw:
     l('.resultbig').wait_for()
     p.evaluate('location.hash="aula/D46.M02"')
     l('.depthList').wait_for()
+    if legacy_rail:
+        p.evaluate('location.hash="treino"')
+        l('.question').wait_for()
+        assert state()['sessions']['practice']==old['sessions']['practice']
+        assert practice['items'][1]['prompt'] in l('.question legend').text_content()
+        p.evaluate('location.hash="aula/D60.M01"')
+        l('.callout').filter(has_text='EC 142/2026').wait_for()
     assert not errors
-    print('OK backup legado → 0.5.0, aprovação, sigilo antes de entregar e retomada intactos.')
+    print('OK backup legado → 0.6.0, aprovação, sigilo antes de entregar e retomada intactos.')
     b.close()

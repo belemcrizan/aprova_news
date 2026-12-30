@@ -32,7 +32,7 @@ Para testar cada migração, use em `HTML_ANTERIOR` o caminho da cópia anterior
 
 ## Entrega, hospedagem e recuo
 
-A entrega de 0.5.0 consiste no código revisável e no build local. Não há publicação automática, credenciais de hosting ou configuração de projeto de nuvem neste lote. Uma eventual publicação requer escolha explícita do projeto e autorização de destino. Prepare uma pasta isolada contendo somente o HTML final como `index.html`. Inspecione as licenças embutidas e compare os bytes. Nunca use a raiz do repositório como pasta pública.
+A entrega de 0.6.0 consiste no código revisável e no build local. Não há publicação automática, credenciais de hosting ou configuração de projeto de nuvem neste lote. Uma eventual publicação requer escolha explícita do projeto e autorização de destino. Prepare uma pasta isolada contendo somente o HTML final como `index.html`. Inspecione as licenças embutidas e compare os bytes. Nunca use a raiz do repositório como pasta pública.
 
 Em uma prévia autorizada, verifique cabeçalhos, rotas por fragmento, ausência de recursos obrigatórios externos, atualização do cache e armazenamento por origem. Faça o percurso de prova, cartões, restauração e contraste com dados sintéticos. Registre identificador de versão, hash, URL, data e responsável. Em falha, recupere o build anterior na origem autorizada e confira o histórico separadamente. Preserve uma cópia do progresso antes de qualquer tentativa de retorno.
 

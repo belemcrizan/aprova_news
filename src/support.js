@@ -1,12 +1,14 @@
 // Preferências funcionais, sem coletar diagnóstico nem depender de serviços remotos.
 export const sizes = [1, 1.12, 1.25, 1.4, 1.6, 1.8, 2]
 export const rates = [0.65, 0.8, 1, 1.15, 1.3]
-const flags = ['dark','focusMode','spacious','plainFont','contrast','wholeLesson']
+const flags = ['dark','focusMode','spacious','plainFont','contrast','wholeLesson','narrowReading','explicitMath']
+const explanations={guided:'Guiado',visual:'Visual',direct:'Direto'}
 
 export function readingPreferences(source) {
   const prefs = Object.fromEntries(flags.map(k=>[k,source[k]===true || source[k]==='on']))
   prefs.zoom = sizes.includes(Number(source.zoom)) ? Number(source.zoom) : 1
   prefs.rate = rates.includes(Number(source.rate)) ? Number(source.rate) : 1
+  prefs.explanation = typeof source.explanation==='string'&&Object.hasOwn(explanations,source.explanation)?source.explanation:'guided'
   return prefs
 }
 
@@ -15,6 +17,7 @@ export function applyReading(profile, node=document.documentElement) {
   for(const name of flags)node.classList.toggle(name,prefs[name])
   node.classList.toggle('largeType',prefs.zoom>=1.4)
   node.style.setProperty('--zoom',prefs.zoom)
+  node.dataset.explanation=prefs.explanation
 }
 
 export function readingForm(profile) {
@@ -31,8 +34,14 @@ export function readingForm(profile) {
       ${select('zoom','Tamanho do texto',sizes,n=>Math.round(100*n)+'%')}
       ${select('rate','Ritmo da voz',rates,n=>n.toLocaleString('pt-BR')+'×'+(n===1?' · normal':''))}
     </div>
-    <div id="sample" class="sample">No número 42, o 4 vale 40. São quatro dezenas e duas unidades.</div>
+    <div>
+      ${select('explanation','Como acompanhar a explicação',Object.keys(explanations),name=>explanations[name])}
+      <small id="explanationHelp">Guiado abre as etapas iniciais. Visual destaca a sequência e os diagramas disponíveis. Direto começa pela síntese. Você pode abrir os exemplos em todos os modos.</small>
+    </div>
+    <div id="sample" class="sample" role="status" aria-live="polite" aria-atomic="true"></div>
     <div class="prefRows">
+      ${flag('explicitMath','Ler sinais por extenso','Mostra a leitura de expressões reconhecidas nos exemplos resolvidos. A voz sempre lê os sinais.')}
+      ${flag('narrowReading','Linhas mais curtas','Reduz a largura dos parágrafos das aulas e das questões.')}
       ${flag('spacious','Mais espaço para ler','Afasta letras, palavras e linhas.')}
       ${flag('plainFont','Letra alternativa','Usa Verdana ou Arial, conforme o dispositivo.')}
       ${flag('focusMode','Modo foco','Recolhe o menu lateral. Abra o botão Menu quando precisar.')}
@@ -50,7 +59,25 @@ export function previewReading(form){
   const prefs=readingPreferences(Object.fromEntries(new FormData(form)))
   const sample=form.querySelector('#sample')
   applyReading(prefs,sample)
-  sample.style.fontSize=(prefs.zoom*16)+'px'
+  const preview={
+    guided:'Observe o algarismo 4 em 42. Ele ocupa a casa das dezenas. Cada dezena vale 10 unidades. Então, 4 × 10 = 40.',
+    visual:'4 dezenas são 4 grupos de 10 unidades. 4 × 10 = 40.',
+    direct:'Em 42, o 4 vale 40 unidades. 4 × 10 = 40.'
+  }
+  sample.textContent=preview[prefs.explanation]
+  if(prefs.explanation==='visual'){
+    const groups=document.createElement('div')
+    groups.className='tenGroups'
+    groups.setAttribute('aria-hidden','true')
+    for(let i=0;i<4;i++){
+      const group=document.createElement('span')
+      group.textContent='10'
+      groups.append(group)
+    }
+    sample.append(groups)
+  }
+  if(prefs.explicitMath)sample.append(' Em palavras, quatro vezes dez é igual a quarenta.')
+  sample.style.fontSize=(prefs.zoom*17)+'px'
   sample.style.backgroundColor=prefs.dark?'#101917':'#f2f8f5'
   sample.style.color=prefs.dark?'#ffffff':'#152821'
   sample.style.borderColor=prefs.contrast?'currentColor':'transparent'
@@ -97,7 +124,7 @@ export function chunks(text){
   return pieces
 }
 
-export function localReader(notify,icon) {
+export function localReader(notify,icon,pronounce=text=>text) {
   let active=null
   function stop(){
     if(!active)return
@@ -116,7 +143,8 @@ export function localReader(notify,icon) {
     const voices=api.getVoices().filter(v=>v.localService&&/^pt(?:$|[-_])/i.test(v.lang))
     const voice=voices.find(v=>/^pt[-_]br$/i.test(v.lang))||voices[0]
     if(!voice)return notify('Nenhuma voz local em português disponível. Ative uma voz no dispositivo ou continue pelo texto.')
-    const parts=chunks(words)
+    const spelled=el.dataset?.do==='spell'||el.dataset?.do==='spellMock'
+    const parts=chunks(spelled?words:pronounce(words))
     if(!parts.length)return
     const session={api,el,label:el.innerHTML}
     active=session

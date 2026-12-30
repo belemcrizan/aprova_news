@@ -1,4 +1,4 @@
-# Critérios de domínio · versão 0.5.0
+# Critérios de domínio · versão 0.6.0
 
 ## Decisão por tentativa
 
@@ -28,4 +28,4 @@ A função `mastery` considera um registro por módulo, com a melhor fração ap
 
 Os identificadores da origem registram edição, modo, foco e revisão, quando houver. O histórico de versões do plano é necessário para reproduzir o contexto. O simulado registra sua seleção e banca separadamente. A revisão de gabaritos com impacto em tentativas já aplicadas exige migração explícita. A versão atual não é um sistema de certificação antifraude.
 
-Consulte [formas reservadas](ASSESSMENT_SPEC.md), [migração](DATA_MIGRATION.md) e os casos de fronteira em [modes.test.js](../tests/modes.test.js) e [autonomia.py](../tests/autonomia.py).
+Consulte [formas reservadas](PROVAS_06.md), [migração](DATA_MIGRATION.md) e os casos de fronteira em [modes.test.js](../tests/modes.test.js) e [autonomia.py](../tests/autonomia.py).

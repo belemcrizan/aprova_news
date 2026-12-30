@@ -2,27 +2,27 @@
 
 A versão local reúne **364 módulos com aula** entre 364 módulos do catálogo. Há 1811 exemplos resolvidos nas aulas, 359 módulos com atividade objetiva e 5 com proposta discursiva. Restam **0 módulos somente com ementa**.
 
-Há **594 aprofundamentos** com **1188 exemplos adicionais**. O total com as seções principais é **2999 exemplos**. Os 770 itens do simulado têm enunciados próprios. Mudar a ordem ou o formato em uma das [32 bancas](BANCAS.md) não aumenta a contagem. Consulte [o mapa por subtópico](SUBTOPICOS.csv) e [os critérios de revisão](REVISAO.md).
+Há **594 aprofundamentos** com **1188 exemplos adicionais**. O total com as seções principais é **2999 exemplos**. Os 890 itens do simulado têm enunciados próprios. Mudar a ordem ou o formato em uma das [32 bancas](BANCAS.md) não aumenta a contagem. Consulte [o mapa por subtópico](SUBTOPICOS.csv) e [os critérios de revisão](REVISAO.md).
 
-Os 618 cartões incluem 594 exemplos reaproveitados. O banco de simulado mantém 690 itens e acrescenta 80 questões documentais. Os 168 itens exclusivos de [passagem](ASSESSMENT_SPEC.md) em D01.M04 e D08.M07 ficam fora do simulado. Cada um desses módulos tem duas formas, montadas conforme a escolaridade. Os demais seguem no piloto anterior.
+Os 618 cartões incluem 594 exemplos reaproveitados. O banco de simulado mantém 690 itens e acrescenta 200 questões documentais. Os 30156 itens de reserva para [passagem](PROVAS_06.md) dos 359 módulos objetivos ficam fora do simulado. Cada módulo tem duas formas montadas conforme a escolaridade. Há tarefas compostas que compartilham situações dentro de uma forma. Esse volume conta perguntas montáveis, não situações independentes ou equivalência de dificuldade.
 
-Há 10 recortes de concursos com 46 referências e 70 exigências catalogadas. Destes, 4 têm banco documental de treino. Os recortes representam partes dos programas e aguardam revisão externa.
+Há 10 recortes de concursos com 46 referências e 70 exigências catalogadas. Todos têm banco documental de treino. Os recortes representam partes dos programas e aguardam revisão externa.
 
 ## Distribuição editorial do simulado
 
 | Nível | Demanda planejada | Itens |
 | --- | --- | ---: |
-| L1 | Fundacional | 47 |
-| L2 | Básico | 116 |
-| L3 | Intermediário | 228 |
-| L4 | Avançado | 213 |
-| L5 | Difícil | 82 |
-| L6 | Especialista | 48 |
-| L7 | Extremo | 36 |
+| L1 | Fundacional | 51 |
+| L2 | Básico | 132 |
+| L3 | Intermediário | 257 |
+| L4 | Avançado | 252 |
+| L5 | Difícil | 105 |
+| L6 | Especialista | 55 |
+| L7 | Extremo | 38 |
 
 O inventário acompanha os 10 eixos e as 60 disciplinas da [matriz curricular](../data/MASTER_CURRICULUM_CONCURSOS_BRASIL.md), versão 1.0.0. Seus 594 registros de subtópicos descrevem o programa. Um registro pode reunir várias habilidades. Os números abaixo indicam o que foi localizado nos arquivos do projeto. A cobertura pedagógica de cada subtópico permanece por verificar.
 
-O incremento inclui 350 aulas em estado de piloto com 350 casos reservados à prova. O [CSV por módulo](COBERTURA.csv) indica os arquivos de autoria e os registros curriculares associados ao módulo. O [registro de execução](EXECUCAO.md) explicita as pendências. As recombinações dos casos não contam como novas questões editoriais independentes.
+O banco clássico inclui 350 aulas em estado de piloto com 350 casos de aplicação reservados à prova. O [CSV por módulo](COBERTURA.csv) indica os arquivos de autoria e os registros curriculares associados ao módulo. O [registro de execução](EXECUCAO.md) explicita as pendências. As recombinações dos casos não contam como novas questões editoriais independentes.
 
 ## Como usar o inventário
 
@@ -429,7 +429,7 @@ O incremento inclui 350 aulas em estado de piloto com 350 casos reservados à pr
 
 - **Revisar cada objetivo.** Os 364 módulos com aula correspondem a 594 registros de subtópicos no catálogo. Cada registro tem um foco novo. Confira conceitos ainda agrupados e distribua-os entre objetivos adicionais com exercícios e provas independentes. Só então registre a revisão editorial.
 - **Vincular os itens ao currículo.** Em 355 módulos, a amostra incluiu itens sem identificador de subtópico válido do próprio módulo. Confira o vínculo no gerador e sua preservação nas tentativas.
-- **Revisar as provas.** Os 359 módulos com questões objetivas ainda não identificam competências críticas no material. Defina quais competências exigem corte próprio e confira a quantidade de itens por competência em cada escolaridade. Audite duas formas independentes de cada prova, as justificativas e os distratores.
+- **Revisar as provas.** Há critérios de competência crítica em 1 dos 359 módulos com questões objetivas. Defina quais competências exigem corte próprio e confira a quantidade de itens por competência em cada escolaridade. Audite duas formas independentes de cada prova, as justificativas e os distratores.
 - **Revisar as discursivas.** Confronte as 5 propostas com exemplos de textos completos, incompletos e com paráfrases. Registre divergências entre a rubrica aplicada por uma pessoa e a estimativa automática.
 
 ## Registro do autor

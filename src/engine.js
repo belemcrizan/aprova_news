@@ -48,8 +48,8 @@ export function makeItem(q,format,seed,legacy=false) {
  const right=all[q.answer]
  // A explicação da quinta alternativa de saldos cita explicitamente cinco
  // valores. Retire essa opção quando a lista oferecida tiver apenas quatro.
- const shortBalances=!legacy&&format===formats[1]&&q.skill==='Ordem entre negativos'
- const wrong=shuffle(all.filter((o,i)=>!o.correct&&!(shortBalances&&i===4)),seed)
+ const shortBalances=!q.itemId&&!legacy&&format===formats[1]&&q.skill==='Ordem entre negativos'
+ const wrong=shuffle(all.filter((o,i)=>!o.correct&&!(shortBalances&&i===4)&&!(format===formats[1]&&q.omitForFour===i)),seed)
  const chosen=format===formats[2]?proposalFor(right,wrong,seed):null
  const rows=chosen?[{v:'Certo',correct:chosen.correct,error:chosen.error},{v:'Errado',correct:!chosen.correct,error:'A resposta proposta é válida. Confira a resolução a seguir.'}]:shuffle([right,...wrong.slice(0,format===formats[1]?3:4)],seed^0xb31d)
  return {prompt:q.prompt,proposal:chosen?.v??null,options:rows.map(x=>x.v),errors:rows.map(x=>x.correct?'':x.error),answer:rows.findIndex(x=>x.correct),right:right.v,hint:q.hint,explanation:q.explanation,skill:q.skill}
@@ -121,6 +121,7 @@ function practiceStructures(group,level,skill,seed){
 }
 function checkPilot(s,plan){
  const matrix=structures[plan.length]
+ const reserved=['AP6-A','AP6-B'].includes(s.formCode)
  const checks=plan.length>3?[positionCheck]:[]
  if(JSON.stringify(s.critical)!==JSON.stringify(checks))throw Error('O requisito de valor posicional não confere.')
  const groups=new Map()
@@ -128,8 +129,9 @@ function checkPilot(s,plan){
  for(const [level,indices] of matrix.entries())for(const slot of indices){
    const q=s.items[pos++]
    const metadata=pilotMetadata(q.skill)
-   if(q.level!==level+1||q.index%4!==slot||q.bank!=='exam'||bankOf(q.prompt)!=='exam'||
-      Object.entries(metadata).some(([k,v])=>q[k]!==v))throw Error('A questão saiu da matriz de numeração.')
+   const ok=reserved?q.index===pos-1&&q.itemId?.startsWith(pilot+'.'+s.formCode+'.'):q.index%4===slot&&bankOf(q.prompt)==='exam'
+   if(reserved)metadata.family=metadata.family+'.'+q.itemId
+   if(!ok||q.level!==level+1||q.bank!=='exam'||Object.entries(metadata).some(([k,v])=>q[k]!==v))throw Error('A questão saiu da matriz de numeração.')
    if(!groups.has(q.objectiveId))groups.set(q.objectiveId,{id:q.objectiveId,title:q.objective,section:q.section,n:0,ok:0})
    if(!q.void){
      const group=groups.get(q.objectiveId)
@@ -165,9 +167,24 @@ export function assess(s){
  if(!plan||s.mode!=='exam'||s.items.length!==plan.reduce((a,b)=>a+b,0)||new Set(s.items.map(q=>q.id)).size!==s.items.length||new Set(s.items.map(q=>q.prompt)).size!==s.items.length)throw Error('A prova não tem a composição necessária.')
  for(const [i,qty] of plan.entries()) if(s.items.filter(q=>q.level===i+1).length!==qty)throw Error('Faltam níveis da prova.')
  if(s.items.some(q=>q.module!==s.module||!Number.isInteger(q.answer)||q.answer<0||q.answer>=q.options.length)) throw Error('Questão inválida.')
+ const independent=s.formCode==='AP6-A'||s.formCode==='AP6-B'
+ if(independent){
+   for(const key of ['itemId','family']){
+    if(s.items.some(q=>!q[key]||q.bank!=='exam')||new Set(s.items.map(q=>q[key])).size!==s.items.length)
+      throw Error('A prova independente exige tarefas e famílias distintas.')
+   }
+   if(plan.some((_,i)=>!s.items.some(q=>!q.void&&q.level===i+1)))throw Error('Nível sem questão válida.')
+ }
  const result=score(s.items,s.answers,s.critical)
  if(!result.enough)throw Error('Avaliação inconclusiva. Não há itens válidos suficientes para verificar todos os critérios. As respostas foram preservadas.')
  result.objectives=s.engineVersion===2&&s.module===pilot?checkPilot(s,plan):[]
+ if(independent&&s.items.every(q=>q.objectiveId?.startsWith(s.module+'.S'))){
+   result.objectives=[...new Set(s.items.map(q=>q.section))].sort((a,b)=>a-b).map(section=>{
+     const part=s.items.filter(q=>q.section===section&&!q.void)
+     if(!part.length)throw Error('Faltam questões válidas de uma parte da aula.')
+     return {section,title:part[0].objective,n:part.length,ok:part.filter(q=>s.answers[q.id]===q.answer).length}
+   })
+ }
  if(s.items.some(q=>q.objectiveId?.startsWith(s.module+'.P'))){
    const valid=s.items.filter(q=>!q.void)
    if(plan.some((_,i)=>!valid.some(q=>q.level===i+1)))throw Error('Nível sem questão válida.')
@@ -209,11 +226,11 @@ export const studyMode=state=>typeof state.studyMode==='string'&&Object.hasOwn(s
 export function studyOrigin(state){
  const mode=studyMode(state)
  const focus=mode==='edital'?state.focuses?.findLast(f=>f.id===state.activeFocus):null
- return {edition:'0.5.0',mode,focusId:focus?.id??null,revision:focus?.revision??null}
+ return {edition:'0.6.0',mode,focusId:focus?.id??null,revision:focus?.revision??null}
 }
 export function originMode(origin){
  if(origin===undefined)return 'guided'
- if(origin?.edition!=='0.5.0'||typeof origin.mode!=='string'||!Object.hasOwn(studyModes,origin.mode)||
+ if(!['0.5.0','0.6.0'].includes(origin?.edition)||typeof origin.mode!=='string'||!Object.hasOwn(studyModes,origin.mode)||
    !(origin.focusId===null&&origin.revision===null||origin.mode==='edital'&&typeof origin.focusId==='string'&&/^[a-z0-9-]{8,80}$/i.test(origin.focusId)&&Number.isSafeInteger(origin.revision)&&origin.revision>0))
    throw Error('Origem da tentativa inválida.')
  return origin.mode
@@ -276,7 +293,8 @@ function buildSession(state,contents,id,mode,level,skill,seed,legacy,origin,repl
  const {school,format,board,sphere,body}=state.profile
  const size=mode==='exam'?plans[school]:Array.from({length:level},(_,i)=>i===level-1?5:0)
  if(!size||!formats.includes(format))throw Error('Perfil inválido.')
- const group=contents[id], items=[], seen=new Set()
+ const lesson=contents[id],items=[],seen=new Set()
+ const group=lesson.priorMake&&replay&&origin?.edition!=='0.6.0'?{...lesson,make:lesson.priorMake}:lesson
  const isPilot=!legacy&&id===pilot
  const bank=mode==='exam'?'exam':skill?'recovery':'practice'
  const layout=isPilot?(mode==='exam'?structures[size.length]:{[level-1]:practiceStructures(group,level,skill,seed)}):null
@@ -284,6 +302,12 @@ function buildSession(state,contents,id,mode,level,skill,seed,legacy,origin,repl
  const exclude=new Set(mode==='exam'||isPilot?recent.flatMap(h=>h.items.map(q=>q.prompt)):[])
  const sid=uid()
  // Tentativas antigas sempre voltam ao gerador original, mesmo após novos bancos.
+ if(replay&&mode==='exam'&&group.passageForm){
+   const ap6=['AP6-A','AP6-B'].includes(replay.formCode)
+   if((ap6&&origin?.edition!=='0.6.0')||(origin?.edition==='0.6.0'&&replay.formCode===undefined)){
+     throw Error('Código da prova incompatível com a versão de origem.')
+   }
+ }
  const useForms=mode==='exam'&&group.passageForm&&(!replay||replay.formCode!==undefined)
  const form=useForms?group.passageForm(id,state.history,size):null
  const formCode=useForms?(form?.code||'classic'):undefined
@@ -292,8 +316,14 @@ function buildSession(state,contents,id,mode,level,skill,seed,legacy,origin,repl
    for(const raw of form.rows){
      const index=items.length
      const item=makeItem(raw,format,((seed+index*911)*7919)>>>0)
-     items.push({...item,id:sid+'-'+index,level:raw.level,module:id,index,seed,bank:'exam',
-       family:raw.family,section:raw.section,objectiveId:raw.objectiveId,objective:raw.objective,itemId:raw.itemId})
+     const question={...item,id:sid+'-'+index,level:raw.level,module:id,index,seed,bank:'exam',
+       family:raw.family,section:raw.section,objectiveId:raw.objectiveId,objective:raw.objective,itemId:raw.itemId}
+     if(raw.reviewSections)question.review=question.options.map(o=>raw.reviewSections[raw.options.indexOf(question.proposal??o)])
+     if(isPilot){
+       Object.assign(question,pilotMetadata(raw.skill))
+       question.family+='.'+raw.itemId
+     }
+     items.push(question)
    }
  }else for(const [i,n] of size.entries())for(let j=0;j<n;j++){
    let item,other
