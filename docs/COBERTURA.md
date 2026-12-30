@@ -2,19 +2,23 @@
 
 A versão local reúne **364 módulos com aula** entre 364 módulos do catálogo. Há 1811 exemplos resolvidos nas aulas, 359 módulos com atividade objetiva e 5 com proposta discursiva. Restam **0 módulos somente com ementa**.
 
-Há **594 aprofundamentos** com **1188 exemplos adicionais**. O total com as seções principais é **2999 exemplos**. Os 690 itens do simulado têm enunciados próprios. Mudar a ordem ou o formato em uma das [32 bancas](BANCAS.md) não aumenta a contagem. Consulte [o mapa por subtópico](SUBTOPICOS.csv) e [os critérios de revisão](REVISAO.md).
+Há **594 aprofundamentos** com **1188 exemplos adicionais**. O total com as seções principais é **2999 exemplos**. Os 770 itens do simulado têm enunciados próprios. Mudar a ordem ou o formato em uma das [32 bancas](BANCAS.md) não aumenta a contagem. Consulte [o mapa por subtópico](SUBTOPICOS.csv) e [os critérios de revisão](REVISAO.md).
+
+Os 618 cartões incluem 594 exemplos reaproveitados. O banco de simulado mantém 690 itens e acrescenta 80 questões documentais. Os 168 itens exclusivos de [passagem](ASSESSMENT_SPEC.md) em D01.M04 e D08.M07 ficam fora do simulado. Cada um desses módulos tem duas formas, montadas conforme a escolaridade. Os demais seguem no piloto anterior.
+
+Há 10 recortes de concursos com 46 referências e 70 exigências catalogadas. Destes, 4 têm banco documental de treino. Os recortes representam partes dos programas e aguardam revisão externa.
 
 ## Distribuição editorial do simulado
 
 | Nível | Demanda planejada | Itens |
 | --- | --- | ---: |
-| L1 | Fundacional | 43 |
-| L2 | Básico | 105 |
-| L3 | Intermediário | 210 |
-| L4 | Avançado | 192 |
-| L5 | Difícil | 65 |
-| L6 | Especialista | 42 |
-| L7 | Extremo | 33 |
+| L1 | Fundacional | 47 |
+| L2 | Básico | 116 |
+| L3 | Intermediário | 228 |
+| L4 | Avançado | 213 |
+| L5 | Difícil | 82 |
+| L6 | Especialista | 48 |
+| L7 | Extremo | 36 |
 
 O inventário acompanha os 10 eixos e as 60 disciplinas da [matriz curricular](../data/MASTER_CURRICULUM_CONCURSOS_BRASIL.md), versão 1.0.0. Seus 594 registros de subtópicos descrevem o programa. Um registro pode reunir várias habilidades. Os números abaixo indicam o que foi localizado nos arquivos do projeto. A cobertura pedagógica de cada subtópico permanece por verificar.
 
@@ -23,10 +27,10 @@ O incremento inclui 350 aulas em estado de piloto com 350 casos reservados à pr
 ## Como usar o inventário
 
 - **Aula** exige objetivo e pelo menos uma seção com título e explicação. A coluna de exemplos conta seções que contêm um problema e sua solução. O texto-modelo da oficina fica fora dessa contagem.
-- **Objetiva** indica que o gerador produziu dois itens por nível em 7 níveis e o motor aceitou a estrutura das alternativas no formato de cinco opções. Treino e prova usam o mesmo gerador. A amostra não certifica o gabarito ou a dificuldade.
+- **Objetiva** indica que o gerador produziu dois itens por nível em 7 níveis e o motor aceitou a estrutura das alternativas no formato de cinco opções. As formas de passagem reservadas são contadas à parte. A amostra não certifica o gabarito ou a dificuldade.
 - **Discursiva** indica uma proposta vinculada à aula, com enunciado e rubrica. A correção automática é estimativa e requer revisão de conteúdo.
 - **Ementa** identifica módulos sem aula no registro da interface. O traço na atividade indica ausência de atividade disponível. Os números de subtópicos vêm do catálogo, inclusive quando há somente ementa.
-- A disponibilidade se refere ao código-fonte local. O acesso de cada estudante depende da progressão na disciplina. Este inventário não consulta dados de estudo, resultados individuais ou editais externos.
+- A disponibilidade se refere ao código-fonte local. A trilha guiada aplica a sequência. O estudo livre e o foco no edital permitem acesso direto. Este inventário não consulta dados de estudo, resultados individuais ou editais externos.
 
 ## Resumo por eixo
 

@@ -9,7 +9,7 @@ export const plans={
 }
 export const intervals=[1,3,7,14,30,60]
 export const formats=['5 alternativas','4 alternativas','Certo ou errado']
-export const fresh=()=>({version:1,profile:{school:'Médio',board:'Todas as bancas',format:formats[0],sphere:'Todas as esferas',body:'Qualquer órgão',name:'',dark:false,zoom:1},sessions:{},history:[],drafts:{},essays:[],studied:{},notes:{},last:'D01.M01',tabRevision:0})
+export const fresh=()=>({version:1,studyMode:'guided',profile:{school:'Médio',board:'Todas as bancas',format:formats[0],sphere:'Todas as esferas',body:'Qualquer órgão',name:'',dark:false,zoom:1},sessions:{},history:[],drafts:{},essays:[],studied:{},notes:{},last:'D01.M01',tabRevision:0})
 export function previous(id){
  if(!/^D\d{2}\.M(0[1-9]|[1-9]\d)$/.test(id)) throw Error('Identificação de módulo inválida.')
  const num=Number(id.slice(-2))
@@ -166,7 +166,7 @@ export function assess(s){
  for(const [i,qty] of plan.entries()) if(s.items.filter(q=>q.level===i+1).length!==qty)throw Error('Faltam níveis da prova.')
  if(s.items.some(q=>q.module!==s.module||!Number.isInteger(q.answer)||q.answer<0||q.answer>=q.options.length)) throw Error('Questão inválida.')
  const result=score(s.items,s.answers,s.critical)
- if(!result.enough)throw Error('Prova sem itens válidos suficientes. Nenhuma reprovação foi registrada.')
+ if(!result.enough)throw Error('Avaliação inconclusiva. Não há itens válidos suficientes para verificar todos os critérios. As respostas foram preservadas.')
  result.objectives=s.engineVersion===2&&s.module===pilot?checkPilot(s,plan):[]
  if(s.items.some(q=>q.objectiveId?.startsWith(s.module+'.P'))){
    const valid=s.items.filter(q=>!q.void)
@@ -175,7 +175,7 @@ export function assess(s){
      const section=i+1
      const part=valid.filter(q=>q.section===section&&q.objectiveId===s.module+'.P0'+section&&q.bank==='exam')
      if(!part.length)throw Error('Faltam questões de uma parte da aula.')
-     return {title:part[0].skill,section,n:part.length,ok:part.filter(q=>q.answer===s.answers[q.id]).length}
+     return {title:part[0].objective||part[0].skill,section,n:part.length,ok:part.filter(q=>q.answer===s.answers[q.id]).length}
    })
    const transfer=valid.filter(q=>q.objectiveId===s.module+'.C01'&&q.bank==='exam'&&q.level===3)
    if(transfer.length===1){
@@ -203,24 +203,75 @@ function unlockedAt(state,id,contents,school,legacy){
 export function unlocked(state,id,contents){
  return unlockedAt(state,id,contents,state.profile.school,false)
 }
-function eligible(state,contents,id,school,legacy,mode,level,skill){
- if(unlockedAt(state,id,contents,school,legacy))return true
+// O modo libera o estudo. Somente os resultados reais da matriz concedem domínio.
+export const studyModes={guided:'Trilha guiada',free:'Estudo livre',edital:'Foco no edital'}
+export const studyMode=state=>typeof state.studyMode==='string'&&Object.hasOwn(studyModes,state.studyMode)?state.studyMode:'guided'
+export function studyOrigin(state){
+ const mode=studyMode(state)
+ const focus=mode==='edital'?state.focuses?.findLast(f=>f.id===state.activeFocus):null
+ return {edition:'0.5.0',mode,focusId:focus?.id??null,revision:focus?.revision??null}
+}
+export function originMode(origin){
+ if(origin===undefined)return 'guided'
+ if(origin?.edition!=='0.5.0'||typeof origin.mode!=='string'||!Object.hasOwn(studyModes,origin.mode)||
+   !(origin.focusId===null&&origin.revision===null||origin.mode==='edital'&&typeof origin.focusId==='string'&&/^[a-z0-9-]{8,80}$/i.test(origin.focusId)&&Number.isSafeInteger(origin.revision)&&origin.revision>0))
+   throw Error('Origem da tentativa inválida.')
+ return origin.mode
+}
+export function canStudy(state,id,contents){
+ return Object.hasOwn(contents,id)&&(studyMode(state)!=='guided'||passed(state,id)||unlocked(state,id,contents))
+}
+export function guidedWriting(essays,id){
+ for(let p=previous(id);p;p=previous(p))if(!essays.some(e=>e.module===p&&e.passed))return false
+ return true
+}
+export function canWrite(state,id,writing){
+ return Object.hasOwn(writing,id)&&(studyMode(state)!=='guided'||guidedWriting(state.essays,id)||state.essays.some(e=>e.module===id&&e.passed))
+}
+export function writingCredit(essays,id,check,origin){
+ const direct=originMode(origin)!=='guided'
+ return check.score>=80&&!check.needsReview&&(direct||guidedWriting(essays,id)||essays.some(e=>e.module===id&&e.passed))
+}
+// Recalcular a partir de evidências. Nenhum campo de aprovação do backup é necessário.
+export function mastery(state,school=state.profile.school){
+ const credits=new Map()
+ const record=(id,entry)=>{
+   const prior=credits.get(id)
+   if(!prior||entry.ok*prior.n>prior.ok*entry.n)credits.set(id,entry)
+ }
+ for(const s of state.history){
+   if(s.mode!=='exam'||!s.finished||plans[s.school]?.join()!==plans[school]?.join())continue
+   const r=assess(s)
+   if(r.pass)record(s.module,{ok:r.ok,n:r.n,when:s.finished,id:s.id,school:s.school,edition:s.origin?.edition||'anterior',type:'exam'})
+ }
+ for(const e of state.essays)if(e.passed&&!e.pending&&e.score>=80&&e.score<=100)
+   record(e.module,{ok:e.score,n:100,when:e.when,id:e.id,school:null,edition:e.origin?.edition||'anterior',type:'essay'})
+ return credits
+}
+function eligible(state,contents,id,school,legacy,mode,level,skill,access){
+ if(!Object.hasOwn(contents,id))return false
+ if(access!=='guided'||unlockedAt(state,id,contents,school,legacy)||passedAt(state,id,school,legacy))return true
+ return isRecovery(state,id,mode,level,skill)
+}
+function isRecovery(state,id,mode,level,skill){
  // Uma mudança de perfil pode criar novos pré-requisitos. O erro anterior
  // permanece disponível para revisão. O treino jamais libera dependências.
- return Object.hasOwn(contents,id)&&mode==='practice'&&!!skill&&state.history.some(s=>
+ return mode==='practice'&&!!skill&&state.history.some(s=>
    s.module===id&&s.finished&&s.items.some(q=>q.level===level&&q.skill===skill&&!q.void&&
      (s.mode==='exam'||s.checked[q.id])&&s.answers[q.id]!==q.answer))
 }
 export function createSession(state,contents,id,mode,level=1,skill='',seed=1+Math.floor(Math.random()*99997)){
- return buildSession(state,contents,id,mode,level,skill,seed,false)
+ return buildSession(state,contents,id,mode,level,skill,seed,false,studyOrigin(state))
 }
 export function replaySession(state,contents,s){
  if(s.engineVersion!==undefined&&s.engineVersion!==2)throw Error('Versão da tentativa desconhecida.')
  const frozen={...state,profile:{...state.profile,school:s.school,format:s.format},studied:{[s.module]:true}}
- return buildSession(frozen,contents,s.module,s.mode,s.level,s.focus||'',s.seed,s.engineVersion===undefined)
+ return buildSession(frozen,contents,s.module,s.mode,s.level,s.focus||'',s.seed,s.engineVersion===undefined,s.origin,s)
 }
-function buildSession(state,contents,id,mode,level,skill,seed,legacy){
- if(!eligible(state,contents,id,state.profile.school,legacy,mode,level,skill)||!state.studied[id])throw Error('Abra a aula de um módulo liberado antes de começar.')
+function buildSession(state,contents,id,mode,level,skill,seed,legacy,origin,replay){
+ const access=originMode(origin)
+ if((legacy&&origin)||(replay?.formCode!==undefined&&!origin))throw Error('Incompatibilidade de versão da tentativa.')
+ if(!eligible(state,contents,id,state.profile.school,legacy,mode,level,skill,access)||(access==='guided'&&!state.studied[id]&&!isRecovery(state,id,mode,level,skill)))throw Error('Abra a aula de um módulo liberado antes de começar.')
  if(!['exam','practice'].includes(mode)||!Number.isInteger(level)||level<1||level>7)throw Error('Treino inválido.')
  const {school,format,board,sphere,body}=state.profile
  const size=mode==='exam'?plans[school]:Array.from({length:level},(_,i)=>i===level-1?5:0)
@@ -232,7 +283,19 @@ function buildSession(state,contents,id,mode,level,skill,seed,legacy){
  const recent=state.history.filter(h=>h.module===id&&h.mode===mode).slice(isPilot?-2:-1)
  const exclude=new Set(mode==='exam'||isPilot?recent.flatMap(h=>h.items.map(q=>q.prompt)):[])
  const sid=uid()
- for(const [i,n] of size.entries())for(let j=0;j<n;j++){
+ // Tentativas antigas sempre voltam ao gerador original, mesmo após novos bancos.
+ const useForms=mode==='exam'&&group.passageForm&&(!replay||replay.formCode!==undefined)
+ const form=useForms?group.passageForm(id,state.history,size):null
+ const formCode=useForms?(form?.code||'classic'):undefined
+ if(replay&&replay.formCode!==formCode)throw Error('Versão da forma incompatível com o histórico.')
+ if(form){
+   for(const raw of form.rows){
+     const index=items.length
+     const item=makeItem(raw,format,((seed+index*911)*7919)>>>0)
+     items.push({...item,id:sid+'-'+index,level:raw.level,module:id,index,seed,bank:'exam',
+       family:raw.family,section:raw.section,objectiveId:raw.objectiveId,objective:raw.objective,itemId:raw.itemId})
+   }
+ }else for(const [i,n] of size.entries())for(let j=0;j<n;j++){
    let item,other
    for(let retry=0;retry<(isPilot?256:90);retry++){
      const ix=group.expanded?j+5*retry:isPilot?layout[i][j]+4*retry:j+retry*n
@@ -259,13 +322,15 @@ function buildSession(state,contents,id,mode,level,skill,seed,legacy){
  }
  const res={id:sid,module:id,mode,level,school,format,board,sphere,body,seed,items,critical:group.critical||[],answers:{},marked:{},hints:{},confidence:{},notes:{},checked:{},pos:0,started:Date.now(),finished:null}
  if(!legacy){res.engineVersion=2;res.focus=skill}
+ if(origin)res.origin={...origin}
+ if(formCode)res.formCode=formCode
  if(isPilot&&mode==='exam'&&size.length>3)res.critical=[positionCheck]
  if(mode==='exam')assess(res)
  return res
 }
 export function submit(state,s,contents){
  if(state.history.some(h=>h.id===s.id))return
- if(!eligible(state,contents,s.module,s.school,s.engineVersion===undefined,s.mode,s.level,s.focus)||s.finished||state.sessions[s.mode]?.id!==s.id)throw Error('Tentativa indisponível.')
+ if(!eligible(state,contents,s.module,s.school,s.engineVersion===undefined,s.mode,s.level,s.focus,originMode(s.origin))||s.finished||state.sessions[s.mode]!==s)throw Error('Tentativa indisponível.')
  if(s.mode==='exam')assess(s)
  s.finished=Date.now()
  state.history.push(s)

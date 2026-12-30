@@ -1,6 +1,7 @@
 // Simulado local independente da prova de passagem. Somente o primeiro contato
 // com cada família no banco entra no ajuste pessoal, inclusive se ficou em branco.
 const edition='0.4.0'
+const sizes=[1,5,10,15,20,30,40,60,80,100,120]
 const int=(x,min,max)=>Number.isInteger(x)&&x>=min&&x<=max
 const valid=condition=>{if(!condition)throw Error('Simulado incompatível com esta versão.')}
 const keyOf=(seed,key)=>{
@@ -69,10 +70,23 @@ export function createCalibration(catalog,boards,items,plans,shuffle){
    }
    return {initial,target,n,hits,total,previous,levels,up,down}
  }
- function select(rounds,{area,repeat,target,size,focus},isOpen,seed){
+ function inventory(rounds,{area,repeat,target,focus,topics,subject,exact,document},isOpen){
    const seen=new Set(rounds.flatMap(s=>s.ids))
+   const allowed=topics?new Set(topics):null
+   const open=new Map()
+   const pool=items.filter(q=>{
+     if(!open.has(q.module))open.set(q.module,isOpen(q.module))
+     return open.get(q.module)&&(!focus||q.topicId===focus)&&scope(q,area)&&(repeat||!seen.has(q.id))&&
+       (!allowed||allowed.has(q.topicId))&&(!subject||q.module.startsWith(subject+'.'))&&
+       (!exact||q.level===target)&&(!document||q.corpusId===document)
+   })
+   return {pool,eligible:new Set(pool.map(q=>q.family)).size,seen}
+ }
+ function select(rounds,params,isOpen,seed){
+   const {size,target}=params
+   const {pool:available,seen}=inventory(rounds,params,isOpen)
+   const pool=shuffle(available,seed)
    const families=new Set([...seen].map(id=>bank.get(id).family))
-   const pool=shuffle(items.filter(q=>(!focus||q.topicId===focus)&&scope(q,area)&&isOpen(q.module)&&(repeat||!seen.has(q.id))),seed)
    const ids=[],used=new Set()
    // Intercalar núcleo, apoio e desafio. Dar preferência a famílias novas
    // dentro de cada faixa e reservar reprises para o fim.
@@ -81,7 +95,10 @@ export function createCalibration(catalog,boards,items,plans,shuffle){
     let best,cost=Infinity
     for(const q of pool){
      if(used.has(q.family))continue
-     const delta=Number(seen.has(q.id))*100+Math.abs(q.level-center)*2+Number(families.has(q.family))
+     // Na prática dirigida automática, começar pelo item de base daquele
+     // aprofundamento. O nível manual sempre assume a prioridade quando escolhido.
+     const introductory=params.auto&&params.focus&&!params.exact&&q.id===params.focus+'.Q1'&&!seen.has(q.id)
+     const delta=introductory?-1:Number(seen.has(q.id))*100+Math.abs(q.level-center)*2+Number(families.has(q.family))
      if(delta<cost){best=q;cost=delta}
     }
     if(!best)break
@@ -92,7 +109,7 @@ export function createCalibration(catalog,boards,items,plans,shuffle){
  function make(rounds,params,isOpen,seed,started=Date.now()){
    const {board,school,area,target,size,repeat,focus=''}=params
    valid(typeof focus==='string'&&(!focus||size===1&&bank.has(focus+'.Q1')))
-   valid(known(board,school,area)&&int(target,1,7)&&[1,5,10,20,30].includes(size)&&typeof repeat==='boolean'&&int(seed,1,2147483647))
+   valid(known(board,school,area)&&int(target,1,7)&&sizes.includes(size)&&typeof repeat==='boolean'&&int(seed,1,2147483647))
    valid(!rounds.some(s=>!s.finished))
    const ids=select(rounds,params,isOpen,seed)
    if(ids.length<size)throw Error('Há '+ids.length+' questões disponíveis neste recorte. Reduza a quantidade, amplie o eixo ou permita repetições.')
@@ -105,8 +122,18 @@ export function createCalibration(catalog,boards,items,plans,shuffle){
    for(const [i,s] of rounds.entries()){
     valid(s&&s.edition===edition&&known(s.board,s.school,s.area)&&int(s.seed,1,2147483647)&&int(s.target,1,7)&&typeof s.repeat==='boolean')
     valid(int(s.started,1,8640000000000000)&&(s.finished===null?i===rounds.length-1:int(s.finished,s.started,8640000000000000)))
-    valid(Array.isArray(s.ids)&&[1,5,10,20,30].includes(s.ids.length)&&int(s.pos,0,s.ids.length-1)&&Array.isArray(s.answers)&&s.answers.length===s.ids.length)
+    valid(Array.isArray(s.ids)&&sizes.includes(s.ids.length)&&int(s.pos,0,s.ids.length-1)&&Array.isArray(s.answers)&&s.answers.length===s.ids.length)
     valid(typeof s.focus==='string'&&(!s.focus||s.ids.length===1&&bank.has(s.focus+'.Q1')))
+    if(s.marks!==undefined)valid(Array.isArray(s.marks)&&s.marks.length===s.ids.length&&s.marks.every(v=>typeof v==='boolean'))
+    if(s.selection){
+      const {kind,document,subject,exact}=s.selection
+      valid(['all','focus','mistakes','cumulative','document'].includes(kind)&&typeof exact==='boolean'&&typeof document==='string'&&typeof subject==='string')
+      valid((!subject||axis.has(subject))&&(kind==='document'?document.length>0:!document))
+      valid(s.ids.every(id=>{
+        const q=bank.get(id)
+        return q&&(!subject||q.module.startsWith(subject+'.'))&&(!exact||q.level===s.target)&&(kind!=='document'||q.corpusId===document)
+      }))
+    }
     const used=new Set()
     const layout=s.ids.map((id,index)=>{
      const q=bank.get(id),a=s.answers[index]
@@ -118,5 +145,5 @@ export function createCalibration(catalog,boards,items,plans,shuffle){
     valid(JSON.stringify(layout)===JSON.stringify(s.layout))
    }
  }
- return {profiles,bank,make,select,question,score,recommend,validate}
+ return {profiles,bank,make,inventory,select,question,score,recommend,validate}
 }

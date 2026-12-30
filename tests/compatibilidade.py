@@ -1,4 +1,4 @@
-"""Restaurar uma cópia sintética da edição 0.3.0. Informe o HTML antigo como primeiro argumento."""
+"""Restaurar uma cópia sintética da edição 0.3.0 ou 0.4.0. Informe o HTML antigo como primeiro argumento."""
 import os, sys
 from playwright.sync_api import sync_playwright
 from pathlib import Path
@@ -39,9 +39,16 @@ with sync_playwright() as pw:
     s=state()
     assert s['sessions']==old['sessions'] and s['history']==old['history']
     p.evaluate('location.hash="aula/D46.M02"')
-    l('.depthList').wait_for()
+    l('h1').filter(has_text='Prova em andamento').wait_for()
+    assert not l('.unit,.depthList,.explanation').count()
     p.evaluate('location.hash="prova"')
     l('.question').wait_for()
     assert s['sessions']['exam']['pos']==1 and not errors
-    print('OK backup 0.3.0 → 0.4.0, aprovação no corte e retomada intactas.')
+    click('confirmSubmit')
+    l('[data-do^="finish:"]').click()
+    l('.resultbig').wait_for()
+    p.evaluate('location.hash="aula/D46.M02"')
+    l('.depthList').wait_for()
+    assert not errors
+    print('OK backup legado → 0.5.0, aprovação, sigilo antes de entregar e retomada intactos.')
     b.close()
