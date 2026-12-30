@@ -1,16 +1,18 @@
 {
   "date": "2026-12-29",
-  "baselineCommit": "c15e0628c1a2b24fa76389485353b344133255cd",
-  "implementationCommit": "045ad856bca66b0ec8a513db0be7272e162765b2",
-  "releaseTarget": "0.5.0",
+  "baselineCommit": "01a218ecc039a268ea0891b6be72a2c987cbdfea",
+  "implementationCommit": "e235f684d871c5c7a76f879fcad8cabcdf5285bd",
+  "releaseTarget": "0.6.0",
   "delivery": "pilot",
   "inventoryBefore": {
     "modules": 364,
     "topics": 594,
     "examples": 2999,
-    "mockItems": 690,
-    "tests": 101,
-    "offlineBytes": 2676877
+    "mockItems": 770,
+    "tests": 134,
+    "offlineBytes": 2997530,
+    "formModules": 2,
+    "documentaryItems": 80
   },
   "inventoryAfter": {
     "axes": 10,
@@ -20,15 +22,11 @@
     "essayModules": 5,
     "topics": 594,
     "examples": 2999,
-    "mockItems": 770,
+    "mockItems": 890,
     "mockFamilies": 594,
-    "newDocumentaryItems": 80,
-    "reservedItems": 168,
+    "newDocumentaryItems": 120,
+    "reservedItems": 30156,
     "independentFormsPerPilot": 2,
-    "pilotModules": [
-      "D01.M04",
-      "D08.M07"
-    ],
     "cards": {
       "total": 618,
       "reusedExamples": 594,
@@ -44,14 +42,31 @@
       "FLORES24",
       "IBGE25",
       "CAMARA23",
-      "PRF18"
+      "PRF18",
+      "TJDFT22",
+      "RFB22",
+      "SEFMG22",
+      "PEROLANDIA24",
+      "UFPR23",
+      "UFERSA24"
     ],
-    "offlineBytes": 2997530,
-    "offlineSha256": "d5eefe27b915c9f93248c0bef934037fd8d53a8a43d2af8649f52d0a6d6e11e0"
+    "offlineBytes": 3615947,
+    "offlineSha256": "2208ff12cbd2069b7ec14d2320771f3eda142d26a950aabc63bb38521b099e60",
+    "documentaryItems": 200,
+    "additionalDocumentaryLinks": 22,
+    "formModules": 359,
+    "reservedForms": 718,
+    "newFormModules": 357,
+    "newDirectItems": 756,
+    "composedModules": 348,
+    "composedTasks": 29232,
+    "composedCaseCount": 3480,
+    "numericPartsRewritten": 115,
+    "numericModulesRewritten": 23
   },
   "tests": {
     "node": "24.24.0",
-    "testCount": 134,
+    "testCount": 163,
     "failed": 0,
     "skipped": 0,
     "build": "pass",
@@ -64,12 +79,18 @@
       "navegacao",
       "acessibilidade",
       "aprofundamento",
-      "autonomia"
+      "autonomia",
+      "provas06",
+      "visual",
+      "axe"
     ],
     "axe": {
       "version": "4.14.1",
-      "states": 45,
-      "violations": 0
+      "states": 53,
+      "violations": 0,
+      "main": 45,
+      "visual": 8,
+      "environments": 2
     },
     "restored": [
       "0.3.0",
@@ -79,9 +100,11 @@
     "syntheticHistory": {
       "attempts": 359,
       "items": 10770,
-      "bytes": 1225803,
+      "bytes": 1128685,
       "replayVerified": true
-    }
+    },
+    "inventoryCheck": "pass",
+    "matrixSessions": 10770
   },
   "technicalEvidence": "docs/EXECUCAO.md",
   "gateEvidence": "docs/ROADMAP_EXECUTAVEL.md",
@@ -114,7 +137,7 @@
   "editorialReview": "pending",
   "humanAccessibilityReview": "pending",
   "empiricalCalibration": "pending",
-  "latestPilot": "AP5-008",
+  "latestPilot": "AP6-001",
   "nextIndependent": [
     "AP5-009",
     "AP5-010",
@@ -123,5 +146,8 @@
     "AP5-013",
     "AP5-014"
   ],
-  "deployment": "none"
+  "deployment": "none",
+  "moduleReview": "docs/INVENTARIO_06.csv",
+  "passageForms": "docs/PROVAS_06.md",
+  "documentaryMocks": "docs/RECORTES_06.md"
 }

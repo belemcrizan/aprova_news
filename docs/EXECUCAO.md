@@ -1,4 +1,72 @@
-# Registro de execução · Aprova Concursos 0.5.0
+# Registro de execução · Aprova Concursos 0.6.0
+
+## Entrega de 29 de dezembro de 2026
+
+Base [01a218e](https://github.com/belemcrizan/aprova_news/commit/01a218ecc039a268ea0891b6be72a2c987cbdfea) e implementação [e235f68](https://github.com/belemcrizan/aprova_news/commit/e235f684d871c5c7a76f879fcad8cabcdf5285bd). Foram mantidos os 10 eixos, 60 disciplinas, 364 módulos, 594 aprofundamentos, 2.999 exemplos, 618 cartões e 32 perfis. O pacote distribuível continua sendo gerado localmente. Não houve publicação em hospedagem.
+
+| Indicador verificado | 0.5.0 | 0.6.0 |
+| --- | ---: | ---: |
+| Módulos objetivos com reservas A e B | 2 de 359 | 359 de 359 |
+| Cadernos reservados | 4 | 718 |
+| Capacidade de tarefas nas reservas, incluindo compostas | 168 | 30.156 |
+| Concursos com 20 questões dedicadas | 4 de 10 | 10 de 10 |
+| Questões específicas dos concursos | 80 | 200 |
+| Questões de simulado em 594 famílias | 770 | 890 |
+| Testes Node aprovados | 134 de 134 | 163 de 163 |
+| Estados auditados com axe por execução | 45 | 53 |
+| HTML autônomo, bytes | 2.997.530 | 3.615.947 |
+| Cópia de 359 provas de nível superior, bytes | 1.225.803 | 1.128.685 |
+
+### O que mudou para o estudante
+
+- O aluno pode realizar os [dois cadernos de passagem](PROVAS_06.md) em cada módulo. O corte continua em 16/20 ou 24/30, sem arredondamento. Numeração conserva o requisito de 4/5 em valor posicional nas matrizes de 30. A terceira tentativa é identificada como clássica.
+- Há 756 tarefas diretas novas nas nove aulas iniciais. Nos outros 348 módulos da expansão foram escritas 3.480 situações, usadas em combinações de cinco casos por caderno. São reservas separadas entre A e B. A repetição interna de estímulos pode facilitar questões posteriores e precisa ser considerada ao interpretar os resultados.
+- No [lote de seis concursos](RECORTES_06.md), 120 questões foram incluídas com comentários das alternativas e 22 ligações documentais suplementares. Os 70 requisitos iniciais permanecem disponíveis para restaurar planos. As seleções de 20 itens cobrem amostras, sem pretensão de reproduzir uma prova oficial inteira.
+- Em 23 módulos de cálculo, 115 partes passaram a apresentar títulos instrutivos, procedimentos e conclusões com unidade. O aluno escolhe leitura guiada, visual ou direta, revê o raciocínio sem nota e navega pelo título da próxima parte. Confira os [painéis didáticos](LEITURA_ACESSIVEL.md).
+- Em D60.M01, há distinção entre a redação constitucional anterior e o material atualizado com referência à [EC 142/2026](https://planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc142.htm). A geração de tentativas legadas preserva o conteúdo original.
+
+### Evidência e limites da revisão
+
+O [inventário por ID](INVENTARIO_06.csv) e os mapas de [módulos](COBERTURA.csv) e [subtópicos](SUBTOPICOS.csv) são reproduzíveis. A inspeção automatizada percorreu 381.460 ocorrências de texto, incluindo alternativas e devolutivas de todas as reservas, exemplos, explicações, aprofundamentos e simulados. Destas, 80.001 continham dígitos e 192 foram identificadas como candidatas à formatação. Nenhum dos padrões de alerta restritos de `inventory.mjs` permaneceu após simular a formatação. O filtro não identifica toda operação omitida nem certifica a correção matemática. Não enumera todas as sementes possíveis dos geradores clássicos, textos livres ou combinações de tecnologias assistivas.
+
+**Prioridade alta.** Revisão docente independente dos enunciados, gabaritos, equivalência das colunas A e B e vigência normativa. Observar compreensão das instruções e dos exemplos com estudantes e leitores de tela reais. Os níveis e os perfis das bancas ainda são editoriais.
+
+**Prioridade seguinte.** Aumentar o número de contextos por caderno, sobretudo nos 348 módulos de situações compartilhadas. Aprofundar cada recorte documental antes de simular pesos e classificação. Testar cotas, tempo de restauração e fluidez em celulares com pouca memória. O [roteiro](ROADMAP_EXECUTAVEL.md) mantém o histórico das pendências.
+
+### Validação executada
+
+- Node 24.24.0. Passaram `npm test`, `npm run rehearsal`, `npm run build`, `npm run coverage`, `node scripts/coverage.mjs --check`, `node scripts/inventory.mjs --check` e a verificação de espaços do Git. Sem testes ignorados.
+- As 10.770 sessões da matriz de testes combinam 359 módulos, 5 escolaridades, 3 formatos e 2 provas. No ensaio separado de persistência, 359 provas com 10.770 respostas foram reconstituídas e comparadas. O tempo para serializar passou de 21 para 24 ms e o de reconstruir e comparar, de 374 para 803 ms em uma execução local.
+- Em Chromium, passaram os sete roteiros de navegação, acessibilidade, aprofundamento, autonomia, provas, axe e cenários visuais, tanto no HTML quanto no servidor. Passaram também as restaurações de progresso sintético a partir das versões 0.3.0, 0.4.0 e 0.5.0. A última incluiu uma atividade em andamento de Segurança Pública.
+- O axe-core 4.14.1 não registrou violações nos 45 estados do roteiro principal e 8 estados complementares em cada ambiente. Os cenários visuais exercitaram 320, 360, 390, 768, 1.024 e 1.440 px, preferências de ampliação, tema e contraste. Testes automatizados não certificam acessibilidade integral.
+- SHA-256 do HTML testado · `2208ff12cbd2069b7ec14d2320771f3eda142d26a950aabc63bb38521b099e60`.
+
+### Comparação visual
+
+Capturas com dados sintéticos, em estudo livre. Para reproduzir os quatro pares, gere o HTML novo e rode `python tests/comparativo.py caminho/versao-anterior.html pasta-de-saida`. A seleção e a ordem das alternativas podem variar entre execuções.
+
+| Jornada | Antes | Depois |
+| --- | --- | --- |
+| Aula de Proporcionalidade em tela ampla | [0.5](visual/aula-antes.jpg) | [0.6](visual/aula-depois.jpg) |
+| A mesma aula a 390 px | [0.5](visual/leitura-antes.jpg) | [0.6](visual/leitura-depois.jpg) |
+| Primeira prova de Administração a 390 px | [0.5](visual/prova-antes.jpg) | [0.6](visual/prova-depois.jpg) |
+| Configuração do simulado por concurso | [0.5](visual/simulado-antes.jpg) | [0.6](visual/simulado-depois.jpg) |
+
+### Desempenho local
+
+Medianas em milissegundos de cinco aberturas em páginas novas, descartada uma de aquecimento, no mesmo ambiente Chromium. A medição inicial termina em DOMContentLoaded. As demais medem o clique na parte 2 de Numeração e a busca por “crase”, incluindo a leitura do layout. Valores indicativos, sensíveis à carga e ao dispositivo.
+
+| Operação | HTML 0.5 | HTML 0.6 | Servidor 0.5 | Servidor 0.6 |
+| --- | ---: | ---: | ---: | ---: |
+| Abertura | 217,6 | 240,5 | 151,4 | 173,6 |
+| Ir para a parte 2 | 8,6 | 11,0 | 8,6 | 11,7 |
+| Busca | 2,2 | 2,4 | 2,9 | 2,6 |
+
+O HTML cresceu em 618.417 bytes. A estimativa grosseira de memória JavaScript passou de 11,2 MB a 13,4 MB. Os dados locais continuam sujeitos à cota do navegador. O histórico compacto diminuiu em 97.118 bytes neste cenário.
+
+---
+
+## Histórico da versão 0.5.0
 
 ## Estudo por objetivo e domínio · 29 de dezembro de 2026
 
