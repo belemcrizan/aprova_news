@@ -201,7 +201,16 @@ export function assess(s){
    }
    if(result.objectives.reduce((sum,o)=>sum+o.n,0)!==valid.length)throw Error('Parte da aula inválida.')
  }
+ if(s.consultation!==undefined){
+   if(s.consultation!=='assisted-v1')throw Error('Política de consulta desconhecida.')
+   result.pass=false
+   result.assisted=true
+ }
  return result
+}
+export function allowConsultation(s){
+ if(!s||s.mode!=='exam'||s.finished)throw Error('Esta prova não está ativa.')
+ s.consultation='assisted-v1'
 }
 function passedAt(state,id,school,legacy){
  // Só há equivalência automática quando a distribuição e os níveis coincidem.
@@ -221,32 +230,32 @@ export function unlocked(state,id,contents){
  return unlockedAt(state,id,contents,state.profile.school,false)
 }
 // O modo libera o estudo. Somente os resultados reais da matriz concedem domínio.
-export const studyModes={guided:'Trilha guiada',free:'Estudo livre',edital:'Foco no edital'}
+export const studyModes={guided:'Trilha guiada',free:'Estudo livre',edital:'Foco no edital',reverse:'Estudo reverso'}
 export const studyMode=state=>typeof state.studyMode==='string'&&Object.hasOwn(studyModes,state.studyMode)?state.studyMode:'guided'
 export function studyOrigin(state){
  const mode=studyMode(state)
  const focus=mode==='edital'?state.focuses?.findLast(f=>f.id===state.activeFocus):null
- return {edition:'0.8.0',mode,focusId:focus?.id??null,revision:focus?.revision??null}
+ return {edition:'0.9.0',mode,focusId:focus?.id??null,revision:focus?.revision??null}
 }
 export function originMode(origin){
  if(origin===undefined)return 'guided'
- if(!['0.5.0','0.6.0','0.7.0','0.8.0'].includes(origin?.edition)||typeof origin.mode!=='string'||!Object.hasOwn(studyModes,origin.mode)||
+ if(!['0.5.0','0.6.0','0.7.0','0.8.0','0.9.0'].includes(origin?.edition)||(origin.mode==='reverse'&&origin.edition!=='0.9.0')||typeof origin.mode!=='string'||!Object.hasOwn(studyModes,origin.mode)||
    !(origin.focusId===null&&origin.revision===null||origin.mode==='edital'&&typeof origin.focusId==='string'&&/^[a-z0-9-]{8,80}$/i.test(origin.focusId)&&Number.isSafeInteger(origin.revision)&&origin.revision>0))
    throw Error('Origem da tentativa inválida.')
  return origin.mode
 }
 export function canStudy(state,id,contents){
- return Object.hasOwn(contents,id)&&(studyMode(state)!=='guided'||passed(state,id)||unlocked(state,id,contents))
+ return Object.hasOwn(contents,id)
 }
 export function guidedWriting(essays,id){
  for(let p=previous(id);p;p=previous(p))if(!essays.some(e=>e.module===p&&e.passed))return false
  return true
 }
 export function canWrite(state,id,writing){
- return Object.hasOwn(writing,id)&&(studyMode(state)!=='guided'||guidedWriting(state.essays,id)||state.essays.some(e=>e.module===id&&e.passed))
+ return Object.hasOwn(writing,id)
 }
 export function writingCredit(essays,id,check,origin){
- const direct=originMode(origin)!=='guided'
+ const direct=originMode(origin)!=='guided'||origin?.edition==='0.9.0'
  return check.score>=80&&!check.needsReview&&(direct||guidedWriting(essays,id)||essays.some(e=>e.module===id&&e.passed))
 }
 // Recalcular a partir de evidências. Nenhum campo de aprovação do backup é necessário.
@@ -287,14 +296,17 @@ export function replaySession(state,contents,s){
 }
 function buildSession(state,contents,id,mode,level,skill,seed,legacy,origin,replay){
  const access=originMode(origin)
+ const universal=origin?.edition==='0.9.0'
  if((legacy&&origin)||(replay?.formCode!==undefined&&!origin))throw Error('Incompatibilidade de versão da tentativa.')
- if(!eligible(state,contents,id,state.profile.school,legacy,mode,level,skill,access)||(access==='guided'&&!state.studied[id]&&!isRecovery(state,id,mode,level,skill)))throw Error('Abra a aula de um módulo liberado antes de começar.')
+ if(!Object.hasOwn(contents,id))throw Error('Módulo desconhecido.')
+ if(universal&&mode==='exam'&&skill)throw Error('Uma prova deve usar a matriz completa.')
+ if((!universal||skill)&&(!eligible(state,contents,id,state.profile.school,legacy,mode,level,skill,access)||(access==='guided'&&!state.studied[id]&&!isRecovery(state,id,mode,level,skill))))throw Error('Abra a aula de um módulo liberado antes de começar.')
  if(!['exam','practice'].includes(mode)||!Number.isInteger(level)||level<1||level>7)throw Error('Treino inválido.')
  const {school,format,board,sphere,body}=state.profile
  const size=mode==='exam'?plans[school]:Array.from({length:level},(_,i)=>i===level-1?5:0)
  if(!size||!formats.includes(format))throw Error('Perfil inválido.')
  const lesson=contents[id],items=[],seen=new Set()
- const independent=origin?.edition==='0.8.0'
+ const independent=['0.8.0','0.9.0'].includes(origin?.edition)
  const current=independent||origin?.edition==='0.7.0'
  const group=lesson.priorMake&&replay&&!current&&origin?.edition!=='0.6.0'?{...lesson,make:lesson.priorMake}:lesson
  const isPilot=!legacy&&id===pilot
@@ -375,7 +387,7 @@ function buildSession(state,contents,id,mode,level,skill,seed,legacy,origin,repl
 }
 export function submit(state,s,contents){
  if(state.history.some(h=>h.id===s.id))return
- if(!eligible(state,contents,s.module,s.school,s.engineVersion===undefined,s.mode,s.level,s.focus,originMode(s.origin))||s.finished||state.sessions[s.mode]!==s)throw Error('Tentativa indisponível.')
+ if(!eligible(state,contents,s.module,s.school,s.engineVersion===undefined,s.mode,s.level,s.focus,s.origin?.edition==='0.9.0'?'open':originMode(s.origin))||s.finished||state.sessions[s.mode]!==s)throw Error('Tentativa indisponível.')
  if(s.mode==='exam')assess(s)
  s.finished=Date.now()
  state.history.push(s)

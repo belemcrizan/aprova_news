@@ -48,9 +48,12 @@ with sync_playwright() as pw:
     l('#applyMapping').click()
     assert l('[name=text]').input_value().splitlines()==['Crase | D01.M13.T03 | partial','<img src=x onerror="window.invadiu=true">','Sem correspondência zzz']
     go('simulados')
-    l('[name=kind]').select_option('diagnostic')
+    l('[data-do="mockMode:diagnostic"]').click()
+    l('#mockOptions > summary').click()
     l('[name=minutes]').select_option('5')
-    assert not l('[name=size]').is_visible()
+    assert l('[name=size]').input_value()=='5'
+    assert l('[name=size] option').all_text_contents()==['3','5','10']
+    assert not l('[name=target]').is_visible()
     l('#beginMock').click()
     l('#mockClock').wait_for()
     assert len(last()['ids'])==5 and last()['target']==2
@@ -68,6 +71,7 @@ with sync_playwright() as pw:
     l('[data-do=mockSend]').click()
     l('.mockReview').first.wait_for()
     assert last()['finished'] and last()['clock']['elapsed']>=snapshot['clock']['elapsed']
+    l('summary').filter(has_text='Como interpretar este resultado').click()
     assert 'Primeiro contato com o assunto' in l('main').inner_text()
     assert len(p.evaluate("JSON.parse(localStorage.getItem('aprova.news.estudos.v1')).history"))==0
     audit('correções')

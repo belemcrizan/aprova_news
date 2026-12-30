@@ -52,7 +52,7 @@ with sync_playwright() as pw:
   assert ('aprovado' in loc('h1').inner_text())==(n*5>=4*total)
   reload()
   go("aula/D08.M02")
-  assert bool(loc(".unit").count())==(n*5>=4*total)
+  assert loc(".unit").count()>0 and not any(s["module"]=="D08.M02" for s in state()["history"])
  try:
   testExam('Fundamental completo',15,20,'4 alternativas')
   testExam('Fundamental completo',16,20,'4 alternativas')
@@ -132,7 +132,7 @@ with sync_playwright() as pw:
   reload()
   assert loc('#part-2').is_visible()
   go('aula/D46.M02')
-  assert not loc('.unit').count()
+  assert loc('.unit').count()>0 and not any(s['module']=='D46.M02' for s in state()['history'])
   go('aula/D46.M01')
   click('exam:D46.M01')
   click('startExam:D46.M01')
@@ -199,7 +199,7 @@ with sync_playwright() as pw:
   loc('.resultbig').wait_for()
   reload()
   p.set_viewport_size({'width':1360,'height':840})
-  print("OK expansão · partes, bloqueio, 80%, retomada, backup compacto e L7 móvel",flush=True)
+  print("OK expansão · partes, livre acesso, 80%, retomada, backup compacto e L7 móvel",flush=True)
 
   go('aula/D02.M01')
   click('configure:D02.M01')

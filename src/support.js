@@ -1,7 +1,7 @@
 // Preferências funcionais, sem coletar diagnóstico nem depender de serviços remotos.
 export const sizes = [1, 1.12, 1.25, 1.4, 1.6, 1.8, 2]
 export const rates = [0.65, 0.8, 1, 1.15, 1.3]
-const flags = ['dark','focusMode','spacious','plainFont','contrast','wholeLesson','narrowReading','explicitMath','reduceMotion','readingGuide']
+const flags = ['dark','focusMode','spacious','plainFont','contrast','wholeLesson','narrowReading','explicitMath','reduceMotion','readingGuide','letterSpace','wordSpace','lineSpace','quietScreen']
 const explanations={guided:'Guiado',visual:'Visual',direct:'Direto'}
 
 export function readingPreferences(source) {
@@ -76,6 +76,10 @@ export function readingForm(profile,confirm=false) {
     <div class="prefRows">
       ${flag('explicitMath','Ler sinais por extenso','Mostra a leitura de expressões reconhecidas nos exemplos resolvidos. A voz sempre lê os sinais.')}
       ${flag('narrowReading','Linhas mais curtas','Reduz a largura dos parágrafos das aulas e das questões.')}
+      ${flag('letterSpace','Separar letras','Aumenta apenas a distância entre letras.')}
+      ${flag('wordSpace','Separar palavras','Dá mais espaço entre palavras.')}
+      ${flag('lineSpace','Afastar linhas','Aumenta a altura de cada linha de leitura.')}
+      ${flag('quietScreen','Tela tranquila','Recolhe a ilustração inicial e os detalhes visuais de apoio.')}
       ${flag('spacious','Mais espaço para ler','Afasta letras, palavras e linhas.')}
       ${flag('plainFont','Letra alternativa','Usa Verdana ou Arial, conforme o dispositivo.')}
       ${flag('focusMode','Modo foco','Recolhe o menu lateral. Abra o botão Menu quando precisar.')}

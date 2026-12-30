@@ -104,7 +104,7 @@ test('A aula seguinte usa a distribuição do objetivo atual, preservando o hist
  state.profile.format=formats[2]
  assert.equal(unlocked(state,next,math),false)
  assert.equal(passed(state,moduleId),false)
- assert.throws(()=>createSession(state,math,next,'exam'))
+ assert.equal(createSession(state,math,next,'exam').school,'Superior')
  sameForm(second,replaySession(state,math,second))
  answer(second)
  submit(state,second,math)
@@ -198,7 +198,7 @@ test('As comparações com quatro alternativas conservam o extremo pedido e come
  }
 })
 
-test('Uma troca de escolaridade permite recuperar o erro anterior sem liberar a prova ou um treino genérico',()=>{
+test('Uma troca de escolaridade permite recuperar o erro anterior, treinar diretamente e manter a matriz de origem',()=>{
  const state=profile('Fundamental completo')
  const first=attempt(state)
  answer(first)
@@ -210,7 +210,7 @@ test('Uma troca de escolaridade permite recuperar o erro anterior sem liberar a 
  submit(state,second,math)
  state.profile.school='Superior'
  assert.equal(unlocked(state,next,math),false)
- assert.throws(()=>attempt(state,5,'practice',item.level,'',next))
+ assert.equal(attempt(state,5,'practice',item.level,'',next).school,'Superior')
  assert.throws(()=>attempt(state,5,'practice',item.level,'Outra habilidade',next))
  assert.throws(()=>attempt(state,5,'exam',item.level,item.skill,next))
  const retry=attempt(state,42,'practice',item.level,item.skill,next)

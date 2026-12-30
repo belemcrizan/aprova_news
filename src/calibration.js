@@ -1,7 +1,7 @@
 // Simulado local independente da prova de passagem. Somente o primeiro contato
 // com cada família no banco entra no ajuste pessoal, inclusive se ficou em branco.
 const edition='0.4.0'
-const sizes=[1,5,10,15,20,30,40,60,80,100,120]
+const sizes=Array.from({length:120},(_,i)=>i+1)
 const int=(x,min,max)=>Number.isInteger(x)&&x>=min&&x<=max
 const valid=condition=>{if(!condition)throw Error('Simulado incompatível com esta versão.')}
 const keyOf=(seed,key)=>{
@@ -58,7 +58,7 @@ export function createCalibration(catalog,boards,items,plans,shuffle){
      bin.count++
      if(correct)bin.correct++
      if(s.answers[i]===null)bin.blanks++
-     if(s.selection?.kind==='diagnostic'||s.focus||s.target!==target||Math.abs(q.level-target)>1)continue
+     if(s.selection?.kind==='diagnostic'||s.flow?.immediate||s.focus||s.target!==target||Math.abs(q.level-target)>1)continue
      n++;total++
      if(correct)hits++
      if(n===10){
@@ -134,12 +134,26 @@ export function createCalibration(catalog,boards,items,plans,shuffle){
     if(s.selection){
       const {kind,document,subject,exact}=s.selection
       valid(['all','focus','mistakes','cumulative','document','diagnostic'].includes(kind)&&typeof exact==='boolean'&&typeof document==='string'&&typeof subject==='string')
-      if(kind==='diagnostic')valid(s.ids.length===5&&s.target===2&&!exact&&!s.focus&&s.ids.every(id=>bank.get(id)?.level<=3))
+      if(kind==='diagnostic')valid((s.flow?[3,5,10].includes(s.ids.length):s.ids.length===5)&&s.target===2&&!exact&&!s.focus&&s.ids.every(id=>bank.get(id)?.level<=3))
       valid((!subject||axis.has(subject))&&(kind==='document'?document.length>0:!document))
       valid(s.ids.every(id=>{
         const q=bank.get(id)
         return q&&(!subject||q.module.startsWith(subject+'.'))&&(!exact||q.level===s.target)&&(kind!=='document'||q.corpusId===document)
       }))
+    }
+    if(s.flow!==undefined){
+     const f=s.flow
+     valid(f&&f.version===1&&['quick','guided','diagnostic','subject','document','realistic','review','personal','blocks','topic','plan','replay'].includes(f.mode))
+     valid(typeof f.immediate==='boolean'&&typeof f.clockHidden==='boolean'&&typeof f.mapOpen==='boolean')
+     valid([f.checked,f.uncertain].every(a=>Array.isArray(a)&&a.length===s.ids.length&&a.every(v=>typeof v==='boolean')))
+     valid(f.checked.every((v,k)=>!v||f.immediate&&s.answers[k]!==null))
+     if(f.mode==='realistic')valid(!f.immediate&&s.selection?.kind==='document')
+     if(f.mode==='diagnostic')valid(!f.immediate&&s.selection?.kind==='diagnostic')
+     if(f.mode==='replay'){
+       valid(int(f.from,0,i-1)&&s.repeat)
+       const prior=rounds[f.from]
+       valid(s.seed===prior.seed&&s.board===prior.board&&s.school===prior.school&&JSON.stringify(s.ids)===JSON.stringify(prior.ids))
+     }
     }
     const used=new Set()
     const layout=s.ids.map((id,index)=>{

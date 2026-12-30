@@ -295,7 +295,7 @@ export function memoryUI({catalog,depthData,esc,link,title,back,icon,uid,save,re
  const cardById=id=>cardSnapshot(read(),deck,id)
  const allowed=id=>{const c=cardById(id);return !!c&&(!c.topic||canRead(c.topic.slice(0,7)))}
  const available=s=>s?.ids.every(allowed)
- const blocked=()=>!!getState().sessions?.exam
+ const blocked=()=>!!getState().sessions?.exam&&!getState().sessions.exam.consultation
  const action=(key,label,cls='btn ghost',attrs='')=>`<button type="button" class="${cls}" data-mem="${esc(key)}" ${attrs}>${label}</button>`
  const options=(rows,selected)=>rows.map(([k,v])=>`<option value="${esc(k)}" ${k===selected?'selected':''}>${esc(v)}</option>`).join('')
  const heading=(label,sub)=>title(label,sub)

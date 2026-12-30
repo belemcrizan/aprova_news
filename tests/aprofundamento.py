@@ -45,7 +45,7 @@ with sync_playwright() as pw:
         assert 'aprovado' in l('h1').inner_text()
 
     go('topico/D08.M02.T01')
-    assert l('#topicReview').count() == 0
+    assert l('#topicReview').count() == 1
     go('aula/D08.M01')
     click('depthJump')
     assert l('.depthList h2').evaluate('h=>h===document.activeElement')
@@ -63,8 +63,11 @@ with sync_playwright() as pw:
     assert l('.depthReport a[href^="#topico/"]').first.is_visible()
     go('simulados')
     assert l('#mockForm [name=organizer] option').count() == 32
+    click('mockMode:personal')
     l('[name=size]').select_option('30')
     l('[name=area]').select_option('I')
+    assert l('#beginMock').is_enabled()
+    l('[name=area]').select_option('X')
     assert l('#beginMock').is_disabled()
     l('[name=area]').select_option('')
     l('[name=size]').select_option('5')
@@ -94,13 +97,17 @@ with sync_playwright() as pw:
     click('mockSend')
     l('.mockReview').first.wait_for()
     assert 'Pontuação líquida · 0 de 5' in l('main').inner_text()
-    assert l('.mockReview[open]').count() == 4
+    assert l('.mockReview[open]').count() == 1
+    click('mockAll')
+    assert l('.mockReview[open]').count()==5
+    assert l('.mockReview[open] > summary').filter(has_text='Em branco').count()==3
+    assert l('.mockReview[open] > summary').filter(has_text='Revisar').count()==1
     assert not state()['history']
     go('erros')
     l('.depthReport a[href="#balanco/0"]').first.click()
     l('.mockReview').first.wait_for()
     go('topico/D08.M02.T01')
-    assert not l('#topicReview').count()
+    assert l('#topicReview').count()==1 and not state()['history']
     go('simulados')
     l('[name=organizer]').select_option('B02')
     l('[name=size]').select_option('1')

@@ -73,7 +73,7 @@ test('Sete níveis de prática com dicas, cinco partes, revisão focada e corre�
 // Percorre as trilhas verdadeiras desde o primeiro módulo, inclusive quando a
 // expansão só começa no meio da matéria. Uma aprovação nunca é injetada no estado.
 for(const [school,plan] of Object.entries(plans))for(const format of formats){
- test(school+' · '+format+' · duas tentativas nas 350 aulas, corte exato e bloqueio',()=>{
+ test(school+' · '+format+' · duas tentativas nas 350 aulas, corte exato e sequência recomendada',()=>{
    let count=0
    for(const d of catalog.disciplines){
      const s=fresh()
@@ -102,7 +102,7 @@ for(const [school,plan] of Object.entries(plans))for(const format of formats){
        if(next){
          assert.equal(unlocked(s,next,content),false)
          study(s,next)
-         assert.throws(()=>createSession(s,content,next,'practice'),/liberado/)
+         assert.equal(createSession(s,content,next,'practice').module,next)
        }
        const second=form(), seen=new Set(first.items.map(q=>q.prompt))
        assert.ok(second.items.every(q=>!seen.has(q.prompt)),id)

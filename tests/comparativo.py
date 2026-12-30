@@ -29,7 +29,10 @@ with sync_playwright() as pw:
             p.wait_for_function("route=>location.hash === '#'+route", arg=route)
             p.evaluate("()=>new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done)))")
             if area == "simulado":
-                p.locator("#mockForm [name=kind]").select_option("document")
+                if p.locator('[data-do="mockMode:document"]').count():
+                    p.locator('[data-do="mockMode:document"]').click()
+                else:
+                    p.locator("#mockForm [name=kind]").select_option("document")
             if area == "prova":
                 p.locator('[data-do="exam:D46.M01"]:visible').first.click()
                 p.locator('[data-do="startExam:D46.M01"]').click()

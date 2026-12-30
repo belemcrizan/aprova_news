@@ -24,7 +24,7 @@ export function focusUI({mappingTools,bindMapping,filterDocuments,catalog,corpus
    const mode=studyMode(getState()),focus=active()
    const picker=`<label>Modo de estudo<select ${profile?'name="studyMode"':'id="studyMode"'}>${Object.entries(studyModes).map(([key,label])=>option(key,label,key===mode)).join('')}</select></label>`
    if(profile)return picker
-   const desc=mode==='guided'?'Siga a sequência ou explore outro assunto.':mode==='free'?'Abra qualquer assunto e faça a avaliação quando quiser.':focus?focus.name:'Escolha um concurso ou monte seu plano.'
+   const desc=mode==='reverse'?'Resolva, entenda e experimente outro caso.':mode==='guided'?'Siga a sequência ou explore outro assunto.':mode==='free'?'Abra qualquer assunto e faça a avaliação quando quiser.':focus?focus.name:'Escolha um concurso ou monte seu plano.'
    return `<div class="modeBar">${picker}<div class="grow"><b>${esc(desc)}</b><small>Para demonstrar domínio, alcance 80% e cumpra os critérios da avaliação.</small></div>
    ${onPlans?'':link('editais',icon('Target',17)+(focus?'Meu plano':'Meus editais'),'btn ghost')}</div>`
  }
