@@ -1,0 +1,24 @@
+{
+  "counts": {
+    "parte": 1811,
+    "tópico": 1188,
+    "guiado": 60,
+    "transferência": 60,
+    "ficha": 8,
+    "variação": 8,
+    "aplicação": 16,
+    "curto": 165
+  },
+  "core": {
+    "entries": 3119,
+    "distinctPrompts": 3119
+  },
+  "all": {
+    "entries": 3316,
+    "distinctPrompts": 3316
+  },
+  "exact": [],
+  "questions": 3148,
+  "similarPairs": 57,
+  "externalReview": false
+}

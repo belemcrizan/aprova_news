@@ -1,5 +1,17 @@
 # Migração e cópias de progresso
 
+## 0.9.2 · preservar e retomar
+
+`school092` só aparece ao visitar o guia. Guarda versão 1, último tópico e páginas indexadas por ID com caminho, favorito, dúvida, rascunho de até 1.500 caracteres e data. Notas de tópico continuam em `notes`. A mesma anotação pode ser aberta por duas rotas. A ausência desse bloco em cópia antiga é válida. Um tópico inexistente, um tipo inválido ou uma data impossível impedem a importação.
+
+As novas tentativas de nivelamento têm edição, ritmo e confiança opcional. A versão original permanece disponível para reprodução. Simulados incluem módulo e objetivo opcionais, mudanças de resposta e tempo ativo. O histórico de estudo reverso diferencia os objetivos adicionais pela rota e pela chave da questão. Exercícios guiados de ficha não criam estado de prova.
+
+O histórico compacto de confirmações 0.9.2 guarda a escolha, o sufixo da opção, o resultado, a diferença em milissegundos desde o início e o tipo de confirmação. A leitura reconstrói o ID completo e valida a chave e a composição. A codificação 0.9.1 anterior continua legível. É importante conservar as fontes versionadas que permitem a reconstrução.
+
+O JSON para transporte omite as questões da prova de passagem aberta, os campos de resultado e de opção confirmada e o layout dos simulados gerais ativos. Ao importar, a plataforma reconstrói as sequências e compara a soma de controle, as respostas e as confirmações. O armazenamento corrente preserva dados necessários para continuidade. A soma serve para detectar inconsistências acidentais.
+
+**Antes de atualizar**, exporte o perfil no aplicativo anterior e mantenha essa cópia separada. Importe em um perfil de navegador de teste, confira módulo, posição, entrega anterior, marcações, caderno, agenda, redação e preferências. A restauração substitui o perfil local após confirmação. Se uma versão antiga rejeitar o novo arquivo, abra a versão que o criou ou recupere a cópia anterior em outro perfil. Não apague o armazenamento original. A regressão cobre nove versões sintéticas em dois modos, sem promessa de importação retroativa.
+
 ## Preservar o histórico na 0.9.1
 
 Exporte uma cópia antes de mudar o endereço ou o arquivo. O armazenamento depende da origem e do navegador. Importe a cópia no destino, confira uma tentativa encerrada e uma em andamento. Conserve o original até a validação. Uma versão antiga pode recusar a cópia mais nova.

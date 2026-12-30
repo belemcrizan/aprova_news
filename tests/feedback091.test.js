@@ -19,7 +19,7 @@ const miss=q=>(q.answer+1)%q.options.length
 
 test('Confirmação individual, rascunho editável, pulo, retomada e confirmação coletiva sem créditos intermediários',()=>{
  const {s,state,q}=prepare()
- assert.equal(s.origin.edition,'0.9.1')
+ assert.equal(s.origin.edition,'0.9.2')
  assert.equal(s.hideFeedback,false)
  assert.throws(()=>confirmAnswer(s,q.id))
  s.answers[q.id]=miss(q)

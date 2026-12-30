@@ -35,7 +35,7 @@ const fail=msg=>{throw Error(msg)}
 function check(value){
  if(!value)fail('Os dados dos flashcards são inconsistentes. A cópia precisa ser verificada.')
 }
-export function memoryDeck(depthData,lessonCases){
+export function memoryDeck(depthData,lessonCases,moreCases=false){
  const deck=new Map()
  const add=(topic,suffix,kind,front,back,explanation,level)=>{
    const lesson=depthData[topic]
@@ -65,6 +65,12 @@ export function memoryDeck(depthData,lessonCases){
        front:first.example,back:first.solution,explanation:first.body,
        tags:'',source:'Caso resolvido da primeira parte · '+module,
        objective:module,family:module,status:'pilot_available',review:'pending_independent_review'})
+     if(moreCases)l.sections.slice(1).forEach((s,i)=>{
+       const part=i+2,key='FC.'+module+'.P'+String(part).padStart(2,'0')+'.R092'
+       check(s.example&&s.solution&&s.body&&!deck.has(key))
+       deck.set(key,{...deck.get(id),id:key,front:s.example,back:s.solution,explanation:s.body,
+         source:'Caso resolvido da parte '+part+' · '+module,part})
+     })
    }
  }
  return deck
@@ -300,8 +306,8 @@ export function filterCards(rows,filter,focus=[],errors=[]){
 }
 
 export function memoryUI({catalog,depthData,lessonCases,esc,link,title,back,icon,uid,save,render,go,notify,reader,download,getState,
- getFocus=()=>null,getErrors=()=>[],canRead=()=>true}){
- const deck=memoryDeck(depthData,lessonCases)
+ getFocus=()=>null,getErrors=()=>[],canRead=()=>true,moreCases=false}){
+ const deck=memoryDeck(depthData,lessonCases,moreCases)
  const subjects=new Map(catalog.disciplines.map(d=>[d.id,d.title]))
  const sections=new Map(catalog.modules.map(m=>[m.id,m.title]))
  const read=()=>getState().memory||emptyMemory()
@@ -425,7 +431,7 @@ export function memoryUI({catalog,depthData,lessonCases,esc,link,title,back,icon
       ${c.explanation?`<p class="preserve">${esc(c.explanation)}</p>`:''}
       ${extra?`<details><summary>Outro exemplo resolvido</summary><p>${esc(second[0])}</p><p>${esc(second[1])}</p></details>
        <p>${link('topico/'+c.topic,'Rever o assunto','inline')}</p>`:''}
-      ${c.kind==='Caso de aula'?link('aula/'+c.topic,'Rever a aula','inline'):''}
+      ${c.kind==='Caso de aula'?link('aula/'+c.topic,'Rever a aula','inline')+(c.part?button('reviewPart:'+c.topic+':'+c.part,'Ir à parte '+c.part,'inline'):''):''}
       ${c.source?`<small>${esc(c.source)} · Revisão ${c.revision}</small>`:''}
     </section>
     <fieldset><legend>Como foi lembrar?</legend>
@@ -477,7 +483,7 @@ export function memoryUI({catalog,depthData,lessonCases,esc,link,title,back,icon
      ${resume}
      <details><summary>Como funciona a revisão?</summary>
       <p>Primeiro vêm as revisões com data mais antiga. Os cartões novos entram nas vagas restantes. “Não lembrei” e “Difícil” sugerem retomar amanhã. “Lembrei” e “Fácil” aumentam o intervalo quando a revisão chega à data prevista.</p>
-      <p>Use o filtro para explorar, ver favoritos, erros, cartões suspensos ou um edital. Os cartões “Exemplo” e “Aplicação” retomam os dois exemplos do aprofundamento. “Caso de aula” retoma a primeira parte de um módulo. Resolver de novo serve para lembrar. As perguntas autorais adicionais têm nível estimado de L1 a L7.</p>
+      <p>Use o filtro para explorar, ver favoritos, erros, cartões suspensos ou um edital. Os cartões “Exemplo” e “Aplicação” retomam os dois exemplos do aprofundamento. “Caso de aula” retoma os exemplos das partes de um módulo. Resolver de novo serve para lembrar. As perguntas autorais adicionais têm nível estimado de L1 a L7.</p>
       <p>Para consultar o catálogo completo fora da sequência, escolha o modo livre.</p>
      </details></div>
     <section class="block">${chooser(m)}</section>

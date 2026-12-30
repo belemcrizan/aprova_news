@@ -1,3 +1,4 @@
+import {general092} from '../src/general092.js'
 import {general091} from '../src/general091.js'
 import {strict as assert} from 'node:assert'
 import {readFileSync, readdirSync, writeFileSync} from 'node:fs'
@@ -66,5 +67,5 @@ export function deepen(catalog,base){
  const items=[...bank.values()].sort((a,b)=>a.id.localeCompare(b.id))
  assert.equal(new Set(items.map(q=>q.level)).size,7)
  writeFileSync('src/depthData.js','// Gerado a partir de content/trilhas/.\nexport const depthData = '+JSON.stringify(Object.fromEntries(ids.map(id=>[id,topics.get(id)])))+'\nexport const depthItems = '+JSON.stringify(items)+'\nexport const documentaryBank = '+JSON.stringify(documentary)+'\nexport const additionalBank = '+JSON.stringify(extra)+'\nexport const reinforcementBank = '+JSON.stringify(reinforcement)+'\n')
- console.log(topics.size,'aprofundamentos,',2*topics.size,'exemplos e',items.length+documentary.length+extra.length+reinforcement.length+general091.length,'questões autorais de simulado (inclui general091)')
+ console.log(topics.size,'aprofundamentos,',2*topics.size,'exemplos e',items.length+documentary.length+extra.length+reinforcement.length+general091.length+general092.length,'questões autorais de simulado (inclui general091 e general092)')
 }

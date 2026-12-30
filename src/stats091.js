@@ -200,7 +200,7 @@ export function statsUI(ctx){
      const items=selection(),f=filters()
      // Nunca incluir texto livre, IDs pessoais nem os identificadores de sessão no arquivo.
      if(f.session)f.session=sessions.get(f.session)
-     const report={version:'0.9.1',generatedAt:new Date().toISOString(),filters:f,summary:measure(items),
+     const report={version:'0.9.2',generatedAt:new Date().toISOString(),filters:f,summary:measure(items),
        groups:Object.fromEntries(['kind','subject','module','level','scope'].map(key=>[key,
          [...group(items,e=>e[key]||'Sem registro')].map(([name,g])=>({name,...measure(g)}))]))}
      download('aprova-estatisticas.json',JSON.stringify(report,null,2),'application/json')

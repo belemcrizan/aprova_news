@@ -1,5 +1,14 @@
 # Histórico de versões do Aprova Concursos
 
+## 0.9.2 · proposta para revisão em 30/12/2026
+
+- Adiciona percursos em três etapas nos 594 tópicos, 60 casos com nova aplicação, caderno local e laboratório de porcentagem com centavos.
+- Amplia nivelamento em 460 itens, reverso em 72 pares e simulados gerais em 60 questões com motivos e ilustrações por alternativa. As 664 perguntas pertencem a bancos formativos. As 718 formas de passagem mantêm a composição anterior.
+- Acrescenta 12 propostas de escrita, 1.437 cartões de revisão de aulas, 8 exercícios de ficha com variação e 16 aplicações ligadas aos tribunais.
+- Melhora a revisão do simulado, o tratamento de brancos e a retomada. Corrige a altura da navegação e preserva o acesso aos recursos de leitura.
+- Compacta confirmações de novas provas encerradas e recompõe sequências de avaliações em andamento na importação. Mantém a leitura das versões anteriores verificadas.
+- Inclui auditoria de semelhança e [evidências de execução](docs/EXECUCAO_092.md). Homologação externa, matrizes integrais e publicação em produção seguem pendentes.
+
 ## 0.9.1 · proposta para revisão em 30/12/2026
 
 - Oito edições de tribunais com 150 questões autorais cada, modos de treino e simulado parcial, revisão por alternativa e histórico. Ainda não há prova integral homologada.

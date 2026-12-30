@@ -52,3 +52,20 @@
  .mockKind[aria-pressed=true] small{display:block}
 }
 @media(forced-colors:active){.mockKind[aria-pressed=true]{outline:2px solid Highlight}}
+/* O desenho da célula também funciona com contraste forçado e sem cor. */
+.mockSide .mockMap{grid-template-columns:repeat(auto-fit,minmax(min(100%,3.6rem),1fr))}
+.mockSide .mockMap .cell{display:grid;align-content:center;justify-items:center;line-height:1.25;height:auto;aspect-ratio:auto;padding:.45rem .18rem;text-decoration:none;font-variant-numeric:tabular-nums}
+.mockSide .mockMap .cell.selected::before{content:none}
+.mockSide .mockMap .cell span{font-size:.875em}
+.mockLegend,.mockSubject{color:var(--dim);line-height:1.6;overflow-wrap:anywhere}
+.mockSteps{display:flex;gap:.25rem .8rem;flex-wrap:wrap;margin:.55rem 0}
+.mockSteps .inline{white-space:normal;text-align:start}
+.mockSample{display:block;margin:.5rem 0;padding-inline-start:.75rem;border-inline-start:3px solid var(--primary)}
+.mockSaveState{display:block;color:var(--dim)}
+#main:has(#storage:not([hidden])) .mockSaveState{display:none}
+.mockHub [data-do=mockSprint]{margin-top:.7rem;width:100%;white-space:normal}
+@media print{
+ .mockCorrections :is(button,input,textarea,select,label),.mockResult :is(.actions,button),.mockReview .actions{display:none}
+ .mockResult,.mockCorrections,.mockReview{display:block;box-shadow:none;border:none}
+ .mockReview li,.mockReview summary{break-inside:avoid}
+}

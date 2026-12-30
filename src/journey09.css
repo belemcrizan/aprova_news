@@ -50,3 +50,12 @@
 }
 @media(max-width:21rem){.journey09{grid-template-columns:minmax(0,1fr)}}
 .largeType .rvLayout,.largeType .rvHead,.largeType .rvFilters{grid-template-columns:minmax(0,1fr)}
+
+/* 0.9.2 · leitura em blocos e conjunto de tópicos do mesmo módulo. */
+.rvWhy li{padding:.8rem;background:var(--soft);border:1px solid var(--border);border-radius:.65rem;margin:.65rem 0;overflow-wrap:anywhere}
+.rvRelated{margin:1rem 0;overflow-wrap:anywhere}
+.rvRelated :is(summary,a){display:block;padding:.55rem 0}
+.rvRelated summary{display:list-item;cursor:pointer}
+.rvAside,.rvAside .actions,.rvLesson,.rvRecap,.rvSession .worked{min-width:0;overflow-wrap:anywhere}
+.rvFind .actions label{min-width:0;max-width:100%;flex:1 1 11rem}
+.rvFind .actions select{max-width:100%}

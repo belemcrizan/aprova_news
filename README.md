@@ -16,7 +16,19 @@ Para produzir uma cópia autônoma, use `npm run build` e abra `Aprova_Concursos
 
 > **Primeiro acesso.** No painel, abra **Por onde começo?** para uma orientação curta. Use **Ajustar leitura** para escolher o tamanho do texto, o espaçamento, a fonte alternativa, a velocidade da voz, o modo foco, o contraste, o tema ou a exibição da aula inteira. Nenhuma escolha exige informar diagnóstico.
 
-## Versão 0.9.1 em avaliação
+## Versão 0.9.2 em avaliação
+
+[Abrir relatório de execução](docs/EXECUCAO_092.md) · [Ver a comparação de telas](docs/IMAGENS_092.md) · [Consultar os limites editoriais](docs/AUTORIA_092.md)
+
+1. **Comece por uma matéria.** Entre em uma aula, escolha o objetivo e abra o guia. Você pode entender o essencial, aprofundar ou revisar. Os 594 tópicos têm acesso às três opções. Cada disciplina ganhou um caso guiado e outro para resolver.
+2. **Anote uma dúvida.** Marque um objetivo ou escreva seu raciocínio. Em Meu caderno, busque o tema, filtre os rascunhos e exporte apenas a seleção. O arquivo guarda texto particular. Para migrar entre dispositivos, use a cópia completa do perfil.
+3. **Treine conforme seu objetivo.** O [nivelamento](docs/TESTE_HABILIDADES_092.md) alcança 60 disciplinas. O [reverso](docs/REVERSO_092.md) abrange 165 tópicos. Os [simulados](docs/simulados092.md) usam 1.000 questões gerais. Os [oito recortes de tribunais](docs/TRIBUNAIS_092.md) continuam parciais, com 1.200 itens no conjunto.
+4. **Revise o que errou.** Veja a explicação, confira as alternativas e volte ao objetivo ou à parte indicada. Há 3.008 cartões, incluindo reaproveitamento de exemplos, e 102 propostas no laboratório de escrita.
+5. **Comprove domínio quando quiser.** A navegação é livre. Para obter a nota de domínio em prova objetiva, acerte ao menos 80% dos itens válidos e cumpra os requisitos críticos aplicáveis. Consulte o edital do cargo para as regras oficiais.
+
+O repositório mantém os relatórios de cada versão. A seção atual e o inventário de 0.9.2 descrevem o produto ativo. As próximas seções registram as entregas anteriores.
+
+## Entrega anterior · 0.9.1
 
 - **Começar por onde?** Abra [Teste de habilidades](docs/TESTE_HABILIDADES_091.md) na lateral. Escolha um assunto ou edital. Ao terminar, mude a ordem das recomendações. O diagnóstico é opcional e não altera a aprovação.
 - **Entender uma resposta**. Em Tribunais, selecione a edição do TJSP de 2025. Compare sentença e acórdão no segundo item do treino inicial. As oito edições têm 150 questões autorais cada. Os cadernos são parciais. Consulte [cobertura e lacunas](docs/TRIBUNAIS_091.csv).
@@ -123,7 +135,7 @@ O corretor local usa padrões de texto. Ele pode falhar diante de paráfrases, a
 
 ## Cobertura atual
 
-O [inventário por módulo](docs/COBERTURA.md) acompanha a [matriz curricular](data/MASTER_CURRICULUM_CONCURSOS_BRASIL.md). A versão 0.9.1 permite estudar **364 de 364 módulos**, em 60 disciplinas. São 359 módulos com prova objetiva e cinco oficinas discursivas. Há 1.811 exemplos resolvidos nas partes principais e mais 1.188 nos [594 aprofundamentos](docs/SUBTOPICOS.csv), totalizando 2.999. O banco específico de simulados reúne 910 questões autorais e 594 famílias agrupadas por registro curricular. O total não inclui mudanças de ordem, formato ou banca.
+O [inventário por módulo](docs/COBERTURA.md) acompanha a [matriz curricular](data/MASTER_CURRICULUM_CONCURSOS_BRASIL.md). A versão 0.9.2 permite estudar **364 de 364 módulos**, em 60 disciplinas. São 359 módulos com prova objetiva e cinco oficinas discursivas. Há 1.811 exemplos resolvidos nas partes principais e mais 1.188 nos [594 aprofundamentos](docs/SUBTOPICOS.csv), totalizando 2.999 nesse conjunto. Os 60 casos e 60 transferências desta versão elevam o total de ensino a 3.119. O banco específico de simulados reúne 1.000 questões autorais e 594 famílias agrupadas por registro curricular. O total não inclui mudanças de ordem, formato ou banca.
 
 Cada uma das 350 aulas da expansão anterior tem cinco partes com explicação, caso, resolução e análise de erro típico. O aquecimento com três alternativas não vale nota. Em **Questões**, escolha uma das 59 matérias objetivas. Para praticar a escrita, use a oficina.
 
@@ -151,6 +163,8 @@ node scripts/audit07.mjs --full --check
 node scripts/audit08.mjs --check
 node scripts/audit09.mjs --check
 node scripts/audit091.mjs --check
+node scripts/audit092.mjs --check
+node scripts/examples092.mjs --check
 npm run rehearsal
 ```
 

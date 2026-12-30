@@ -1,4 +1,4 @@
-import {essayBank} from './essayBank.js'
+import {essayBank,writing092} from './essayBank.js'
 import {createEssayLab} from './essayLab.js'
 import {focusModel,latestFocus,focusList,coverageOf,planFor,mappingLabels,safeReference} from './focus.js'
 import {courseIndex,searchCourses} from './experience.js'
@@ -28,6 +28,7 @@ import {extraCourts} from './courtExtras091.js'
 import {stfCases} from './courtSTF091.js'
 import {tstCases} from './courtTST091.js'
 import {tribunalUI,tribunalEditions,expandCourts} from './tribunais.js'
+import {general092} from './general092.js'
 import {general091} from './general091.js'
 import {reasons091} from './reasons091.js'
 import {notesB091} from './notesB091.js'
@@ -36,6 +37,9 @@ import {notesD091} from './notesD091.js'
 import {notes091} from './notes091.js'
 import {comments091} from './comments091.js'
 import {mockComments09} from './mockComments09.js'
+import {schoolUI,validateSchool} from './school092.js'
+import {cases092} from './cases092.js'
+import {pairs092} from './pairs092.js'
 import {deepPairs} from './deepPairs091.js'
 import {units09} from './units09.js'
 import {reverseUI,validateReverse} from './reverse09.js'
@@ -48,13 +52,13 @@ import {textLab,bindTextLab} from './textlab.js'
 import {sizes,readingPreferences,applyReading,readingForm,previewReading,starterGuide,explainChoice,localReader,spell,difficultyHelp,recoverySummary} from './support.js'
 import {guides} from './guides.js'
 import {numberLab,bindNumbers} from './numbers.js'
-import {serializeProgress,restoreItems} from './progress.js'
+import {serializeProgress,restoreItems,portableBackup,resumeExam,resumeMocks} from './progress.js'
 import {courseData} from './courseData.js'
 import {materialize} from './expansion.js'
 import {references} from './references.js'
 import {catalog} from './catalog.js'
 import {icons} from './icons.js'
-import {skillsUI,validateSkills,skillsEvidence} from './skills091.js'
+import {extendSkills092,skillsUI,validateSkills,skillsEvidence} from './skills091.js'
 import {statsUI} from './stats091.js'
 import {lessons091,cardFor,units091,percentVariants} from './learn091.js'
 import {reading} from './reading.js'
@@ -63,7 +67,8 @@ import {portuguese} from './portuguese.js'
 import {writing,writingLessons,review} from './writing.js'
 import {confirmAnswer,validateConfirmations,allowConsultation,studyModes,studyMode,studyOrigin,originMode,mastery,canStudy,canWrite,guidedWriting,writingCredit,shuffle,levels,plans,formats,fresh,uid,day,previous,attempts,reviewPlan,passed,unlocked,assess,score,submit,createSession,replaySession} from './engine.js'
 
-const units={...units09,...units091,...deepPairs,'D08.M07':{...units09['D08.M07'],variants:percentVariants}}
+extendSkills092()
+const units={...units09,...units091,...deepPairs,...pairs092,'D08.M07':{...units09['D08.M07'],variants:percentVariants}}
 const $=q=>document.querySelector(q)
 const root=$('#app'),modal=$('#modal'),storageKey='aprova.news.estudos.v1'
 const expanded=materialize(courseData)
@@ -113,9 +118,9 @@ const model=focusModel(catalog,documents,plans)
 const planner=focusUI({mappingTools,bindMapping,filterDocuments,catalog,corpus:documents,depthData,model,latestFocus,focusList,coverageOf,planFor,mappingLabels,safeReference,
  getState:()=>state,getReview:()=>({rows,due}),formModules:objectiveIds,subjects,byId,content,blueprints,plans,studyModes,studyMode,mastery,day,uid,
  title,link,row,badge,button,back,dt,pct,esc,icon,go,render,save,notify,download})
-const memory=memoryUI({catalog,depthData,lessonCases:Object.fromEntries(Object.entries(content).map(([id,l])=>[id,lessons091(id,l)])),esc,link,button,title,back,icon,uid,save,render,go,pop,notify,reader,download,
+const memory=memoryUI({moreCases:true,catalog,depthData,lessonCases:Object.fromEntries(Object.entries(content).map(([id,l])=>[id,lessons091(id,l)])),esc,link,button,title,back,icon,uid,save,render,go,pop,notify,reader,download,
  getState:()=>state,getFocus:planner.scope,getErrors:()=>rows.filter(r=>!r.correct).map(r=>r.s.module),canRead:openable})
-const calibration=createCalibration(catalog,blueprints,[...depthItems,...documentaryBank,...additionalBank,...reinforcementBank,...general091],plans,shuffle)
+const calibration=createCalibration(catalog,blueprints,[...depthItems,...documentaryBank,...additionalBank,...reinforcementBank,...general091,...general092],plans,shuffle)
 expandCourts(id=>[...adminCases(id),...extraCourts(id),...tstCases(id),...stfCases(id)])
 const skills=skillsUI({units,tribunalEditions,getState:()=>state,esc,link,title,subjects,byId,render,go,save,notify,dt,reader,download,documents,
  scope:()=>{const f=latestFocus(state);return f?{name:f.name,selected:model.detail(f).selected}:null}})
@@ -123,10 +128,11 @@ const stats=statsUI({getState:()=>state,esc,link,subjects,byId,dt,pct,download,c
 const tribunals=tribunalUI({esc,link,title,getState:()=>state,save,reader})
 const study=studyUI({mockComments09:{...mockComments09,...comments091,...notes091,...reasons091,...notesB091,...notesC091,...notesD091},calibration,corpus:documents,planner,studyOrigin,originMode,getErrors:()=>rows.filter(r=>!r.correct),depthData,catalog,blueprints,byId,subjects,levels,difficultyHelp,
  esc,back,link,button,row,badge,title,icon,dt,pct,readingList,openable,shuffle,getState:()=>state,save,go,pop,render,notify,download,humanize,reverseShortcut:id=>reverse.shortcut(id,'btn ghost')})
-const essayLab=createEssayLab({bank:essayBank,getState:()=>state,save,go,render,notify,esc,link,button,back,title,icon,download,uid,pop})
-const reverse=reverseUI({bank:units,getState:()=>state,esc,link,back,button,title,icon,subjects,byId,render,go,save,notify,dt,reader,
+const essayLab=createEssayLab({bank:[...essayBank,...writing092],getState:()=>state,save,go,render,notify,esc,link,button,back,title,icon,download,uid,pop})
+const reverse=reverseUI({bank:units,depthData,getState:()=>state,esc,link,back,button,title,icon,subjects,byId,render,go,save,notify,dt,reader,
  scope:()=>{const f=latestFocus(state);return f?new Set(model.detail(f).selected):null},
  errors:()=>rows.filter(r=>!r.correct).map(r=>r.s.module)})
+const school=schoolUI({getState:()=>state,rows:()=>rows,save,esc,link,button,title,icon,byId,subjects,depthData,cases092,units,lessonView,readingList,reader,download,humanize,dt,documents})
 let partToFocus=0
 function validData(x){
  const cleanId=id=>typeof id==='string'&&/^[a-z0-9-]{8,80}$/i.test(id)
@@ -155,11 +161,12 @@ function validData(x){
  for(const [k,v] of Object.entries(x.studied))requireValid(Object.hasOwn(lessons,k)&&Number.isFinite(v))
  for(const v of Object.values(x.notes))requireValid(typeof v==='string'&&v.length<=2000)
  for(const s of [...x.history,...Object.values(x.sessions)]){
-   if(!s||!cleanId(s.id)||used.has(s.id)||!['exam','practice'].includes(s.mode)||!Object.hasOwn(content,s.module)||!s.answers||!s.checked||!s.notes||!s.marked||!s.hints||!s.confidence||(!s.items?.[s.pos]&&!s.layout))throw Error('Tentativa inconsistente.')
+   if(!s||!cleanId(s.id)||used.has(s.id)||!['exam','practice'].includes(s.mode)||!Object.hasOwn(content,s.module)||!s.answers||!s.checked||!s.notes||!s.marked||!s.hints||!s.confidence||(!s.items?.[s.pos]&&!s.layout&&!s.resumeCheck))throw Error('Tentativa inconsistente.')
    if(!s.finished&&x.sessions[s.mode]!==s)throw Error('Tentativa incompleta.')
    requireValid(Number.isInteger(s.seed)&&s.seed>0&&s.seed<=99997&&typeof s.focus==='string'&&s.focus.length<500&&Number.isInteger(s.pos)&&Number.isFinite(s.started)&&Object.hasOwn(plans,s.school))
    const original=replaySession(test,content,s)
    requireValid(original.formCode===s.formCode)
+   resumeExam(s,original)
    restoreItems(s,original,content)
    requireValid(Array.isArray(s.items)&&s.items[s.pos])
    requireValid(['answers','checked','notes','marked','hints','confidence'].every(k=>bag(s[k])&&Object.keys(s[k]).every(id=>s.items.some(q=>q.id===id))))
@@ -186,9 +193,11 @@ function validData(x){
   e.score=check.score;e.pending=check.needsReview
   test.essays.push(e)
  }
+ resumeMocks(x.mocks,calibration)
  study.validate(x)
  model.validate(x)
  for(const f of x.focuses||[])if(f.sourceId)requireValid(f.board===blueprints.find(b=>b.id===model.detail(f).doc.board)?.name)
+ validateSchool(x,depthData)
  memory.validate(x)
  essayLab.validate(x)
  validateReverse(x,units)
@@ -214,9 +223,9 @@ function pop(heading,body){
  humanize(modal)
  modal.setAttribute('aria-labelledby','modalTitle');modal.showModal()
 }
-const pages=[['inicio','House','Início'],['materias','LibraryBig','Matérias'],['reverso','BookOpenCheck','Estudo reverso'],['praticar','ListChecks','Questões'],['habilidades','Target','Teste de habilidades'],['editais','Target','Meus editais'],['tribunais','FileText','Tribunais'],['simulados','Target','Simulados'],['redacao','NotebookPen','Discursivas'],['evolucao','TrendingUp','Minha evolução'],['flashcards','BookMarked','Cartões'],['erros','BookMarked','Caderno de erros'],['fontes','FileText','Editais e fontes']]
+const pages=[['inicio','House','Início'],['materias','LibraryBig','Matérias'],['reverso','BookOpenCheck','Estudo reverso'],['praticar','ListChecks','Questões'],['habilidades','Target','Teste de habilidades'],['editais','Target','Meus editais'],['tribunais','FileText','Tribunais'],['simulados','Target','Simulados'],['redacao','NotebookPen','Discursivas'],['evolucao','TrendingUp','Minha evolução'],['flashcards','BookMarked','Cartões'],['erros','BookMarked','Caderno de erros'],['caderno','NotebookPen','Meu caderno'],['fontes','FileText','Editais e fontes']]
 function nav(page){
- const active=({foco:'editais',diagnostico:'materias',ajuda:'materias',topico:'materias',simulado:'simulados',balanco:'simulados',aula:'materias',materia:'materias',prova:'praticar',treino:'praticar',resultado:'evolucao',escrita:'redacao',correcao:'redacao',texto:'redacao'})[page]||page
+ const active=({guia:'caderno',foco:'editais',diagnostico:'materias',ajuda:'materias',topico:'materias',simulado:'simulados',balanco:'simulados',aula:'materias',materia:'materias',prova:'praticar',treino:'praticar',resultado:'evolucao',escrita:'redacao',correcao:'redacao',texto:'redacao'})[page]||page
  return `<div class="brand">${link('inicio','<span class="mark">'+icon('BookOpenCheck',25)+'</span>Aprova','logo')}<small>CONCURSOS</small></div>
  <nav aria-label="Áreas de estudo">${pages.map(([url,ic,name],i)=>`${i===0?'<small>Aprender</small>':url==='editais'?'<small>Preparar concurso</small>':url==='evolucao'?'<small>Evoluir</small>':''}<a href="#${url}" ${active===url?'aria-current="page"':''}>${icon(ic)}${name}${url==='erros'&&rows.some(r=>!r.correct)?'<em>'+(rows.filter(r=>!r.correct).length>99?'99+':rows.filter(r=>!r.correct).length)+'</em>':''}</a>`).join('')}</nav>
  <div class="sidefoot">${button('settings',icon('Settings2')+'Preferências','navbtn')}${button('profile',row('<span class="avatar">'+(esc(state.profile.name[0]?.toUpperCase())||icon('UserRound'))+'</span>',state.profile.name||'Meu perfil','Nível '+state.profile.school.toLowerCase(),icon('ChevronRight',17)),'profile')}</div>`
@@ -452,12 +461,14 @@ function lesson(id){
  `<div class="reading lesson">
  <article class="card prose" id="listen">
    <p class="lead">${esc(g?.goal||l.objective)}</p>
+   ${school.lesson(m)}
    ${id==='D60.M01'?'<p class="callout">Confira a data indicada pela questão. A <a class="inline" href="https://planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc142.htm" target="_blank" rel="noreferrer">EC 142/2026 (abre em outra aba)</a> mudou a competência ferroviária. Compare o texto anterior com o atual na parte 3.</p>':''}
    <div class="sectionNav">${index}${button('whole',whole?'Uma parte por vez':'Ver aula inteira','inline')}</div>
    ${l.sections.map((x,i)=>`<section class="unit" id="part-${i+1}" ${!whole&&part!==i+1?'hidden':''}>
        <h2 tabindex="-1"><span>${i+1}.</span> ${esc(x.title)}</h2><p>${esc(x.body)}</p>
        <div class="worked"><b>Exemplo resolvido</b><p>${esc(x.example)}</p><strong>Como resolver</strong><p>${esc(x.solution)}</p></div>
        ${cardFor(m,i,depthData,esc,link)}
+       ${i===0?school.sample(m.topics[0].id):''}
        ${recallPart(x,i,id)}
      </section>`).join('')}
    ${!whole?`${after?`<p class="bridge"><b>A seguir · ${esc(after.title)}</b><br>${esc(after.body)}</p>`:''}
@@ -596,7 +607,7 @@ function feedback(q,choice){
  <p><strong>Resposta</strong> · ${esc(q.options[q.answer])}${q.proposal?' — solução do item original: '+esc(q.right):''}</p><p class="preserve">${esc(q.explanation)}</p>
  ${q.proposal&&q.answer===1&&choice!==0?`<p><strong>Por que a proposta falha</strong> · ${esc(q.errors[0])}</p>`:''}
  ${q.stimulusId?`<p><strong>Habilidade</strong> · ${esc(q.operation)}. Para revisar, volte à parte ${section} da aula.</p>`:''}
- ${optionReview(q,choice)}</div>
+ ${optionReview(q,choice)}${school.recovery(q,section)}</div>
  <div class="actions">${button('readCorrection',icon('Volume2',17)+'Ouvir explicação','inline')}
  ${(!correct||q.stimulusId)&&section&&can(q.module)?button('reviewPart:'+q.module+':'+section,icon('BookOpen',17)+'Rever parte '+section+' da aula','inline'):''}</div></div>`
 }
@@ -870,7 +881,7 @@ function examNotice(){
 function protectedByExam(view,id){
  const exam=state.sessions.exam
  if(!independentExam())return false
- if(['habilidades','diagnostico','ajuda','erros','balanco','simulados','simulado','flashcards','reverso','tribunais'].includes(view))return true
+ if(['guia','caderno','habilidades','diagnostico','ajuda','erros','balanco','simulados','simulado','flashcards','reverso','tribunais'].includes(view))return true
  if(['aula','topico'].includes(view))return id?.slice(0,7)===exam.module
  if(view==='treino')return state.sessions.practice?.module===exam.module
  if(view==='resultado')return state.history.some(s=>s.id===id&&s.module===exam.module)
@@ -887,8 +898,10 @@ function render(keep=false){
  const known=Object.hasOwn(byId,id)
  const m=known?byId[id]:null
  let body
- if(['aula','topico','treino','resultado','balanco','erros','simulados','simulado','tribunais','reverso','flashcards','diagnostico','ajuda','escrita'].includes(view)&&!protectedByExam(view,id))skills.consult()
+ if(['guia','caderno','aula','topico','treino','resultado','balanco','erros','simulados','simulado','tribunais','reverso','flashcards','diagnostico','ajuda','escrita'].includes(view)&&!protectedByExam(view,id))skills.consult()
  if(protectedByExam(view,id))body=title('Prova em andamento')+'<section class="card prose">'+examNotice()+'</section>'
+ else if(view==='guia')body=school.page(id)
+ else if(view==='caderno')body=school.notebook()
  else if(view==='habilidades')body=skills.page(id)
  else if(view==='tribunais')body=tribunals.page()
  else if(view==='reverso')body=reverse.page(id)
@@ -908,7 +921,7 @@ function render(keep=false){
  }
  else if(view==='topico'&&Object.hasOwn(depthData,id)){
    const mid=id.slice(0,7)
-   body=study.topic(id)+(units[mid]?.topic===id?'<div class="actions">'+reverse.shortcut(mid,'btn ghost')+'</div>':'')
+   body=study.topic(id)+'<div class="actions">'+school.launch(id,'Abrir guia de estudo','btn ghost')+(units[id]||units[mid]?.topic===id?reverse.shortcut(units[id]?id:mid,'btn ghost'):'')+'</div>'
  }
  else if(view==='simulados')body=study.hub(Object.hasOwn(depthData,id)&&openable(id.slice(0,7))?id:'',id==='edital',id)
  else if(view==='simulado')body=study.running()
@@ -942,6 +955,7 @@ function render(keep=false){
  study.bind()
  planner.bind()
  if(!protectedByExam(view,id)){
+   if(['guia','aula','caderno'].includes(view))school.bind()
    if(view==='flashcards')memory.bind(root)
    if(view==='reverso')reverse.bind(id)
    if(view==='habilidades')skills.bind(id)
@@ -1054,7 +1068,7 @@ function act(action,trigger){
  case 'copyessay':{
   const e=state.essays.find(x=>x.id===id),t=taskFor(e.module),check=review(t,e.text)
   download('Revisao-'+e.module+'.txt',[t.title,t.prompt,e.text,check.needsReview?'Sem nota final · revisão necessária':check.score+'/100',check.message,...check.criteria.map(c=>c.title+' ('+c.score+'/'+c.max+') — '+c.feedback)].join('\n\n'));break}
- case 'backup':download('Aprova-'+day()+'.json',serializeProgress(state,content),'application/json');break
+ case 'backup':download('Aprova-'+day()+'.json',portableBackup(state,content),'application/json');break
  case 'import':$('#backupFile').click();break
  case 'applyBackup':{
   if(!candidate)break

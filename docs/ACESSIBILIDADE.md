@@ -1,5 +1,13 @@
 # Acessibilidade e aprendizagem
 
+## Verificações para 0.9.2
+
+A seleção de caminhos utiliza botões com nome e estado identificáveis. A troca move o foco para o título do trecho. Dúvida e favorito são marcações independentes, sem exigência de diagnóstico. O cálculo mantém os números tabulares e explica a base de cada operação. Os campos inválidos recebem foco e instrução em texto. O menu em janelas de pouca altura evita que as últimas rotas fiquem fora da área preferencial de navegação. Os alvos de navegação preservam ao menos 44 px de altura.
+
+A primeira execução visual identificou um link da lateral fora da área visível após a inclusão do caderno. A revisão reduziu margens e usa o menu compacto em alturas até 48 rem. A regressão final usa as mesmas regras do axe. Consulte o [relatório](EXECUCAO_092.md) e as [capturas](IMAGENS_092.md). O teste dos 594 objetivos em largura de 320 px mede conteúdo presente, reflow horizontal, ausência de notas indevidas e retomada. As verificações do axe abrangem uma amostra diferente.
+
+**Pendente de avaliação humana.** Com consentimento, convide pessoas de escolaridades e formas de acesso diversas, sem exigir diagnóstico. Inclua navegação por teclado e leitores de tela em desktop e celular, toque, modo de foco, zoom até 400%, falta de voz local, baixo contraste externo e compreensão de números. Peça que a pessoa escolha um objetivo, guarde uma dúvida, faça uma conta, confirme uma questão, interrompa e retome. Meça erros, pedidos de ajuda, tempo e compreensão do retorno sem armazenar textos pessoais. Interrompa se houver desconforto. Registre impedimentos de acesso ou perda de resposta como bloqueadores e repita a tarefa após a correção.
+
 ## Verificações para a 0.9.1
 
 Teste a 320 px, a 200% e com teclado. Confira o banner sem ilustração em tela tranquila, a aula de Federação, as duas alternativas de julgamento e a leitura dos percentuais em voz. Na prova, mova a escolha antes de confirmar. Depois, confira o anúncio e a impossibilidade de mudar a resposta. Ative a opção de só receber o resultado na entrega. O simulado deve manter as escolhas editáveis e o gabarito oculto.

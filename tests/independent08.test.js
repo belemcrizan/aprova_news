@@ -91,7 +91,7 @@ test('Cópia 0.7 reabre a mesma prova A e segue para B na edição nova sem nova
   submit(s,a,modules)
   const b=s.sessions.exam=createSession(s,modules,id,'exam',1,'',143)
   assert.equal(b.formCode,'AP6-B')
-  assert.equal(b.origin.edition,'0.9.1')
+  assert.equal(b.origin.edition,'0.9.2')
   assert.equal(b.items.filter(isNew).length,2)
   const cut=plans[school].length===3?16:24
   for(const q of b.items.slice(0,cut-1))b.answers[q.id]=q.answer

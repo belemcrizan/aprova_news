@@ -1,0 +1,54 @@
+/* As cores acompanham o tema e as preferências de leitura do perfil. */
+.path092,.switch092,.field092{display:flex;gap:.75rem;flex-wrap:wrap;align-items:end}
+.path092{margin-block:1rem;padding:1rem;background:var(--soft);border-radius:1rem}
+.path092 label,.field092 label{flex:1 1 15rem;min-width:0;margin:0;display:grid;gap:.4em}
+.path092 select,.field092 :is(input,select){min-width:0;width:100%;max-width:100%;text-overflow:ellipsis}
+.path092 a{max-width:100%}
+#school092{display:grid;grid-template-columns:minmax(0,1fr) minmax(15rem,29%);align-items:start;gap:1rem}
+#school092 :is(.card,.spread,.actions,.btn),.main092,.plan092,#notes092,.field092{min-width:0;overflow-wrap:anywhere}
+#school092 .spread{display:flex;justify-content:space-between;flex-wrap:wrap;align-items:baseline}
+#school092 p,#varyResult li,.case092 li,.practice092,.explanation .reasons li{max-width:67ch;line-height:1.7}
+#school092 textarea{width:100%;resize:vertical;min-height:6em}
+.switch092{margin-bottom:1rem;align-items:stretch}
+.switch092 button{flex:1 1 8rem;padding:.6em .9em;border:1px solid var(--border);background:var(--base);color:var(--fg);border-radius:.7rem;min-height:46px;cursor:pointer;font-weight:600}
+#school092 button[aria-pressed=true]{background:var(--primary);color:var(--on);border-color:var(--primary);text-decoration:underline;text-underline-offset:.22em}
+#school092 .plan092{margin-top:0}
+#school092 dt{font-weight:700}
+#school092 dd{margin:0 0 1.25em}
+.case092,.practice092{padding:clamp(.8rem,3vw,1.4rem);margin-block:1.3rem;background:var(--soft);border-inline-start:.25rem solid var(--primary);border-radius:.5rem;overflow-wrap:anywhere}
+.case092 h3,.practice092 h3{margin-top:.25em}
+.goal092{font-weight:500}
+#notes092 article{border-block-start:1px solid var(--border);margin-top:1rem;padding-block:.75rem}
+#notes092 h2 a{font-size:inherit;white-space:normal;text-align:left;display:inline}
+#notes092 :is(.preserve,.inline){overflow-wrap:anywhere}
+#varyResult{padding-inline-start:1.4em;font-variant-numeric:tabular-nums}
+#varyResult li,.case092 li,.explanation .reasons li{margin-block:.7em}
+#percent092 input[aria-invalid=true]{outline:2px dashed currentColor;outline-offset:.2em}
+#percent092{margin-top:1rem}
+#school092 :is(button,a.btn),#notes092 button,.path092 a{white-space:normal;min-height:44px}
+@media(max-width:68rem){
+ #school092{grid-template-columns:minmax(0,1fr)}
+ .field092 label{flex-basis:100%}
+}
+@media(max-width:33rem){
+ .path092{padding:.7rem}
+ .switch092 button{flex-basis:100%}
+ #school092 .btn{width:100%}
+}
+@media(forced-colors:active){
+ #school092 button[aria-pressed=true]{border:3px solid ButtonText}
+}
+
+/* O caderno acrescenta uma rota. Conservar os alvos de 44 px e reservar
+   a navegação por menu para janelas baixas ou com zoom do navegador. */
+.sidebar{padding-block:1rem}
+.sidebar .brand{margin-bottom:.75rem}
+.sidebar nav small{margin:.8rem .875rem .3rem}
+.sidebar nav a{padding-block:.55rem;margin-block:2px;min-height:max(44px,2.75rem)}
+:is(.largeType,.focusMode) #school092{grid-template-columns:minmax(0,1fr)}
+@media(max-height:48rem){
+ .sidebar,.date{display:none}
+ .shell{margin:0}
+ .mobile{display:flex}
+ .mobile .logo{font-size:1.35rem;align-items:center}
+}
