@@ -56,6 +56,8 @@ def capture(browser, source, version, destination):
 
     def preferences(tables, contrast=False, zoom="1"):
         l('.readButton:visible').first.click()
+        if tables:
+            shot("preferencias", ".visualPrefs093")
         l('#settings [name=tables093]').set_checked(tables)
         l('#settings [name=contrast]').set_checked(contrast)
         l('#settings [name=zoom]').select_option(zoom)
@@ -71,6 +73,8 @@ def capture(browser, source, version, destination):
         assert l(".sidebar nav a").count() == 14
         shot("menu", ".sidebar nav")
 
+    go("fontes", "#main h1")
+    shot("fontes")
     go("materias", "#query")
     shot("catalogo", anchor=".catalogGroup")
     p.set_viewport_size({"width": 390, "height": 844})
@@ -99,6 +103,9 @@ def capture(browser, source, version, destination):
     shot("correcao", ".courtAnswer")
 
     if version == "093":
+        l(".courtAnswer [data-study093] summary").first.click()
+        l(".courtAnswer .figure093").first.wait_for()
+        shot("apoio", ".courtAnswer .figure093")
         for topic, name in [
             ("D42.M05.T01", "direito"),
             ("D01.M14.T02", "portugues"),

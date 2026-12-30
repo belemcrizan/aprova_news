@@ -1,0 +1,174 @@
+{
+  "runtime": "Chromium 149.0.7827.0 · Playwright · 1280 × 850",
+  "samples": 10,
+  "warmup": 1,
+  "columns": [
+    "median",
+    "p95"
+  ],
+  "unit": "ms, exceto heap em bytes",
+  "0.9.2": {
+    "bytes": 6369016,
+    "sha256": "9e96b9be57eba6d7e0d046d9dc0a65a1450d27098f67cba794cea90bfa459260",
+    "history": {
+      "attempts": 359,
+      "items": 10770,
+      "bytes": 1416043,
+      "codeUnits": 1415321,
+      "serializeMs": 43,
+      "parseReplayCompareMs": 746
+    },
+    "measurements": {
+      "arquivo": {
+        "abertura": [
+          484.7,
+          709.3
+        ],
+        "parte": [
+          17.2,
+          25.1
+        ],
+        "heap": [
+          21700000.0,
+          23100000
+        ],
+        "busca": [
+          27.85,
+          36.4
+        ],
+        "item": [
+          10.5,
+          17.7
+        ],
+        "entrega": [
+          31.85,
+          40
+        ],
+        "restaurar": [
+          425.05,
+          557.4
+        ],
+        "escrita": [
+          4.5,
+          16.4
+        ]
+      },
+      "servidor": {
+        "abertura": [
+          398.35,
+          597.3
+        ],
+        "parte": [
+          17.45,
+          34.5
+        ],
+        "heap": [
+          21700000.0,
+          23100000
+        ],
+        "busca": [
+          29.15,
+          49.9
+        ],
+        "item": [
+          10.2,
+          13.3
+        ],
+        "entrega": [
+          32.9,
+          45.8
+        ],
+        "restaurar": [
+          313.3,
+          849.6
+        ],
+        "escrita": [
+          5.2,
+          10.3
+        ]
+      }
+    }
+  },
+  "0.9.3": {
+    "bytes": 6544927,
+    "sha256": "4f6061f0a8efff3f823362fddc6dd50fd60d3ce37de9ebb063858749a576a557",
+    "history": {
+      "attempts": 359,
+      "items": 10770,
+      "bytes": 1416073,
+      "codeUnits": 1415351,
+      "serializeMs": 60,
+      "parseReplayCompareMs": 803
+    },
+    "measurements": {
+      "arquivo": {
+        "abertura": [
+          560.45,
+          1320.9
+        ],
+        "parte": [
+          14.95,
+          50.9
+        ],
+        "heap": [
+          23100000.0,
+          23100000
+        ],
+        "busca": [
+          27.95,
+          86.4
+        ],
+        "item": [
+          9.15,
+          17
+        ],
+        "entrega": [
+          28.2,
+          54.3
+        ],
+        "restaurar": [
+          384.9,
+          1080.5
+        ],
+        "escrita": [
+          4.45,
+          8.2
+        ]
+      },
+      "servidor": {
+        "abertura": [
+          307.55,
+          682.6
+        ],
+        "parte": [
+          14.25,
+          24
+        ],
+        "heap": [
+          23100000.0,
+          23100000
+        ],
+        "busca": [
+          26.7,
+          252.3
+        ],
+        "item": [
+          10.2,
+          23
+        ],
+        "entrega": [
+          28.45,
+          50.5
+        ],
+        "restaurar": [
+          275.95,
+          448.8
+        ],
+        "escrita": [
+          4.1,
+          6.2
+        ]
+      }
+    }
+  }
+}

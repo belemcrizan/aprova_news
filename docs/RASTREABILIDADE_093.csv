@@ -1,0 +1,25 @@
+id,verificação,estado,evidência,limite ou próxima etapa
+V01,Conteúdos rotas notas e modos,automatizado,qa093.json e coverage092.json,Revalidar em equipamentos físicos
+V02,Capas das 60 disciplinas,automatizado e inspeção técnica,art093.test.js e visual093.py,Validar reconhecimento com estudantes
+V03,Dez eixos nomeados,automatizado e inspeção técnica,ARTE_093.md e experiencia07.py,Observar uso no celular
+V04,14 destinos reais,automatizado e inspeção técnica,visual093.py e menu-093.jpg,Testar por leitor de tela
+V05,Função pedagógica e reuso,parcial,APOIO_093.csv e coverage093.json,524 tópicos têm apenas a comparação dos pares existentes entre os novos recursos
+V06,Alternativas por ocorrência,parcial,visual093.py e MANIFESTO_VISUAL_093.csv,Conferir anúncios em tecnologias assistivas reais
+V07,Equivalência de dados,parcial,quadros093.py e labs093.py,Revisar compreensão e figuras legadas
+V08,Escalas medidas e cálculos,automatizado,labs093.test.js e visual093.test.js,Revisão docente independente pendente
+V09,Contraste e pistas de forma,parcial,ARTE_093.md e quadros093.py,Revisar aparelhos e combinações de cores forçadas
+V10,320 px ampliação e reflow,automatizado,quadros093.py e labs093.py e percursos092.py,Validar zoom de sistema em outros motores
+V11,Teclado toque e foco,parcial,visual093.py e quadros093.py,Leitores reais e dispositivo físico pendentes
+V12,Preferências e modo de foco,automatizado,experiencia07.py e visual093.py,Testar persistência no uso prolongado
+V13,Descrição local opcional,parcial,visual093.js e labs093.js,Qualidade da pronúncia depende de voz instalada
+V14,Proteção de avaliações,automatizado,visual093.test.js e visual093.py e provas06.py,Sem estímulo de prova novo ou alteração de gabarito
+V15,Correção e retorno,parcial,visual093.py e comparativo093.py,Conferir pertinência pedagógica de cada vínculo
+V16,Interações e oráculos,automatizado,labs093.test.js e labs093.py e visual093.test.js,Conferir utilidade com estudantes
+V17,Procedência e direitos,parcial,IMAGENS_093.md e MANIFESTO_VISUAL_093.csv,Homologação jurídica e editorial externa pendente
+V18,Segurança dos ativos,verificações técnicas,audit093.mjs e art093.test.js,Sem imagens enviadas por usuários
+V19,Bytes latência e memória,parcial,performance093.json e visualPerformance093.json,Medir ambiente hospedado e hardware modesto
+V20,Build offline e servidor local,automatizado,qa093.json e visual093.py,Sem deploy ou canal Firebase
+V21,Retomada e migração,automatizado,compatibilidade.py e DATA_MIGRATION.md,Valores de experiências temporários durante a navegação
+V22,Cobertura real,automatizado,coverage093.json e APOIO_093.csv,Analisar necessidade de visual próprio por tópico
+V23,Participantes e revisão externa,pendente,Protocolo em IMAGENS_093.md,Recrutar pessoas com consentimento e revisores
+V24,Reprodução e operação,verificações locais,EXECUCAO_093.md e OPERATIONS.md,Prévia hospedada e rollback real dependem de publicação autorizada

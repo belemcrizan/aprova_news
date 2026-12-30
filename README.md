@@ -16,7 +16,19 @@ Para produzir uma cópia autônoma, use `npm run build` e abra `Aprova_Concursos
 
 > **Primeiro acesso.** No painel, abra **Por onde começo?** para uma orientação curta. Use **Ajustar leitura** para escolher o tamanho do texto, o espaçamento, a fonte alternativa, a velocidade da voz, o modo foco, o contraste, o tema ou a exibição da aula inteira. Nenhuma escolha exige informar diagnóstico.
 
-## Versão 0.9.2 em avaliação
+## Versão 0.9.3 em avaliação
+
+[Ver as telas antes e depois](docs/COMPARATIVO_093.md) · [Conferir a execução](docs/EXECUCAO_093.md) · [Entender os recursos de leitura](docs/IMAGENS_093.md)
+
+![Catálogo com cabeçalho de eixo e cartões de matérias ilustrados](docs/visual093/catalogo-093.jpg)
+
+- Em **Matérias**, procure pelo nome, pelo edital ou pelo eixo. Cada uma das 60 matérias tem uma ilustração própria. Os 14 destinos do menu mantêm nomes por escrito e uma indicação da página atual.
+- Abra **Comparar conceitos** para escolher um dos [60 quadros](docs/CENAS_093.md). Em **Laboratórios**, use um dos [19 experimentos](docs/LABS_093.md). Para ver por que 3/8 e 6/16 ocupam a mesma área, experimente **Frações com a mesma área**. Mude os valores e confira a contagem.
+- No guia, selecione **Aprofundar** para comparar os dois exemplos do objetivo. Há 594 pares reutilizados. O [mapa por tópico](docs/APOIO_093.csv) distingue os 70 objetivos com quadro ou laboratório próprio.
+- Em **Ajustar leitura → Imagens e explicações**, escolha tabelas, abra as descrições, veja uma etapa por vez ou oculte as ilustrações. A voz local é opcional. Os controles de estudo não concedem nota.
+- Os registros de provas e questões mantêm a versão de origem. Durante uma avaliação formal sem consulta, os novos atalhos de explicação ficam indisponíveis. O corte de domínio continua em 80% dos itens válidos, com os critérios complementares da prova.
+
+## Guias e bancos introduzidos em 0.9.2
 
 [Abrir relatório de execução](docs/EXECUCAO_092.md) · [Ver a comparação de telas](docs/IMAGENS_092.md) · [Consultar os limites editoriais](docs/AUTORIA_092.md)
 
@@ -26,7 +38,7 @@ Para produzir uma cópia autônoma, use `npm run build` e abra `Aprova_Concursos
 4. **Revise o que errou.** Veja a explicação, confira as alternativas e volte ao objetivo ou à parte indicada. Há 3.008 cartões, incluindo reaproveitamento de exemplos, e 102 propostas no laboratório de escrita.
 5. **Comprove domínio quando quiser.** A navegação é livre. Para obter a nota de domínio em prova objetiva, acerte ao menos 80% dos itens válidos e cumpra os requisitos críticos aplicáveis. Consulte o edital do cargo para as regras oficiais.
 
-O repositório mantém os relatórios de cada versão. A seção atual e o inventário de 0.9.2 descrevem o produto ativo. As próximas seções registram as entregas anteriores.
+O repositório mantém os relatórios de cada versão. O inventário de 0.9.2 descreve os bancos ativos. A edição 0.9.3 acrescenta os recursos de ensino e orientação. As próximas seções registram as entregas anteriores.
 
 ## Entrega anterior · 0.9.1
 
@@ -135,7 +147,7 @@ O corretor local usa padrões de texto. Ele pode falhar diante de paráfrases, a
 
 ## Cobertura atual
 
-O [inventário por módulo](docs/COBERTURA.md) acompanha a [matriz curricular](data/MASTER_CURRICULUM_CONCURSOS_BRASIL.md). A versão 0.9.2 permite estudar **364 de 364 módulos**, em 60 disciplinas. São 359 módulos com prova objetiva e cinco oficinas discursivas. Há 1.811 exemplos resolvidos nas partes principais e mais 1.188 nos [594 aprofundamentos](docs/SUBTOPICOS.csv), totalizando 2.999 nesse conjunto. Os 60 casos e 60 transferências desta versão elevam o total de ensino a 3.119. O banco específico de simulados reúne 1.000 questões autorais e 594 famílias agrupadas por registro curricular. O total não inclui mudanças de ordem, formato ou banca.
+O [inventário por módulo](docs/COBERTURA.md) acompanha a [matriz curricular](data/MASTER_CURRICULUM_CONCURSOS_BRASIL.md). A versão 0.9.3 permite estudar **364 de 364 módulos**, em 60 disciplinas. São 359 módulos com prova objetiva e cinco oficinas discursivas. Há 1.811 exemplos resolvidos nas partes principais e mais 1.188 nos [594 aprofundamentos](docs/SUBTOPICOS.csv), totalizando 2.999 nesse conjunto. Os 60 casos e 60 transferências desta versão elevam o total de ensino a 3.119. O banco específico de simulados reúne 1.000 questões autorais e 594 famílias agrupadas por registro curricular. O total não inclui mudanças de ordem, formato ou banca.
 
 Cada uma das 350 aulas da expansão anterior tem cinco partes com explicação, caso, resolução e análise de erro típico. O aquecimento com três alternativas não vale nota. Em **Questões**, escolha uma das 59 matérias objetivas. Para praticar a escrita, use a oficina.
 
@@ -165,6 +177,7 @@ node scripts/audit09.mjs --check
 node scripts/audit091.mjs --check
 node scripts/audit092.mjs --check
 node scripts/examples092.mjs --check
+node scripts/audit093.mjs --check
 npm run rehearsal
 ```
 
@@ -173,6 +186,9 @@ Para atualizar o inventário depois de mudar as aulas, use `npm run coverage`. E
 Para os testes adicionais de interface, use Python com Playwright e Chromium. O executável pode ser indicado pela variável de ambiente `CHROMIUM_PATH`. O navegador de teste trabalha em contexto temporário com dados sintéticos. Os comandos abaixo verificam o HTML gerado. Acrescente o argumento `servidor` a cada comando para testar com `npm start` em execução.
 
 ```sh
+python tests/visual093.py
+python tests/labs093.py
+python tests/quadros093.py
 python tests/navegacao.py
 python tests/acessibilidade.py
 python tests/aprofundamento.py

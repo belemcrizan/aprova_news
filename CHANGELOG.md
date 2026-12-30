@@ -1,5 +1,12 @@
 # Histórico de versões do Aprova Concursos
 
+## 0.9.3 · proposta para revisão em 30/12/2026
+
+- Identidade visual para 60 disciplinas, dez eixos e 14 destinos. As imagens são locais e dispensáveis para a navegação.
+- Um quadro comparativo por disciplina com caso de aplicação, 18 novos laboratórios e representação em escala no laboratório de porcentagens.
+- Leitura por etapas ou em tabela, ampliação e descrições em texto ou voz local. As correções podem abrir os apoios após a liberação do resultado. A prova, seus critérios de 80% e os bancos foram preservados.
+- [Mudanças, limites e verificação](docs/EXECUCAO_093.md) e [comparações de tela](docs/COMPARATIVO_093.md).
+
 ## 0.9.2 · proposta para revisão em 30/12/2026
 
 - Adiciona percursos em três etapas nos 594 tópicos, 60 casos com nova aplicação, caderno local e laboratório de porcentagem com centavos.
