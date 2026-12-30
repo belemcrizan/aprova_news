@@ -1,6 +1,6 @@
 # Aprova Concursos 0.8.0 · provas de passagem
 
-30 de dezembro de 2026 · [base 0.7](https://github.com/belemcrizan/aprova_news/commit/264a44418d370c73721d79a74197807a0f4cf2a4) · [implementação](https://github.com/belemcrizan/aprova_news/commit/294bcdabb92a188a4dfa1719680c43203f7af969) · [plano](PLANO_08.md) · [testes](../reports/qa08.json) · [métricas](../reports/progress.json)
+30 de dezembro de 2026 · [base 0.7](https://github.com/belemcrizan/aprova_news/commit/264a44418d370c73721d79a74197807a0f4cf2a4) · [implementação](https://github.com/belemcrizan/aprova_news/commit/294bcdabb92a188a4dfa1719680c43203f7af969) · [plano](PLANO_08.md) · [testes](../reports/qa08.json) · [métricas](../reports/progress08.json)
 
 ## Resultado e limites
 

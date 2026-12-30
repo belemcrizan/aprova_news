@@ -16,7 +16,19 @@ Para produzir uma cópia autônoma, use `npm run build` e abra `Aprova_Concursos
 
 > **Primeiro acesso.** No painel, abra **Por onde começo?** para uma orientação curta. Use **Ajustar leitura** para escolher o tamanho do texto, o espaçamento, a fonte alternativa, a velocidade da voz, o modo foco, o contraste, o tema ou a exibição da aula inteira. Nenhuma escolha exige informar diagnóstico.
 
-## Versão 0.8.0 em revisão
+## Versão 0.9.0 em avaliação
+
+No início, escolha **Aulas**, **Estudo reverso**, **Simulados** ou **Tribunais**. O material pode ser aberto fora de ordem. A recomendação da trilha ajuda a localizar fundamentos e a aprovação continua dependendo de uma avaliação independente.
+
+- **Experimente** a busca por `D08.M07` em **Estudo reverso**. Calcule a tarifa, peça uma pista se quiser, confira sua escolha e use a ideia em um segundo problema. Há um par em cada uma das 60 matérias, com [cobertura por assunto](docs/GRAFO_REVERSO_09.csv) de 60 entre 594.
+- **Leia no seu ritmo**. Ajuste o espaço entre palavras, letras e linhas, teste a tela tranquila e mantenha suas preferências sem informar condição de saúde. [Guia de uso e limites](docs/INCLUSAO_09.md).
+- **Treine em blocos**. Comece com cinco questões sem relógio ou escolha outra configuração de [simulado](docs/SIMULADOS_09.md). Há 280 itens com comentários individuais das alternativas incorretas e 630 ainda com solução geral.
+- **Confira os editais**. [Oito edições de tribunais](docs/FONTES_09.md) oferecem aulas e 56 itens de treino próprios. Verifique o cargo e a data do ato antes de usar o material.
+- **Proteja a sua prova**. Na tela de consulta, retome a tentativa para manter a possibilidade de aprovação ou confirme a conversão em treino. O caderno e as respostas ficam guardados. Essa escolha é definitiva para a tentativa atual. Ajustes de leitura, voz e rascunho continuam disponíveis sem conversão.
+
+Veja o [relatório da edição](docs/EXECUCAO_09.md), as [capturas](docs/DESIGN_09.md), a [procedência das questões](docs/QUESTOES_09.md) e o [histórico](CHANGELOG.md). O piloto ainda requer validação com estudantes e revisão especializada.
+
+## Entrega anterior · 0.8.0
 
 Os **346 módulos** que retomavam cinco situações por caderno receberam **1.384 questões autorais independentes**. Cada um tem duas questões de aplicação (L2) e duas de interpretação (L3), distribuídas em quatro partes da aula. Tanto A quanto B incluem uma de cada nível em todas as escolaridades. As demais questões desses cadernos ainda retomam cinco situações. Os outros 13 módulos objetivos mantêm seus bancos.
 
@@ -45,7 +57,7 @@ Em **Ajustar leitura**, experimente a apresentação guiada, visual ou direta. A
 
 ## Escolher uma trilha
 
-Escolha o **Modo de estudo** no início. Em **Trilha guiada**, siga os pré-requisitos. Em **Estudo livre**, abra qualquer aula ou vá direto à prova. Em **Foco no edital**, monte uma seleção própria ou use um dos dez recortes documentados. Trocar o modo preserva as provas em andamento. Uma aprovação vale para o módulo avaliado na matriz correspondente. Os assuntos pulados seguem pendentes.
+Escolha o **Modo de estudo** no início. Os quatro modos permitem abrir uma aula ou fazer a avaliação direta. Em **Trilha guiada**, acompanhe a sequência sugerida. Em **Estudo livre**, explore os temas na ordem que escolher. Em **Estudo reverso**, procure um par de questões ou siga para a aula disponível. Em **Foco no edital**, monte uma seleção própria ou use um dos dez recortes documentados. Trocar o modo preserva as provas em andamento. Uma aprovação vale para o módulo avaliado na matriz correspondente. Os assuntos pulados seguem pendentes.
 
 Para experimentar, abra **Matemática → Proporcionalidade** em estudo livre. Leia os dois exemplos de porcentagem, faça o diagnóstico opcional ou inicie a prova direta. Em um perfil de nível médio, 23/30 ficam no histórico como tentativa. Com 24/30 válidos, o módulo recebe a nota de domínio. Confira o resultado em **Minha evolução**.
 
@@ -99,7 +111,7 @@ O corretor local usa padrões de texto. Ele pode falhar diante de paráfrases, a
 
 ## Cobertura atual
 
-O [inventário por módulo](docs/COBERTURA.md) acompanha a [matriz curricular](data/MASTER_CURRICULUM_CONCURSOS_BRASIL.md). A versão 0.8.0 permite estudar **364 de 364 módulos**, em 60 disciplinas. São 359 módulos com prova objetiva e cinco oficinas discursivas. Há 1.811 exemplos resolvidos nas partes principais e mais 1.188 nos [594 aprofundamentos](docs/SUBTOPICOS.csv), totalizando 2.999. O banco específico de simulados reúne 910 questões autorais e 594 famílias agrupadas por registro curricular. O total não inclui mudanças de ordem, formato ou banca.
+O [inventário por módulo](docs/COBERTURA.md) acompanha a [matriz curricular](data/MASTER_CURRICULUM_CONCURSOS_BRASIL.md). A versão 0.9.0 permite estudar **364 de 364 módulos**, em 60 disciplinas. São 359 módulos com prova objetiva e cinco oficinas discursivas. Há 1.811 exemplos resolvidos nas partes principais e mais 1.188 nos [594 aprofundamentos](docs/SUBTOPICOS.csv), totalizando 2.999. O banco específico de simulados reúne 910 questões autorais e 594 famílias agrupadas por registro curricular. O total não inclui mudanças de ordem, formato ou banca.
 
 Cada uma das 350 aulas da expansão anterior tem cinco partes com explicação, caso, resolução e análise de erro típico. O aquecimento com três alternativas não vale nota. Em **Questões**, escolha uma das 59 matérias objetivas. Para praticar a escrita, use a oficina.
 
@@ -125,6 +137,7 @@ node scripts/inventory.mjs --check
 node scripts/essayInventory.mjs --check
 node scripts/audit07.mjs --full --check
 node scripts/audit08.mjs --check
+node scripts/audit09.mjs --check
 npm run rehearsal
 ```
 
@@ -144,9 +157,9 @@ Para repetir a auditoria complementar, indique em `AXE_PATH` o caminho de uma c�
 
 Com `AXE_PATH` definido, execute também `python tests/experiencia07.py`, `python tests/escrita07.py`, `python tests/estudo07.py` e `python tests/reservas08.py`. Para tempos e restauração do texto longo, mantenha o servidor ativo e execute `python tests/desempenho07.py`.
 
-Repita os onze roteiros com o argumento `servidor` e `npm start` em outra sessão. Os detalhes de restauração e conferência estão em [operações](docs/OPERATIONS.md) e [migração de dados](docs/DATA_MIGRATION.md).
+Rode também `python tests/reverso09.py`, `python tests/simulados09.py` e `python tests/tribunais09.py` com axe habilitado. Repita os catorze roteiros com o argumento `servidor` e `npm start` em outra sessão. Os detalhes de restauração e conferência estão em [operações](docs/OPERATIONS.md) e [migração de dados](docs/DATA_MIGRATION.md).
 
-Consulte [o registro da versão](docs/EXECUCAO_08.md) e [o roteiro de acessibilidade](docs/ACESSIBILIDADE.md) antes de ampliar as atividades. Mantenha a versão do gerador, o vínculo às fontes e os IDs das tentativas antigas. Teste a leitura dos backups ao modificar o esquema.
+Consulte [o registro da versão](docs/EXECUCAO_09.md) e [o roteiro de acessibilidade](docs/ACESSIBILIDADE.md) antes de ampliar as atividades. Mantenha a versão do gerador, o vínculo às fontes e os IDs das tentativas antigas. Teste a leitura dos backups ao modificar o esquema.
 
 | Área do projeto | Responsabilidade |
 | --- | --- |

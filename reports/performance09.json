@@ -1,0 +1,177 @@
+{
+  "browserMetricOrder": [
+    "median",
+    "p95"
+  ],
+  "browserUnits": "ms, exceto heap em bytes aproximados",
+  "warmup": 1,
+  "samples": 10,
+  "0.8": {
+    "artifact": {
+      "bytes": 4584216,
+      "sha256": "5d8ce56f7e626842e329379653ff0c0297dec07e11ce743c3fd01be2d835fccd"
+    },
+    "browser": {
+      "arquivo": {
+        "abertura": [
+          275.95,
+          855.1
+        ],
+        "parte": [
+          11.8,
+          17.4
+        ],
+        "heap": [
+          17100000.0,
+          17100000
+        ],
+        "busca": [
+          18.65,
+          119.8
+        ],
+        "item": [
+          10.85,
+          15.1
+        ],
+        "entrega": [
+          24.45,
+          34.1
+        ],
+        "restaurar": [
+          233.3,
+          374.6
+        ],
+        "escrita": [
+          4.2,
+          6.1
+        ]
+      },
+      "servidor": {
+        "abertura": [
+          202.15,
+          289.9
+        ],
+        "parte": [
+          11.9,
+          16
+        ],
+        "heap": [
+          17100000.0,
+          17100000
+        ],
+        "busca": [
+          19.1,
+          93.2
+        ],
+        "item": [
+          8.65,
+          15.5
+        ],
+        "entrega": [
+          23.55,
+          30.3
+        ],
+        "restaurar": [
+          154.85,
+          183.4
+        ],
+        "escrita": [
+          4.15,
+          12.8
+        ]
+      }
+    },
+    "rehearsal": {
+      "attempts": 359,
+      "items": 10770,
+      "bytes": 1130249,
+      "codeUnits": 1129527,
+      "serializeMs": 43,
+      "parseReplayCompareMs": 531
+    }
+  },
+  "0.9": {
+    "artifact": {
+      "bytes": 4867222,
+      "sha256": "1479341f65718b396530f4bb67a8b2da33811c3660af5fa4521a5f5734db64c0"
+    },
+    "browser": {
+      "arquivo": {
+        "abertura": [
+          274.7,
+          481.7
+        ],
+        "parte": [
+          10.95,
+          17
+        ],
+        "heap": [
+          18200000.0,
+          18200000
+        ],
+        "busca": [
+          17.3,
+          103.9
+        ],
+        "item": [
+          7.55,
+          25.9
+        ],
+        "entrega": [
+          20.65,
+          214
+        ],
+        "restaurar": [
+          216.15,
+          389.1
+        ],
+        "escrita": [
+          3.7,
+          5.2
+        ]
+      },
+      "servidor": {
+        "abertura": [
+          214.85,
+          327.4
+        ],
+        "parte": [
+          11.05,
+          14.3
+        ],
+        "heap": [
+          18200000.0,
+          18200000
+        ],
+        "busca": [
+          19.15,
+          20.6
+        ],
+        "item": [
+          7.55,
+          78
+        ],
+        "entrega": [
+          22.65,
+          31.6
+        ],
+        "restaurar": [
+          165.25,
+          236.1
+        ],
+        "escrita": [
+          4.0,
+          4.7
+        ]
+      }
+    },
+    "rehearsal": {
+      "attempts": 359,
+      "items": 10770,
+      "bytes": 1130249,
+      "codeUnits": 1129527,
+      "serializeMs": 24,
+      "parseReplayCompareMs": 474
+    }
+  }
+}
