@@ -1,5 +1,7 @@
 # Registro de execução · Aprova Concursos 0.6.0
 
+Para a edição mais recente, consulte [execução e testes da 0.7](EXECUCAO_07.md). Este documento preserva a linha de base anterior.
+
 ## Entrega de 29 de dezembro de 2026
 
 Base [01a218e](https://github.com/belemcrizan/aprova_news/commit/01a218ecc039a268ea0891b6be72a2c987cbdfea) e implementação [e235f68](https://github.com/belemcrizan/aprova_news/commit/e235f684d871c5c7a76f879fcad8cabcdf5285bd). Foram mantidos os 10 eixos, 60 disciplinas, 364 módulos, 594 aprofundamentos, 2.999 exemplos, 618 cartões e 32 perfis. O pacote distribuível continua sendo gerado localmente. Não houve publicação em hospedagem.

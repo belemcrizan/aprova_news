@@ -1,6 +1,16 @@
 # Migração e cópias de progresso
 
-## Atualizar o aplicativo
+## Contrato da edição 0.7
+
+1. Antes de mudar de versão, use **Preferências → Dados locais** para exportar seu JSON e guarde o HTML anterior. Rascunhos, planos, notas, marcações e textos podem conter dados pessoais. Preserve o arquivo em local privado.
+2. Abra a nova versão em outro perfil de navegador. Importe a cópia e confirme somente após conferir o resumo. Compare o histórico, abra uma tentativa em andamento, confira a posição e exporte novamente. Não substitua sua única cópia.
+3. A origem de estudo das novas tentativas é 0.7.0. AP5 e AP6 identificam cadernos. A edição seleciona qual gerador os reconstitui. A prova A já consumida não reaparece como inédita depois da migração. A e B continuam seguidas do banco clássico. A nota anterior não é recalculada com o texto da edição nova.
+4. A escrita adicional fica em `writingLab`, separado das cinco oficinas. O registro guarda a versão da proposta e distingue plano, entrega e autoavaliação. Os simulados podem incluir `selection.kind` igual a `diagnostic` e `clock` com meta em minutos e duração em milissegundos. Não há envio automático. A importação valida esses limites. Cópias antigas sem os novos campos continuam válidas.
+5. O teste `python tests/compatibilidade.py /caminho/copia-anterior.html` cria uma aprovação e uma sessão incompleta com dados sintéticos. Repita com `servidor` como segundo argumento. Para ensaiar a própria versão nova, use uma cópia do HTML em outro caminho. O teste de escrita separado confere texto, seleção e estado da avaliação.
+
+**Reversão.** Volte ao HTML anterior num perfil separado e restaure o JSON que ele mesmo exportou. A leitura de uma cópia 0.7 em versões antigas não é garantida. Guarde à parte o arquivo mais novo com os estudos posteriores.
+
+## Instruções das edições anteriores
 
 1. Na versão anterior, abra **Leitura e preferências → Dados locais → Exportar**. Guarde a cópia JSON e o HTML antigo em local privado.
 2. No novo arquivo ou endereço, confira se os dados já apareceram. Feche outras abas do aplicativo para prevenir gravações em conflito. Se o destino já contém progresso diferente, exporte uma cópia desse progresso também.
