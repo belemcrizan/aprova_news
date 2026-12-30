@@ -2,7 +2,7 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import {modules, objectiveIds, formsOf, reserveSize} from '../scripts/registry.mjs'
 import {auditForms} from '../src/forms.js'
-import {fresh, plans, formats, createSession, replaySession, submit, assess, passed, mastery} from '../src/engine.js'
+import {confirmAnswer, fresh, plans, formats, createSession, replaySession, submit, assess, passed, mastery} from '../src/engine.js'
 import {serializeProgress, restoreItems} from '../src/progress.js'
 
 const previousBanks=new Set(['D01.M04','D08.M07'])
@@ -92,10 +92,22 @@ test('10.770 provas · cinco escolaridades e três formatos, um acerto abaixo e 
        }
        const hits=cut-1+i
        answer(exam,hits)
+       assert.equal(exam.feedbackPolicy,'binary-v1',label)
+       for(const pos of [0,n-1]){
+         exam.pos=pos
+         const q=exam.items[pos]
+         const e=confirmAnswer(exam,q.id)
+         assert.equal(e.optionId,q.optionIds[exam.answers[q.id]],label)
+         assert.equal(e.status,exam.answers[q.id]===q.answer?'correct':'incorrect',label)
+         assert.equal(confirmAnswer(exam,q.id),e,label)
+       }
+       assert.equal(exam.confirmedCount,2,label)
        const result=assess(exam)
        assert.deepEqual([result.ok,result.wrong,result.blank,result.pass],[hits,n-hits,0,i===1],label)
        assert.equal(result.objectives.reduce((total,o)=>total+o.n,0),n,label)
        submit(state,exam,modules)
+       assert.equal(exam.confirmedCount,n,label)
+       assert.equal(Object.values(exam.confirmations).filter(e=>e.via==='delivery').length,n-2,label)
        assert.equal(state.sessions.exam,undefined,label)
        assert.equal(state.history.length,i+1,label)
        if(checkStorage)assert.equal(passed(state,id),i===1,label)

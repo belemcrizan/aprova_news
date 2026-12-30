@@ -1,0 +1,58 @@
+/* A arte fica em coluna própria. Em tela tranquila o texto ocupa todo o espaço. */
+:root{--reading091:var(--muted);--accent091:var(--primary);--gap091:clamp(.75rem,2vw,1.4rem)}
+.hero{background:linear-gradient(128deg,#103f38,#10564b);gap:.75rem;padding:clamp(1.35rem,2vw,2rem)}
+.hero>div{flex:1 1 56%;max-width:none;min-width:0}
+.hero #team091{order:2;width:42%;height:auto;max-width:21rem;object-fit:contain;align-self:center}
+:is(.focusMode,.quietScreen,.contrast,.largeType) #team091{display:none}
+.hero .btn{white-space:normal}
+.sidebar nav a{min-height:2.75rem}
+.lesson .sectionNav{margin:0 0 1rem;flex-wrap:wrap;align-items:center;gap:.6rem}
+.lesson .partPicker{font-size:.85rem;flex:1 1 17rem;min-width:0}
+.lesson .partPicker select{font-size:.95rem;max-width:100%;width:100%;text-overflow:ellipsis}
+.lesson #listen>.lead{margin-bottom:1.15rem;line-height:1.6}
+.lesson .unit{border-top:1px solid var(--border);padding:1.35rem 0 .6rem}
+.lesson .unit>p,.lesson .worked>p,.lesson .recall>p,.lesson .deeper091 p{max-width:72ch;line-height:1.68}
+.lesson .unit>h2{margin-top:0;color:var(--primary);font-size:1.4rem}
+.lesson .unit .worked{padding:var(--gap091);border:1px solid var(--border);border-left:4px solid var(--primary);background:var(--soft);color:var(--fg)}
+.lesson #guide,.lesson .lessonTools,.lesson .rvLesson{margin-top:1rem}
+.lesson .unit .deeper091{border-radius:14px;padding:1rem;background:var(--reading091);margin:1rem 0}
+.lesson .unit .deeper091 h3{font-size:1.12rem}
+.lesson .unit .deeper091>p{margin:.6rem 0}
+.lesson .bridge{margin:0 0 .6rem}
+.lesson .partActions{flex-wrap:wrap;gap:.75rem}
+.lesson .partActions .btn{white-space:normal}
+.lesson .partActions button{flex:1 1 12rem;min-height:44px}
+.stats091{margin-bottom:1.35rem}
+.stats091 p,.stats091 details,.stats091 table{margin:.9rem 0}
+.stats091 summary{cursor:pointer;font-weight:700;color:var(--primary);padding:.7rem 0}
+.stats091 details{border-top:1px solid var(--border)}
+.stats091 summary:focus-visible{outline-offset:1px}
+.sSummary,.sFilters{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:1rem;margin:1rem 0}
+.sFilters label{display:grid;min-width:0;gap:.3rem}
+.sFilters select{min-width:0;max-width:100%;text-overflow:ellipsis}
+.sSummary>div{padding:1rem;border-radius:1rem;background:var(--soft);color:var(--fg)}
+.sSummary strong{display:block;font-size:1.5rem}
+.sSummary>div+div{background:var(--muted)}
+.stats091 table{width:100%;border-collapse:collapse;text-align:left}
+.stats091 caption{text-align:left;padding-bottom:.65rem;font-size:.95rem}
+.stats091 th,.stats091 td{min-width:4.4rem;padding:.55rem;text-align:right;border-bottom:1px solid var(--border)}
+.stats091 th:first-child{text-align:left;min-width:10rem}
+.stats091 progress{width:100%;display:block;height:.4rem}
+.sTable{max-width:100%;max-height:25rem;overflow:auto}
+.sTable thead{position:sticky;top:0;background:var(--base)}
+.stats091 li{margin:.5rem 0}
+.stats091 :is(.inline,button,summary){min-height:44px}
+.stats091 li .inline{min-height:0}
+:where(.spacious,.lineSpace) .lesson .unit p{line-height:2.05}
+@media(max-width:670px){
+ .hero{align-items:flex-start;gap:.5rem}
+ .hero #team091{width:33%;max-height:10rem}
+ .lesson .partActions{display:grid;grid-template-columns:minmax(0,1fr)}
+ .lesson .partActions small{order:-1}
+}
+@media(max-width:420px){
+ .hero{flex-direction:column;align-items:stretch}
+ .hero #team091{width:9rem;margin:0 auto}
+ .hero>div{flex:auto}
+}
+@media(forced-colors:active){.hero{border:1px solid CanvasText}.sSummary>div{border:1px solid CanvasText}}

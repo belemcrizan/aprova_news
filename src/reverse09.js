@@ -1,4 +1,5 @@
 // Banco formativo separado. Este módulo não recebe as chaves de prova ou funções de aprovação.
+const questionsFor=(u,c)=>c.variant?u.variants[c.variant-1].questions:u.questions
 const phases=['first','reason','learn','apply','explain','write','done']
 const modes=['simples','passos','exemplo']
 const issues=['Prefiro não indicar','Entender a pergunta','Lembrar a regra','Organizar os dados','Calcular','Distinguir alternativas']
@@ -15,7 +16,7 @@ export function newCycle(u,now=Date.now()){
     first:emptyAnswer(),apply:emptyAnswer(),issue:0,recall:'',draft:'',checks:[],due:0}
 }
 export function reverseKey(c,side){
- return c.topic+'.R09.'+(side==='apply'?'B':'A')
+ return c.topic+(c.variant?'.R091.V'+c.variant+'.':'.R09.')+(side==='apply'?'B':'A')
 }
 export function reverseStep(c,u,action,now=Date.now()){
  if(!available(u)||c.id!==u.id||c.topic!==u.topic||c.edition!==1)throw Error('Unidade indisponível.')
@@ -23,7 +24,7 @@ export function reverseStep(c,u,action,now=Date.now()){
  if(['first','apply'].includes(phase)&&['confirm','skip','study'].includes(action)){
    const record=c[phase]
    if(record.submitted)throw Error('Resposta já registrada.')
-   if(action==='confirm'&&!integer(record.pick,0,u.questions[phase==='first'?0:1].options.length-1))throw Error('Escolha uma opção ou use “Não sei ainda”.')
+   if(action==='confirm'&&!integer(record.pick,0,questionsFor(u,c)[phase==='first'?0:1].options.length-1))throw Error('Escolha uma opção ou use “Não sei ainda”.')
    if(action!=='confirm')record.pick=null
    if(action==='study')record.help=true
    record.submitted=true
@@ -34,12 +35,13 @@ export function reverseStep(c,u,action,now=Date.now()){
  else if(phase==='write'&&action==='finish'&&c.draft.trim())c.phase='done'
  else throw Error('Revise esta etapa antes de continuar.')
  c.updated=now
+ if(c.phase==='done')c.completed=now
 }
 export function reverseEvidence(c,u,side){
  const a=c[side]
  if(!a.submitted)return 'Em andamento'
  if(a.pick===null)return a.help?'Solução consultada':'Ainda não sabia'
- if(a.pick!==u.questions[side==='first'?0:1].answer)return 'Rever a escolha'
+ if(a.pick!==questionsFor(u,c)[side==='first'?0:1].answer)return 'Rever a escolha'
  return a.help?'Acerto com ajuda':'Acerto sem dica'
 }
 export function validateReverse(state,bank){
@@ -50,15 +52,19 @@ export function validateReverse(state,bank){
  check(dictionary(r)&&r.version===1&&dictionary(r.cycles)&&Array.isArray(r.log)&&r.log.length<=300)
  check((r.last===null||own(r.cycles,r.last))&&Array.isArray(r.saved)&&r.saved.every(known)&&new Set(r.saved).size===r.saved.length)
  check(Array.isArray(r.queue)&&r.queue.length<=10&&r.queue.every(known)&&new Set(r.queue).size===r.queue.length)
- for(const [id,c] of Object.entries(r.cycles)){
+ check(r.archive===undefined||(Array.isArray(r.archive)&&r.archive.every(c=>c?.phase==='done')))
+ for(const [id,c] of [...Object.entries(r.cycles),...(r.archive||[]).map(c=>[c?.id,c])]){
    const u=bank[id]
    check(known(id)&&dictionary(c)&&c.id===id&&c.topic===u.topic&&c.edition===1&&phases.includes(c.phase)&&modes.includes(c.view))
+   check((c.variant===undefined||integer(c.variant,0,u.variants?.length||0))&&(c.repeat===undefined||typeof c.repeat==='boolean'))
+   check(c.completed===undefined||date(c.completed))
+   check(c.drafts===undefined||(u.writing&&Array.isArray(c.drafts)&&c.drafts.every(t=>text(t,3000))))
    check(date(c.updated)&&date(c.started)&&date(c.due)&&integer(c.issue,0,issues.length-1)&&text(c.recall,800)&&text(c.draft,3000))
    check((u.writing||(!c.draft&&c.phase!=='write'))&&Array.isArray(c.checks)&&new Set(c.checks).size===c.checks.length&&c.checks.every(i=>integer(i,0,(u.writing?.criteria.length||0)-1)))
    for(const side of ['first','apply']){
      const a=c[side],i=side==='first'?0:1
      check(dictionary(a)&&typeof a.help==='boolean'&&text(a.notes,2000)&&integer(a.confidence,0,2))
-     check(a.pick===null||integer(a.pick,0,u.questions[i].options.length-1))
+     check(a.pick===null||integer(a.pick,0,questionsFor(u,c)[i].options.length-1))
      check(a.submitted===(phases.indexOf(c.phase)>(i?3:0)))
    }
  }
@@ -102,7 +108,7 @@ export function reverseUI({bank,getState,esc,link,back,button,title,icon,subject
    <details><summary>Onde a questão pode confundir</summary><p>${esc(u.trap)}</p><p><strong>Pista para lembrar</strong> · ${esc(u.tip)}</p>${sources(u)}</details>
    <div class="actions">${link(route(id),'Testar este conceito')+button('settings','Ajustar leitura','inline')}</div></details>`
  }
- const filters={q:'',group:'all',count:'3'}
+ const filters={q:'',group:'all',level:'',count:'3'}
  function library(id){
    const r=data(),waiting=r.cycles[r.last],requested=own(byId,id)?byId[id]:null
    if(requested){filters.q=subjects[requested.discipline].title;filters.group='all'}
@@ -116,12 +122,12 @@ export function reverseUI({bank,getState,esc,link,back,button,title,icon,subject
    <section class="card rvFind"><h2>Encontre uma habilidade</h2>
    <div class="rvFilters"><label>Pesquisar matéria ou conceito<input type="search" id="rvQuery" value="${esc(filters.q)}" placeholder="Ex. porcentagem"></label>
    <label>Mostrar<select id="rvFilter">${Object.entries({all:'Todas as matérias',due:'Revisões marcadas',errors:'Dificuldades',scope:'No meu edital',saved:'Favoritos',fresh:'Ainda não vistos'}).map(([v,t])=>`<option value="${v}" ${filters.group===v?'selected':''}>${t}</option>`).join('')}</select></label></div>
-   <div class="actions"><label>Temas na fila<select id="rvCount">${['3','5','10'].map(n=>`<option ${filters.count===n?'selected':''}>${n}</option>`).join('')}</select></label>${choice('queue','Montar minha fila','btn')}${choice('clear','Limpar filtros','inline')}</div>
+   <div class="actions"><label>Nível do par<select id="rvLevel">${['','1','2','3','4','5','6','7','legacy'].map(v=>'<option value="'+v+'" '+(v===filters.level?'selected':'')+'>'+(v==='legacy'?'Sem nível registrado':v?'L'+v:'Todos')+'</option>').join('')}</select></label><label>Temas na fila<select id="rvCount">${['1','3','5','10'].map(n=>`<option ${filters.count===n?'selected':''}>${n}</option>`).join('')}</select></label>${choice('queue','Montar minha fila','btn')}${choice('clear','Limpar filtros','inline')}</div>
    <p class="sub">Cada tema traz duas questões. Primeiro vêm as revisões vencidas, depois as dificuldades e os temas novos.</p>
    <p id="rvStatus" role="status"></p><div id="rvList"></div></section>${history()}`
  }
  function difficulty(c,u){
-   return !!c&&['first','apply'].some((k,i)=>c[k].submitted&&(c[k].help||c[k].confidence===2||c[k].pick!==u.questions[i].answer))
+   return !!c&&['first','apply'].some((k,i)=>c[k].submitted&&(c[k].help||c[k].confidence===2||c[k].pick!==questionsFor(u,c)[i].answer))
  }
  function filtered(){
    const r=data(),set=scope(),missed=new Set(errors()),now=Date.now()
@@ -132,6 +138,7 @@ export function reverseUI({bank,getState,esc,link,back,button,title,icon,subject
    const tokens=fold(filters.q).trim().split(/\s+/)
    return units.filter(u=>{
      const c=r.cycles[u.id],hay=fold([u.id,name(u),u.title,u.concept,u.topic,byId[u.id].title].join(' '))
+     if(filters.level&&!questionsFor(u,c||{}).some(q=>String(q.level||'legacy')===filters.level))return false
      return tokens.every(t=>hay.includes(t))&&({all:true,errors:missed.has(u.id)||difficulty(c,u),due:!!c?.due,
        saved:r.saved.includes(u.id),scope:!!set?.has(u.topic),fresh:!c})[filters.group]
    }).sort((a,b)=>priority(a)-priority(b)||a.id.localeCompare(b.id))
@@ -147,15 +154,18 @@ export function reverseUI({bank,getState,esc,link,back,button,title,icon,subject
  function history(){
    const r=getState().reverse
    const cycles=Object.values(r?.cycles||{}).filter(c=>c.first.submitted).sort((a,b)=>b.updated-a.updated)
-   if(!cycles.length)return ''
+   if(!cycles.length&&!r?.archive?.length&&!r?.log?.length)return ''
    const row=(u,first,second,at,issue)=>`<li>${link(route(u.id),esc(u.title),'inline')} · ${dt(at)}<br>${esc(first)} → ${esc(second)}${issue?' · '+esc(issues[issue]):''}</li>`
    return `<section class="card prose rvRecap"><h2>Meu estudo reverso</h2><p>Este registro de prática fica separado das aprovações.</p>
    <ul>${cycles.slice(0,5).map(c=>row(bank[c.id],reverseEvidence(c,bank[c.id],'first'),reverseEvidence(c,bank[c.id],'apply'),c.updated,c.issue)).join('')}</ul>
+   ${r.archive?.length?'<details><summary>Rodadas guardadas · '+r.archive.length+'</summary>'+r.archive.slice().reverse().map(c=>`<details><summary>${esc(bank[c.id].title)} · ${dt(c.completed||c.updated)} · Par ${1+(c.variant||0)}</summary>
+   ${['first','apply'].map((side,i)=>`<p>${esc(questionsFor(bank[c.id],c)[i].prompt)}</p><p>Resposta · ${esc(questionsFor(bank[c.id],c)[i].options[c[side].pick]??'Em branco')} · ${reverseEvidence(c,bank[c.id],side)}</p><p>${esc(c[side].notes)}</p>`).join('')}
+   ${[c.recall,...(c.drafts||[]),c.draft].filter(Boolean).map(t=>'<p class="preserve">'+esc(t)+'</p>').join('')}</details>`).join('')+'</details>':''}
    ${r.log.length?'<details><summary>Ciclos anteriores · últimos '+r.log.length+'</summary><ul>'+r.log.slice().reverse().map(x=>row(bank[x.id],x.first,x.apply,x.at,x.issue)).join('')+'</ul></details>':''}
    ${link('reverso','Consultar todas as habilidades','inline')}</section>`
  }
  function ask(c,u,side){
-   const q=u.questions[side==='first'?0:1],a=c[side]
+   const q=questionsFor(u,c)[side==='first'?0:1],a=c[side]
    return `<h2>${side==='first'?'Tente com o que já sabe':'Aplique a ideia em outro caso'}</h2>
    <fieldset><legend>${esc(q.prompt)}</legend>
    ${q.options.map((o,i)=>`<label class="option"><input name="rvOption" type="radio" value="${i}" ${a.pick===i?'checked':''}><span>${String.fromCharCode(65+i)}</span>${esc(o)}</label>`).join('')}</fieldset>
@@ -168,7 +178,7 @@ export function reverseUI({bank,getState,esc,link,back,button,title,icon,subject
    <p class="sub">“Não sei ainda” também abre a explicação. Você pode parar e voltar à mesma questão.</p>`
  }
  function correction(c,u,side){
-   const q=u.questions[side==='first'?0:1],a=c[side]
+   const q=questionsFor(u,c)[side==='first'?0:1],a=c[side]
    return `<h2>${reverseEvidence(c,u,side)}</h2><p>${esc(q.prompt)}</p>
     ${a.pick!==null?'<p><b>Sua escolha</b> · '+esc(q.options[a.pick])+'</p>':''}
     ${a.pick!==null&&a.pick!==q.answer?'<p>'+esc(q.why[a.pick])+'</p>':''}
@@ -211,7 +221,9 @@ export function reverseUI({bank,getState,esc,link,back,button,title,icon,subject
     ${c.recall?'<p><b>Minha explicação</b> · '+esc(c.recall)+'</p>':''}
     ${next?link(route(next),'Próximo tema · '+esc(bank[next].title)):link('reverso','Escolher outra habilidade')}
     <div class="actions">${u.writing?link('texto/'+u.id,'Oficina de escrita','inline'):button('exam:'+u.id,'Fazer a prova de domínio','inline')}${link('aula/'+u.id,'Rever a aula','inline')}</div>
-    <details><summary>Repetir o par de questões</summary><p>Este tema tem dois casos. Você já viu os dois. Repetir usa as mesmas perguntas e guarda o resumo anterior. Rascunhos e texto desta rodada serão substituídos.</p>${choice('restart','Confirmar repetição')}</details>`
+    ${(c.variant||0)<(u.variants?.length||0)?choice('alternative','Resolver outro par inédito','btn'):'<p>Você chegou ao último par deste tema. Escolha outra habilidade para ver perguntas novas.</p>'}
+    ${c.drafts?.length?'<details><summary>Versões do meu texto</summary>'+c.drafts.map(t=>'<p class="preserve">'+esc(t)+'</p>').join('')+'</details>':''}
+    <details><summary>Repetir o par de questões</summary><p>As questões serão as mesmas. Suas respostas e seus rascunhos ficam guardados no histórico local.</p>${choice('restart','Confirmar repetição')}</details>`
  }
  function page(id){
    if(!access(id))return library(id)
@@ -228,20 +240,21 @@ export function reverseUI({bank,getState,esc,link,back,button,title,icon,subject
    const n=['first','reason'].includes(c.phase)?1:c.phase==='learn'?2:3
    return back('reverso','Estudo reverso')+title(u.title,name(u)+' · '+u.topic,
      button('settings',icon('Type',18)+'Ajustar esta tela','btn ghost'))+
-   `<div class="rvLayout"><section class="card prose rvSession"><div class="spread"><small>Prática sem nota · ${label(c)}</small>${choice('read',icon('Volume2',18)+'Ouvir','inline')}</div>
+   `<div class="rvLayout"><section class="card prose rvSession"><div class="spread"><small>Prática sem nota · ${label(c)}${c.repeat?" · Repetição":c.variant?" · Par "+(1+c.variant):""}</small>${choice('read',icon('Volume2',18)+'Ouvir','inline')}</div>
      <ol class="rvTrack" aria-label="Etapas do estudo">${['Tentar','Entender','Aplicar'].map((s,i)=>`<li ${i+1===n?'aria-current="step"':''}>${i+1}. ${s}</li>`).join('')}</ol>
      <div id="rvContent">${stage(c,u)}</div>
      <div class="actions rvFooter">${link('reverso','Pausar e sair','inline')}${choice('favorite',r.saved.includes(id)?'Remover dos favoritos':'Guardar nos favoritos','inline')}</div>
    </section>
    <aside class="card rvAside"><h2>Próxima revisão</h2>
     <p>${c.due?'Você marcou uma revisão para '+dt(c.due)+'.':'Escolha quando retomar. Sem prazo obrigatório.'}</p>
-    <div class="actions">${choice('tomorrow','Amanhã','btn ghost')}${choice('week','Em 7 dias','btn ghost')}${c.due?choice('remove','Desmarcar','inline'):''}</div>
+    <div class="actions">${choice('tomorrow','Amanhã','btn ghost')}${choice('in3','Em 3 dias','btn ghost')}${choice('week','Em 7 dias','btn ghost')}${[14,30,60].map(n=>choice('in'+n,'Em '+n+' dias','btn ghost')).join('')}${c.due?choice('remove','Desmarcar','inline'):''}</div>
     <p>Suas respostas ficam neste dispositivo. Esta prática não concede domínio.</p>
     ${link('aula/'+id,'Abrir a aula','inline')}<br>${link('erros','Caderno de erros','inline')}</aside></div>`
  }
  function bind(id){
    if($('#rvQuery')){
      $('#rvQuery').oninput=e=>{filters.q=e.target.value;refresh()}
+     $('#rvLevel').onchange=e=>{filters.level=e.target.value;refresh()}
      $('#rvFilter').onchange=e=>{filters.group=e.target.value;refresh()}
      $('#rvCount').onchange=e=>{filters.count=e.target.value}
      refresh()
@@ -263,7 +276,7 @@ export function reverseUI({bank,getState,esc,link,back,button,title,icon,subject
    for(const el of document.querySelectorAll('[data-r09]'))el.onclick=()=>{
      const k=el.dataset.r09
      try{
-       if(k==='clear'){filters.q='';filters.group='all';go('reverso');return}
+       if(k==='clear'){filters.q='';filters.group='all';filters.level='';go('reverso');return}
        if(k==='queue'){
          const all=filtered().filter(x=>available(x)&&r.cycles[x.id]?.phase!=='done')
          if(!all.length){notify('Sem pares novos ou em curso neste recorte. Escolha outro filtro ou reveja uma rodada.');return}
@@ -276,14 +289,17 @@ export function reverseUI({bank,getState,esc,link,back,button,title,icon,subject
        if(k==='favorite')r.saved=r.saved.includes(id)?r.saved.filter(x=>x!==id):[...r.saved,id]
        else if(k==='hint')c[c.phase].help=true
        else if(k.startsWith('view-'))c.view=k.slice(5)
-       else if(['tomorrow','week','remove'].includes(k)){
-         const d=new Date();d.setDate(d.getDate()+(k==='week'?7:1));d.setHours(0,0,0,0)
+       else if(['tomorrow','week','remove','in3','in14','in30','in60'].includes(k)){
+         const d=new Date();d.setDate(d.getDate()+(k==='week'?7:k.startsWith('in')?Number(k.slice(2)):1));d.setHours(0,0,0,0)
          c.due=k==='remove'?0:+d
          notify(c.due?'Revisão marcada para '+dt(c.due)+'.':'Revisão desmarcada.')
-       }else if(k==='restart'){
-         r.log.push({id,first:reverseEvidence(c,u,'first'),apply:reverseEvidence(c,u,'apply'),issue:c.issue,at:c.updated})
-         r.log=r.log.slice(-300);r.cycles[id]=newCycle(u);keep=false
-       }else if(k==='rewrite'){c.phase='write';keep=false}
+        }else if(k==='restart'||k==='alternative'){
+         const variant=(c.variant||0)+(k==='alternative'?1:0)
+         if(c.phase!=='done'||variant>(u.variants?.length||0))throw Error('O par ainda não está disponível.')
+         ;(r.archive??=[]).push(c)
+         r.cycles[id]={...newCycle(u),variant,repeat:k==='restart'}
+         keep=false
+       }else if(k==='rewrite'){(c.drafts??=[]).push(c.draft);c.phase='write';keep=false}
        else {reverseStep(c,u,k);keep=false}
        save();render(keep)
        if(keep){

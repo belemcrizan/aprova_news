@@ -1,5 +1,11 @@
 # Operação do Aprova
 
+## Conferência da 0.9.1
+
+Execute `npm run coverage` e `node scripts/audit091.mjs --check`, além das verificações históricas. Para alterar o acervo consulte [Autoria](AUTORIA_091.md). A edição com 940 itens de simulado combina o catálogo gerado e os 30 itens adicionais. `reports/coverage091.json` registra os totais ativos. As auditorias anteriores preservam os recortes de cada edição.
+
+Com a variável `AXE_PATH` e Chromium configurados conforme o README, execute `feedback091.py`, `skills091.py`, `tribunais091.py` e `stats091.py` na pasta `tests`, primeiro com `offline` e depois com `servidor` na porta 4173. Para a comparação use `python tests/comparativo091.py caminho/0.9.0.html docs/visual091`. Registre tamanhos, hashes, erros e limitações. A abertura de uma PR não executa a publicação. Separe a revisão de conteúdo e o ensaio de recuo da eventual decisão de produção.
+
 ## Produzir e validar a versão
 
 Use Node.js 20 ou superior. A geração do aplicativo não requer instalação de dependências JavaScript. Rode os comandos na raiz.

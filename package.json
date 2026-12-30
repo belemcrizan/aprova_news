@@ -1,6 +1,6 @@
 {
   "name":"aprova-news",
-  "version":"0.9.0",
+  "version":"0.9.1",
   "type":"module",
   "private":true,
   "description":"Aprova Concursos — catálogo, aulas, prática, provas e evolução local",
@@ -8,7 +8,7 @@
     "catalog":"node scripts/catalog.mjs",
     "build":"node scripts/catalog.mjs && node scripts/build.mjs",
     "test":"node scripts/catalog.mjs && node --test tests/*.test.js",
-    "coverage":"node scripts/catalog.mjs && node scripts/coverage.mjs && node scripts/inventory.mjs && node scripts/essayInventory.mjs && node scripts/audit07.mjs && node scripts/audit08.mjs && node scripts/audit09.mjs",
+    "coverage":"node scripts/catalog.mjs && node scripts/coverage.mjs && node scripts/inventory.mjs && node scripts/essayInventory.mjs && node scripts/audit07.mjs && node scripts/audit08.mjs && node scripts/audit09.mjs && node scripts/audit091.mjs",
     "rehearsal":"node scripts/catalog.mjs && node scripts/rehearsal.mjs",
     "start":"node scripts/catalog.mjs && node scripts/serve.mjs"
   },

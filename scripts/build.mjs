@@ -7,7 +7,8 @@ const app=read('src/app.js').replace(/^import \{([\w, ]+)\} from '\.\/(\w+)\.js'
  const body=read('src/'+name+'.js').replace(/^export /gm,'')
  return 'const {'+bindings+'}=(()=>{\n'+body+'\nreturn {'+bindings+'}\n})();\n'
 })
-const code="(()=>{\n'use strict';\n"+app+"\n})();"
+const offline=app.replaceAll('assets/equipe091.webp','data:image/webp;base64,'+readFileSync('assets/equipe091.webp').toString('base64'))
+const code="(()=>{\n'use strict';\n"+offline+"\n})();"
 new Script(code)
 if(code.toLowerCase().includes('</script'))throw Error('Recurso incompatível com o pacote offline')
 const html=read('index.html')

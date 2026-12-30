@@ -1,5 +1,11 @@
 # Acessibilidade e aprendizagem
 
+## Verificações para a 0.9.1
+
+Teste a 320 px, a 200% e com teclado. Confira o banner sem ilustração em tela tranquila, a aula de Federação, as duas alternativas de julgamento e a leitura dos percentuais em voz. Na prova, mova a escolha antes de confirmar. Depois, confira o anúncio e a impossibilidade de mudar a resposta. Ative a opção de só receber o resultado na entrega. O simulado deve manter as escolhas editáveis e o gabarito oculto.
+
+Em Minha evolução, abra o filtro adicional e navegue pela tabela sem depender do gráfico. No nivelamento, experimente uma matéria sem itens e volte ao modo geral. Veja [capturas](DESIGN_091.md). As verificações de DOM não substituem sessões consentidas com candidatos, leitores de tela reais e dispositivos de baixo custo.
+
 ## Percursos de 0.5.0
 
 1. Use Tab para chegar a Modo de estudo e escolha Estudo livre pelo teclado. Confira se a seleção mantém o foco e se a confirmação é comunicada. Abra um módulo avançado e volte ao modo guiado sem perder a posição da prova.

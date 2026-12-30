@@ -2,7 +2,7 @@ import {createServer} from 'node:http'
 import {resolve,extname,sep} from 'node:path'
 import {readFile} from 'node:fs/promises'
 const port=Number(process.env.PORT??4173)
-const types={'.js':'text/javascript','.css':'text/css','.html':'text/html','.ttf':'font/ttf','.md':'text/plain'}
+const types={'.webp':'image/webp','.js':'text/javascript','.css':'text/css','.html':'text/html','.ttf':'font/ttf','.md':'text/plain'}
 createServer(async(req,res)=>{
   try{
     let name=decodeURIComponent(new URL(req.url,'http://localhost').pathname).slice(1)||'index.html'

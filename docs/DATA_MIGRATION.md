@@ -1,5 +1,13 @@
 # Migração e cópias de progresso
 
+## Preservar o histórico na 0.9.1
+
+Exporte uma cópia antes de mudar o endereço ou o arquivo. O armazenamento depende da origem e do navegador. Importe a cópia no destino, confira uma tentativa encerrada e uma em andamento. Conserve o original até a validação. Uma versão antiga pode recusar a cópia mais nova.
+
+A edição da tentativa governa o comportamento. A aplicação aceita a regra anterior e grava confirmações e preferência de ocultação nas novas provas. Veja [feedback e restauração](FEEDBACK_091.md). O histórico de simulados preserva ID, versão e ordem. Novos itens só entram em novas seleções. O arquivo de pares concluídos mantém as respostas e as anotações anteriores. Uma troca de par não cria aprovação. O recorte estatístico é derivado em memória.
+
+Para reproduzir, use `python tests/compatibilidade.py caminho/versao-antiga.html offline` e repita com `servidor`. As amostras partem de 0.3 a 0.9.1. Verifique também o erro de falta de espaço em `tests/feedback091.py`. Não mande um backup real para uma issue.
+
 ## Contrato da edição 0.7
 
 1. Antes de mudar de versão, use **Preferências → Dados locais** para exportar seu JSON e guarde o HTML anterior. Rascunhos, planos, notas, marcações e textos podem conter dados pessoais. Preserve o arquivo em local privado.
