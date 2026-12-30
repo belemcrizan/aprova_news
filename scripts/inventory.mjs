@@ -3,16 +3,16 @@ import assert from 'node:assert/strict'
 import {readFileSync,writeFileSync} from 'node:fs'
 import {catalog} from '../src/catalog.js'
 import {writingLessons} from '../src/writing.js'
-import {modules,formsOf} from './registry.mjs'
+import {modules,currentForms as formsOf} from './registry.mjs'
 import {lessonPart} from '../src/sectionNames.js'
-import {depthData,depthItems,documentaryBank,additionalBank} from '../src/depthData.js'
+import {depthData,depthItems,documentaryBank,additionalBank,reinforcementBank} from '../src/depthData.js'
 import {evidenceData} from '../src/evidenceData.js'
 import {displayMath} from '../src/human.js'
 import {formModules} from '../src/forms.js'
 
-const path='docs/INVENTARIO_06.csv'
+const path='docs/INVENTARIO_07.csv'
 const list=[['disciplina','modulo','titulo','partes','partes_reescritas','exemplos_principais','aprofundamentos','exemplos_adicionais','simulados','banco','formas','tarefas_disponiveis','casos_compartilhados_por_forma','textos_verificados','textos_com_numeros','candidatos_formatacao','sinais_a_conferir','revisao_semantica_externa']]
-const mocks=[...depthItems,...documentaryBank,...additionalBank]
+const mocks=[...depthItems,...documentaryBank,...additionalBank,...reinforcementBank]
 function texts(value){
  if(typeof value==='string')return value?[value]:[]
  if(Array.isArray(value))return value.flatMap(texts)
@@ -29,8 +29,9 @@ for(const m of catalog.modules){
  const items=mocks.filter(q=>q.module===id)
  const forms=modules[id]?formsOf(id):[]
  const rows=forms.flatMap(f=>f.rows)
- const shared=evidenceData[id]
- const bank=shared?shared.source:formModules.includes(id)?'forms.js':!forms.length?'oficina':id==='D08.M01'?'placeForms.js':id.startsWith('D08.')?'calculationForms.js':'languageForms.js'
+ const author=({"D08.M06":"measures.js","D14.M03":"centerCases.js"})[id]
+ const shared=!author&&evidenceData[id]
+ const bank=author?author:shared?shared.source:formModules.includes(id)?'forms.js':!forms.length?'oficina':id==='D08.M01'?'placeForms.js':id.startsWith('D08.')?'calculationForms.js':'languageForms.js'
  const fields=texts([
   sections.map(s=>[s.title,s.body,s.example,s.solution,s.misconception]),
   depth.map(d=>[d.goal,d.lesson,d.examples]),
@@ -54,7 +55,7 @@ for(const m of catalog.modules){
 assert.equal(tasks,359*84)
 assert.equal(examples+parts,2999)
 assert.equal(list.length,365)
-assert.equal(amount,890)
+assert.equal(amount,910)
 const quote=v=>'"'+String(v).replaceAll('"','""')+'"'
 const output=list.map(row=>row.map(quote).join(',')).join('\n')+'\n'
 if(process.argv.includes('--check'))assert.ok(readFileSync(path,'utf8')===output,'Inventário desatualizado. Execute npm run coverage.')

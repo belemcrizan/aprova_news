@@ -1,6 +1,6 @@
 import {strict as assert} from 'node:assert'
 import {readFileSync, readdirSync, writeFileSync} from 'node:fs'
-import {documentaryItems} from '../src/corpus.js'
+import {corpus,documentaryItems} from '../src/corpus.js'
 import {additionalCorpus} from '../src/additional.js'
 import {extraLinks} from '../src/extraLinks.js'
 import {blueprints} from '../src/blueprints.js'
@@ -52,12 +52,18 @@ export function deepen(catalog,base){
    assert.equal(subset.length,20,exam.id+' precisa de 20 casos')
    assert.equal(new Set(subset.map(q=>q.family)).size,20,exam.id+' repete uma família')
  }
- for(const q of [...documentary,...extra]){
+ const reinforcement=documentaryItems(readFileSync('content/trilhas/reforco.banco','utf8'),[...corpus,...exams],'reforco.banco')
+ for(const exam of [...corpus,...exams]){
+   const more=reinforcement.filter(q=>q.corpusId===exam.id)
+   assert.deepEqual(more.map(q=>q.id.split('.').at(-1)),['21','22'])
+   assert.equal(new Set(more.map(q=>q.family)).size,2)
+ }
+ for(const q of [...documentary,...extra,...reinforcement]){
    assert(topics.has(q.topicId)&&!bank.has(q.id)&&!prompts.has(norm(q.prompt))&&!examples.has(norm(q.prompt)),q.id+' vínculo inválido ou repetido')
    prompts.add(norm(q.prompt))
  }
  const items=[...bank.values()].sort((a,b)=>a.id.localeCompare(b.id))
  assert.equal(new Set(items.map(q=>q.level)).size,7)
- writeFileSync('src/depthData.js','// Gerado a partir de content/trilhas/.\nexport const depthData = '+JSON.stringify(Object.fromEntries(ids.map(id=>[id,topics.get(id)])))+'\nexport const depthItems = '+JSON.stringify(items)+'\nexport const documentaryBank = '+JSON.stringify(documentary)+'\nexport const additionalBank = '+JSON.stringify(extra)+'\n')
- console.log(topics.size,'aprofundamentos,',2*topics.size,'exemplos e',items.length+documentary.length+extra.length,'questões autorais de simulado')
+ writeFileSync('src/depthData.js','// Gerado a partir de content/trilhas/.\nexport const depthData = '+JSON.stringify(Object.fromEntries(ids.map(id=>[id,topics.get(id)])))+'\nexport const depthItems = '+JSON.stringify(items)+'\nexport const documentaryBank = '+JSON.stringify(documentary)+'\nexport const additionalBank = '+JSON.stringify(extra)+'\nexport const reinforcementBank = '+JSON.stringify(reinforcement)+'\n')
+ console.log(topics.size,'aprofundamentos,',2*topics.size,'exemplos e',items.length+documentary.length+extra.length+reinforcement.length,'questões autorais de simulado')
 }

@@ -2,9 +2,9 @@
 import assert from 'node:assert/strict'
 import {existsSync, readFileSync, writeFileSync} from 'node:fs'
 import {blueprints} from '../src/blueprints.js'
-import {depthData,depthItems,documentaryBank,additionalBank} from '../src/depthData.js'
+import {depthData,depthItems,documentaryBank,additionalBank,reinforcementBank} from '../src/depthData.js'
 import {memoryDeck} from '../src/memory.js'
-import {formsOf,objectiveIds as formModules} from './registry.mjs'
+import {currentForms as formsOf,objectiveIds as formModules} from './registry.mjs'
 import {auditForms} from '../src/forms.js'
 import {corpus} from '../src/corpus.js'
 import {additionalCorpus} from '../src/additional.js'
@@ -143,7 +143,7 @@ if(old){
 const fileNames=Object.fromEntries(Object.entries(courseData).map(([id,row])=>[id,row.source]))
 const lessonLink=m=>m.name==='expanded'?`[${fileNames[m.id]}](../content/${fileNames[m.id]})`:`[${m.name}.js](../src/${m.name}.js)`
 const csvField=x=>'"'+String(x).replaceAll('"','""')+'"'
-const mockBank=[...depthItems,...documentaryBank,...additionalBank]
+const mockBank=[...depthItems,...documentaryBank,...additionalBank,...reinforcementBank]
 const deck=[...memoryDeck(depthData).values()]
 const recortes=[...corpus,...additionalCorpus]
 const reserve=levels.map((_,i)=>Math.max(...Object.values(plans).map(a=>a[i]||0)))
@@ -158,7 +158,7 @@ const byLevel=levels.map((name,i)=>[i+1,name,mockBank.filter(q=>q.level===i+1).l
 assert.deepEqual(Object.keys(depthData),topics.map(t=>t.id))
 assert.ok(topics.every(t=>byTopic(t.id).length&&depthData[t.id].examples.length===2))
 const csv=[
- ['modulo','assunto','registros_curriculares','arquivo','partes','exemplos','atividade','casos_exclusivos','origem_caso','estado','revisao_independente','mapa_integral','objetivos_foco','exemplos_adicionais','itens_simulado','arquivos_aprofundamento','cartoes','reserva_exclusiva_06','formas_independentes_06','modos_de_estudo'],
+ ['modulo','assunto','registros_curriculares','arquivo','partes','exemplos','atividade','casos_exclusivos','origem_caso','estado','revisao_independente','mapa_integral','objetivos_foco','exemplos_adicionais','itens_simulado','arquivos_aprofundamento','cartoes','reserva_exclusiva_07','formas_independentes_07','modos_de_estudo'],
  ...records.map(m=>[m.id,m.title,m.topics.map(t=>t.id).join(' '),fileNames[m.id]||m.name+'.js',
    m.sections,m.examples,m.kind,Number(!!courseData[m.id]?.transfer),courseData[m.id]?.caseSource||'',
    m.hasLesson?'pilot_available':'catalogued','blocked_review','pendente',
@@ -194,7 +194,7 @@ const exclusive=Object.values(courseData).filter(row=>row.transfer).length
 write('# Cobertura editorial do Aprova Concursos','',
   `A versão local reúne **${nl} módulos com aula** entre ${n} módulos do catálogo. Há ${ne} exemplos resolvidos nas aulas, ${no} módulos com atividade objetiva e ${nw} com proposta discursiva. Restam **${nc} módulos somente com ementa**.`,'',
   `Há **${Object.keys(depthData).length} aprofundamentos** com **${depthExamples} exemplos adicionais**. O total com as seções principais é **${ne+depthExamples} exemplos**. Os ${mockBank.length} itens do simulado têm enunciados próprios. Mudar a ordem ou o formato em uma das [${blueprints.length} bancas](BANCAS.md) não aumenta a contagem. Consulte [o mapa por subtópico](SUBTOPICOS.csv) e [os critérios de revisão](REVISAO.md).`,'',
-  `Os ${deck.length} cartões incluem ${Object.keys(depthData).length} exemplos reaproveitados. O banco de simulado mantém ${depthItems.length} itens e acrescenta ${documentaryBank.length+additionalBank.length} questões documentais. Os ${formTotal} itens de reserva para [passagem](PROVAS_06.md) dos ${formModules.length} módulos objetivos ficam fora do simulado. Cada módulo tem duas formas montadas conforme a escolaridade. Há tarefas compostas que compartilham situações dentro de uma forma. Esse volume conta perguntas montáveis, não situações independentes ou equivalência de dificuldade.`,'',
+  `Os ${deck.length} cartões incluem ${Object.keys(depthData).length} exemplos reaproveitados. O banco de simulado mantém ${depthItems.length} itens e acrescenta ${documentaryBank.length+additionalBank.length+reinforcementBank.length} questões documentais. Os ${formTotal} itens de reserva para [passagem](PROVAS_06.md) dos ${formModules.length} módulos objetivos ficam fora do simulado. Cada módulo tem duas formas montadas conforme a escolaridade. Em 346 módulos, tarefas compostas compartilham situações dentro de cada forma. Esse volume conta perguntas montáveis, não situações independentes ou equivalência de dificuldade.`,'',
   `Há ${recortes.length} recortes de concursos com ${sum(recortes,d=>d.documents.length)} referências e ${sum(recortes,d=>d.requirements.length)} exigências catalogadas. Todos têm banco documental de treino. Os recortes representam partes dos programas e aguardam revisão externa.`,'',
   '## Distribuição editorial do simulado','',
   join(['Nível','Demanda planejada','Itens']), '| --- | --- | ---: |',

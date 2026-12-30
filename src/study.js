@@ -96,8 +96,9 @@ export function studyUI({calibration:cal,corpus,planner,studyOrigin,originMode,g
    const topics=kind==='focus'?planner.scope()||[]:kind==='mistakes'?Object.keys(depthData).filter(t=>wrong.has(t.slice(0,7))||misses.has(t)):
      kind==='cumulative'?Object.keys(depthData).filter(t=>getState().studied[t.slice(0,7)]):null
    const suggestion=cal.recommend(rounds(),board,school)
-   const target=Number(data.get('target'))||suggestion.target
-   return {board,school,area,target,topics,auto:!Number(data.get('target')),subject:data.get('subject')||'',exact:data.has('exact'),document:doc?.id||'',kind,focus:form.dataset.focus,repeat:data.has('repeat'),size:Number(data.get('size')),suggestion}
+   const diagnostic=kind==='diagnostic'
+   const target=diagnostic?2:Number(data.get('target'))||suggestion.target
+   return {board,school,area,target,topics,auto:!Number(data.get('target')),subject:data.get('subject')||'',exact:!diagnostic&&data.has('exact'),document:doc?.id||'',kind,focus:form.dataset.focus,repeat:data.has('repeat'),size:diagnostic?5:Number(data.get('size')),minutes:Number(data.get('minutes')),suggestion}
  }
  let seed
  function preview(form){
@@ -105,6 +106,7 @@ export function studyUI({calibration:cal,corpus,planner,studyOrigin,originMode,g
    const b=cal.profiles.get(board)
    const doc=corpus.find(d=>d.id===paramsNow.document)
    form.querySelector('[data-source-picker]').hidden=!doc
+   for(const name of ['target','size','exact'])form.elements[name].closest('label').hidden=paramsNow.kind==='diagnostic'||(name==='size'&&!!paramsNow.focus)
    form.elements.organizer.disabled=!!doc
    if(doc)form.elements.organizer.value=doc.board
    const ids=cal.select(rounds(),paramsNow,openable,seed)
@@ -112,7 +114,7 @@ export function studyUI({calibration:cal,corpus,planner,studyOrigin,originMode,g
    const potential=doc?cal.inventory(rounds(),paramsNow,()=>true).eligible:stock.eligible
    const blocked=potential-stock.eligible
    const guidance=blocked>0?`<p>Na trilha guiada, ${blocked} ${blocked===1?'questão ainda depende':'questões ainda dependem'} da sequência de aulas. Para treinar todos os assuntos, escolha Estudo livre ou Foco no edital em ${link('materias','Matérias','inline')} e volte ao ${link('simulados/'+doc.id,'recorte deste concurso','inline')}.</p>`:''
-   const limitation=doc?`<p><strong>Recorte autoral · ${esc(doc.title)}</strong></p><p>O caderno de referência tem ${doc.blueprint.total} itens. Este recorte não representa a prova completa. ${esc(doc.note)}</p><p>${docLink(doc)}</p>`:
+   const limitation=paramsNow.kind==='diagnostic'?'<p>Cinco questões de L1 a L3 para localizar o que revisar. Essa sondagem fica fora do ajuste individual e não libera módulos.</p>':doc?`<p><strong>Recorte autoral · ${esc(doc.title)}</strong></p><p>O caderno de referência tem ${doc.blueprint.total} itens. Este recorte não representa a prova completa. ${esc(doc.note)}</p><p>${docLink(doc)}</p>`:
     paramsNow.kind==='focus'?'<p>Somente os assuntos do plano '+esc(planner.active()?.name)+'. A apresentação e a pontuação seguem o perfil de treino selecionado.</p>':''
    const canStart=ids.length===size
    $('#beginMock').disabled=!canStart
@@ -148,6 +150,7 @@ export function studyUI({calibration:cal,corpus,planner,studyOrigin,originMode,g
     <option value="all">Todos os assuntos disponíveis</option>
     ${plan?`<option value="focus" ${usePlan?'selected':''}>Meu foco · ${esc(plan.name)}</option>`:''}
     <option value="document" ${assigned?'selected':''}>Recorte de prova real · questões autorais</option>
+    <option value="diagnostic">Diagnóstico inicial · 5 questões de L1 a L3</option>
     <option value="mistakes">Lacunas · módulos com erros e assuntos a rever</option>
     <option value="cumulative">Cumulativo · aulas já consultadas</option></select></label>
     <label data-source-picker hidden>Concurso de referência<select name="document">${docs.map(d=>`<option value="${d.id}" ${d.id===(assigned?.id||plan?.sourceId)?'selected':''}>${esc(d.title)}</option>`).join('')}</select></label>
@@ -158,6 +161,8 @@ export function studyUI({calibration:cal,corpus,planner,studyOrigin,originMode,g
     <label ${focus?'hidden':''}>Questões<select name="size">${focus?'<option value="1">1</option>':optSizes()}</select></label></div>
     <label class="check"><input type="checkbox" name="exact"> Somente o nível de referência</label>
     <label class="check"><input type="checkbox" name="repeat"> Permitir questões já vistas</label>
+    <label>Meta de tempo opcional<select name="minutes"><option value="0">Sem relógio</option>${[5,10,15,30,60,120].map(n=>`<option value="${n}">${n} minutos</option>`).join('')}</select></label>
+    <p>O relógio pausa ao sair ou ocultar a página. A meta serve para praticar o ritmo. Só você envia a prova.</p>
     <div class="worked" role="status" id="boardInfo"></div>
     <button type="submit" class="btn" id="beginMock">Iniciar simulado ${icon('ArrowRight',16)}</button></form>
     <aside class="card studybox" aria-label="Critérios do simulado"><h2>Como funciona</h2>
@@ -185,6 +190,7 @@ export function studyUI({calibration:cal,corpus,planner,studyOrigin,originMode,g
    const i=s.pos,total=s.ids.length,q=cal.question(s.board,s.seed,s.ids[i]),b=cal.profiles.get(s.board)
    return back('simulados','Pausar e sair')+title('Simulado · '+roundName(s),s.school+' · '+rules(b),voices('Ouvir questão'))+
     `<div class="reading"><article class="card prose question">
+    ${s.clock?'<p id="mockClock" role="timer" aria-live="off"></p>':''}
     <strong>Questão ${i+1} de ${total}</strong>
     <progress value="${i+1}" max="${total}" aria-label="Posição no simulado"></progress>
     <div id="depthListen"><fieldset><legend>${prompt(q)}</legend>${q.options.map((o,j)=>`<label class="option"><input type="radio" name="mockAnswer" value="${j}" ${s.answers[i]===j?'checked':''}><span>${String.fromCharCode(65+j)}</span>${esc(o)}</label>`).join('')}</fieldset></div>
@@ -202,6 +208,12 @@ export function studyUI({calibration:cal,corpus,planner,studyOrigin,originMode,g
    if(!s?.finished)return hub()
    const b=cal.profiles.get(s.board),{rows,correct,wrong,blank,net}=cal.score(s)
    const before=new Set(rounds().slice(0,index).flatMap(r=>r.ids))
+   const families=new Set([...before].map(id=>cal.bank.get(id).family))
+   const first=rows.filter(q=>!families.has(q.item.family))
+   const scoreLevels=levels.map((_,i)=>{
+    const items=rows.filter(r=>r.item.level===i+1)
+    return items.length?`<li>L${i+1} · ${items.filter(r=>r.correct).length} de ${items.length} acertos · ${items.filter(r=>r.blank).length} em branco</li>`:''
+   }).join('')
    const breakdown=Array.from(new Set(rows.map(r=>r.item.module.slice(0,3)))).map(id=>{
     const part=rows.filter(r=>r.item.module.startsWith(id))
     return `<li>${esc(subjects[id].title)} · ${part.filter(r=>r.correct).length} de ${part.length}</li>`
@@ -210,8 +222,10 @@ export function studyUI({calibration:cal,corpus,planner,studyOrigin,originMode,g
    `<section class="card prose"><h2>${correct} de ${rows.length} acertos · ${pct(correct,rows.length)}</h2>
    <p>Erros · ${wrong} &nbsp; Em branco · ${blank} &nbsp; Pontuação líquida · ${net} de ${rows.length}</p>
    <p>${rules(b)} ${s.selection?.document?docLink(corpus.find(d=>d.id===s.selection.document)):source(b)}</p>
+   ${s.clock?`<p>${clockLabel(s.clock)}</p>`:''}
+   <p>Primeiro contato com o assunto em simulados · ${first.length?first.filter(q=>q.correct).length+' de '+first.length+' acertos':'nenhum assunto novo'}. Assuntos já praticados · ${rows.length-first.length}.</p>
    <p>Esta nota orienta seus estudos. Para avançar, faça a avaliação do módulo.</p>
-   <details><summary>Acertos por matéria e níveis praticados</summary><ul>${breakdown}</ul><p>${distribution(s.ids)}</p></details></section>
+   <details><summary>Acertos por matéria e níveis praticados</summary><ul>${breakdown}</ul><ul>${scoreLevels}</ul></details></section>
    <section class="block" id="depthListen"><h2>Confira seu raciocínio</h2>
    ${rows.map((q,i)=>{
     const {item,correct,blank,choice,options,answer}=q
@@ -225,7 +239,11 @@ export function studyUI({calibration:cal,corpus,planner,studyOrigin,originMode,g
      ${why?`<p><strong>Onde a escolha se desvia</strong> · ${esc(why)}</p>`:''}
      ${doc?`<p>Questão autoral · ${esc(doc.title)}. ${docLink(doc)}</p>${alignment?`<p>Assunto do concurso · ${esc(alignment.title)}. ${esc(alignment.locator)}</p>`:''}<p>Exigência de raciocínio · ${esc(item.levelReason)}</p>`:''}
      <div class="worked"><b>Como resolver</b><p>${esc(item.reason)}</p></div>
-     <details><summary>Alternativas e anotações</summary><ol type="A">${options.map(o=>'<li>'+esc(o)+'</li>').join('')}</ol>
+     <details><summary>Alternativas e anotações</summary><ol type="A">${options.map(o=>{
+       const i=item.options.indexOf(o)
+       const note=q.proposal?'':i===0?'Resposta correta.':item.distractions?.[i-1]
+       return '<li>'+esc(o)+(note?' — '+esc(note):'')+'</li>'
+     }).join('')}</ol>
      <p>${esc(getState().notes['mock-'+(Number(index)+1)+'-'+i]||'Sem anotações.')}</p></details>
      <small>${item.id} · Revisão ${item.revision}</small><p>Rever o assunto · ${revisit(item.topicId)}</p>
      ${!active()&&openable(item.module)?link('simulados/'+item.topicId,'Praticar o assunto','btn ghost'):''}</details>`
@@ -235,6 +253,7 @@ export function studyUI({calibration:cal,corpus,planner,studyOrigin,originMode,g
    const settings=params(form)
    const s=cal.make(rounds(),settings,openable,seed)
    const {kind,document,subject,exact}=settings
+   if(settings.minutes)s.clock={minutes:settings.minutes,elapsed:0}
    s.selection={kind,document,subject,exact}
    s.marks=s.ids.map(()=>false)
    s.origin=studyOrigin(getState())
@@ -277,10 +296,45 @@ export function studyUI({calibration:cal,corpus,planner,studyOrigin,originMode,g
      <div class="actions">${button('close','Voltar','btn ghost')}${button('mockSend','Enviar e corrigir')}</div>`)
    }
    if(key==='mockSend'){
+    stopClock()
     s.finished=Math.max(s.started,Date.now());save()
     go('balanco/'+(rounds().length-1))
    }
  }
- function bind(){if($('#mockForm'))preview($('#mockForm'))}
+ function clockLabel({elapsed,minutes}){
+   const secs=Math.floor(elapsed/1000)
+   return 'Tempo de estudo · '+Math.floor(secs/60)+' min '+secs%60+' s · meta de '+minutes+' min'+(secs>=minutes*60?' atingida. Continue no seu ritmo.':'')
+ }
+ let stopClock=()=>{}
+ function bind(){
+   stopClock()
+   if($('#mockForm'))preview($('#mockForm'))
+   const element=$('#mockClock'),s=active()
+   if(!element||!s?.clock)return
+   let last=document.hidden?null:performance.now()
+   let saved=s.clock.elapsed
+   function tick(){
+     const now=performance.now()
+     if(last!==null)s.clock.elapsed+=Math.max(0,Math.round(now-last))
+     last=document.hidden?null:now
+     element.textContent=clockLabel(s.clock)
+     if(s.clock.elapsed-saved>=10000){save();saved=s.clock.elapsed}
+   }
+   const pause=()=>{tick();last=null;save()}
+   const visibility=()=>document.hidden?pause():tick()
+   const interval=setInterval(tick,1000)
+   document.addEventListener('visibilitychange',visibility)
+   window.addEventListener('pagehide',pause)
+   window.addEventListener('pageshow',visibility)
+   tick()
+   stopClock=()=>{
+     clearInterval(interval)
+     document.removeEventListener('visibilitychange',visibility)
+     window.removeEventListener('pagehide',pause)
+     window.removeEventListener('pageshow',visibility)
+     if(s===active())pause()
+     stopClock=()=>{}
+   }
+ }
  return {validate,links,topic,hub,running,result,tracking,action,begin,change,bind}
 }

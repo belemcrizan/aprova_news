@@ -1,4 +1,4 @@
-"""Restaurar uma cópia sintética da edição 0.3.0, 0.4.0 ou 0.5.0. Informe o HTML antigo como primeiro argumento."""
+"""Restaurar uma cópia sintética da edição 0.3.0 até 0.7.0. Informe o HTML antigo como primeiro argumento."""
 import os, sys
 from playwright.sync_api import sync_playwright
 from pathlib import Path
@@ -46,7 +46,7 @@ with sync_playwright() as pw:
     old=state()
     click('settings')
     with p.expect_download() as file: click('backup')
-    p.goto(Path('Aprova_Concursos.html').absolute().as_uri())
+    p.goto('http://127.0.0.1:4173/' if 'servidor' in sys.argv else Path('Aprova_Concursos.html').absolute().as_uri())
     click('settings')
     l('#backupFile').set_input_files(file.value.path())
     click('applyBackup')
@@ -72,5 +72,5 @@ with sync_playwright() as pw:
         p.evaluate('location.hash="aula/D60.M01"')
         l('.callout').filter(has_text='EC 142/2026').wait_for()
     assert not errors
-    print('OK backup legado → 0.6.0, aprovação, sigilo antes de entregar e retomada intactos.')
+    print('OK backup legado → 0.7.0, aprovação, sigilo antes de entregar e retomada intactos.')
     b.close()

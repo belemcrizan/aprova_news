@@ -17,3 +17,6 @@ Thumbs.db
 /src/courseData.js
 /src/depthData.js
 /src/evidenceData.js
+
+/reports/itens-completos.csv
+/reports/triagem.csv

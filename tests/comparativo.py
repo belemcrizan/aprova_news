@@ -19,13 +19,15 @@ with sync_playwright() as pw:
         p.locator("#flash.visible").wait_for(state="detached")
         p.evaluate("document.fonts.ready")
         for area, width, route, focus in [
-            ("aula", 1240, "aula/D08.M07", "#part-1 h2"),
-            ("leitura", 390, "aula/D08.M07", "#part-1 h2"),
+            ("inicio", 1240, "inicio", "main"),
+            ("discursiva", 390, "redacao", "h1"),
             ("simulado", 1240, "simulados", "#mockForm"),
             ("prova", 390, "aula/D46.M01", ".question"),
         ]:
             p.set_viewport_size({"width": width, "height": 920})
             p.evaluate("route=>location.hash=route", route)
+            p.wait_for_function("route=>location.hash === '#'+route", arg=route)
+            p.evaluate("()=>new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(done)))")
             if area == "simulado":
                 p.locator("#mockForm [name=kind]").select_option("document")
             if area == "prova":

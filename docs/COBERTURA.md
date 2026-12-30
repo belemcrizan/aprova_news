@@ -2,9 +2,9 @@
 
 A versão local reúne **364 módulos com aula** entre 364 módulos do catálogo. Há 1811 exemplos resolvidos nas aulas, 359 módulos com atividade objetiva e 5 com proposta discursiva. Restam **0 módulos somente com ementa**.
 
-Há **594 aprofundamentos** com **1188 exemplos adicionais**. O total com as seções principais é **2999 exemplos**. Os 890 itens do simulado têm enunciados próprios. Mudar a ordem ou o formato em uma das [32 bancas](BANCAS.md) não aumenta a contagem. Consulte [o mapa por subtópico](SUBTOPICOS.csv) e [os critérios de revisão](REVISAO.md).
+Há **594 aprofundamentos** com **1188 exemplos adicionais**. O total com as seções principais é **2999 exemplos**. Os 910 itens do simulado têm enunciados próprios. Mudar a ordem ou o formato em uma das [32 bancas](BANCAS.md) não aumenta a contagem. Consulte [o mapa por subtópico](SUBTOPICOS.csv) e [os critérios de revisão](REVISAO.md).
 
-Os 618 cartões incluem 594 exemplos reaproveitados. O banco de simulado mantém 690 itens e acrescenta 200 questões documentais. Os 30156 itens de reserva para [passagem](PROVAS_06.md) dos 359 módulos objetivos ficam fora do simulado. Cada módulo tem duas formas montadas conforme a escolaridade. Há tarefas compostas que compartilham situações dentro de uma forma. Esse volume conta perguntas montáveis, não situações independentes ou equivalência de dificuldade.
+Os 618 cartões incluem 594 exemplos reaproveitados. O banco de simulado mantém 690 itens e acrescenta 220 questões documentais. Os 30156 itens de reserva para [passagem](PROVAS_06.md) dos 359 módulos objetivos ficam fora do simulado. Cada módulo tem duas formas montadas conforme a escolaridade. Em 346 módulos, tarefas compostas compartilham situações dentro de cada forma. Esse volume conta perguntas montáveis, não situações independentes ou equivalência de dificuldade.
 
 Há 10 recortes de concursos com 46 referências e 70 exigências catalogadas. Todos têm banco documental de treino. Os recortes representam partes dos programas e aguardam revisão externa.
 
@@ -13,10 +13,10 @@ Há 10 recortes de concursos com 46 referências e 70 exigências catalogadas. T
 | Nível | Demanda planejada | Itens |
 | --- | --- | ---: |
 | L1 | Fundacional | 51 |
-| L2 | Básico | 132 |
-| L3 | Intermediário | 257 |
-| L4 | Avançado | 252 |
-| L5 | Difícil | 105 |
+| L2 | Básico | 134 |
+| L3 | Intermediário | 263 |
+| L4 | Avançado | 262 |
+| L5 | Difícil | 107 |
 | L6 | Especialista | 55 |
 | L7 | Extremo | 38 |
 
