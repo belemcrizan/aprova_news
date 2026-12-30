@@ -42,7 +42,7 @@ test('Grandezas · recomputar os 84 casos, inclusive limites inteiros e pausas',
 })
 test('A edição 0.7 preserva as chaves dos itens mantidos e não duplica enunciados por par',()=>{
  for(const id of objectiveIds){
-   const pair=currentForms(id).flatMap(f=>f.rows)
+   const pair=currentForms(id,undefined,'0.7.0').flatMap(f=>f.rows)
    const prior=formsOf(id).flatMap(f=>f.rows)
    assert.equal(auditForms(pair).items,84)
    if(!['D08.M06','D14.M03'].includes(id))pair.forEach((q,i)=>{
@@ -51,7 +51,7 @@ test('A edição 0.7 preserva as chaves dos itens mantidos e não duplica enunci
    })
  }
 })
-test('Uma prova aberta na 0.6 mantém texto e chave, e a próxima usa a versão 0.7 do caderno B',()=>{
+test('Uma prova aberta na 0.6 mantém texto e chave, e a próxima usa a versão 0.8 do caderno B',()=>{
  for(const id of ['D08.M06','D14.M03','D46.M01','D01.M04','D08.M01','D60.M01']){
    for (const format of formats){
     const s=fresh()
@@ -68,7 +68,7 @@ test('Uma prova aberta na 0.6 mantém texto e chave, e a próxima usa a versão 
     assert.deepEqual(saved.items,old.items)
     const next=createSession(s,modules,id,'exam',1,'',525)
     assert(next.formCode.endsWith('-B'))
-    assert.equal(next.origin.edition,'0.7.0')
+    assert.equal(next.origin.edition,'0.8.0')
     assert.equal(assess(next).n,30)
     for(const q of next.items)assert.equal(new Set(q.optionIds).size,q.options.length)
    }

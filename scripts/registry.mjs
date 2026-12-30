@@ -1,5 +1,8 @@
+import {lessonPart} from '../src/sectionNames.js'
 import {catalog} from '../src/catalog.js'
 import {registerEdition} from '../src/editorial.js'
+import {independentData} from '../src/independentData.js'
+import {registerIndependent} from '../src/independent.js'
 import {centerItems} from '../src/centerCases.js'
 import {measureItems} from '../src/measures.js'
 import {attachReserves} from '../src/reserves.js'
@@ -19,6 +22,7 @@ export const modules={...portuguese,...math,...reading,...materialize(courseData
 export const objectiveIds=attachReserves(modules,{courseData,evidenceData,evidenceForm,formModules,passageForm,
  languageModules,languageForm,calculationModules,calculationForm,placeForm})
 registerEdition(modules,courseData,evidenceData,measureItems,centerItems,catalog)
+registerIndependent(modules,courseData,independentData,lessonPart,catalog)
 export const reserveSize=[8,8,10,6,4,4,2]
 export function formsOf(id,plan=reserveSize){
  const assemble=modules[id].passageForm
@@ -27,8 +31,8 @@ export function formsOf(id,plan=reserveSize){
  return [a,b]
 }
 
-export function currentForms(id,plan=reserveSize){
- const assemble=modules[id].currentForm
+export function currentForms(id,plan=reserveSize,edition='0.8.0'){
+ const assemble=(edition==='0.8.0'&&modules[id].independentForm)||modules[id].currentForm
  const a=assemble([],plan)
  return [a,assemble([{mode:'exam',module:id,formCode:a.code}],plan)]
 }

@@ -10,7 +10,7 @@ import {evidenceData} from '../src/evidenceData.js'
 import {displayMath} from '../src/human.js'
 import {formModules} from '../src/forms.js'
 
-const path='docs/INVENTARIO_07.csv'
+const path='docs/INVENTARIO_08.csv'
 const list=[['disciplina','modulo','titulo','partes','partes_reescritas','exemplos_principais','aprofundamentos','exemplos_adicionais','simulados','banco','formas','tarefas_disponiveis','casos_compartilhados_por_forma','textos_verificados','textos_com_numeros','candidatos_formatacao','sinais_a_conferir','revisao_semantica_externa']]
 const mocks=[...depthItems,...documentaryBank,...additionalBank,...reinforcementBank]
 function texts(value){
@@ -31,7 +31,7 @@ for(const m of catalog.modules){
  const rows=forms.flatMap(f=>f.rows)
  const author=({"D08.M06":"measures.js","D14.M03":"centerCases.js"})[id]
  const shared=!author&&evidenceData[id]
- const bank=author?author:shared?shared.source:formModules.includes(id)?'forms.js':!forms.length?'oficina':id==='D08.M01'?'placeForms.js':id.startsWith('D08.')?'calculationForms.js':'languageForms.js'
+ const bank=author?author:shared?shared.source+' + reserva08':formModules.includes(id)?'forms.js':!forms.length?'oficina':id==='D08.M01'?'placeForms.js':id.startsWith('D08.')?'calculationForms.js':'languageForms.js'
  const fields=texts([
   sections.map(s=>[s.title,s.body,s.example,s.solution,s.misconception]),
   depth.map(d=>[d.goal,d.lesson,d.examples]),

@@ -70,7 +70,7 @@ function inspect(q,id,bank,level,changed,stimuli){
  return flags
 }
 for(const id of objectiveIds){
- const group=modules[id],prior=formsOf(id).flatMap(f=>f.rows),forms=currentForms(id),rows=forms.flatMap(f=>f.rows)
+ const group=modules[id],prior=formsOf(id).flatMap(f=>f.rows),forms=currentForms(id,undefined,'0.7.0'),rows=forms.flatMap(f=>f.rows)
  const start=warnings.length
  let modified=0,training=0
  const stimuli=new Set()

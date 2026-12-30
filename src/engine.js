@@ -226,11 +226,11 @@ export const studyMode=state=>typeof state.studyMode==='string'&&Object.hasOwn(s
 export function studyOrigin(state){
  const mode=studyMode(state)
  const focus=mode==='edital'?state.focuses?.findLast(f=>f.id===state.activeFocus):null
- return {edition:'0.7.0',mode,focusId:focus?.id??null,revision:focus?.revision??null}
+ return {edition:'0.8.0',mode,focusId:focus?.id??null,revision:focus?.revision??null}
 }
 export function originMode(origin){
  if(origin===undefined)return 'guided'
- if(!['0.5.0','0.6.0','0.7.0'].includes(origin?.edition)||typeof origin.mode!=='string'||!Object.hasOwn(studyModes,origin.mode)||
+ if(!['0.5.0','0.6.0','0.7.0','0.8.0'].includes(origin?.edition)||typeof origin.mode!=='string'||!Object.hasOwn(studyModes,origin.mode)||
    !(origin.focusId===null&&origin.revision===null||origin.mode==='edital'&&typeof origin.focusId==='string'&&/^[a-z0-9-]{8,80}$/i.test(origin.focusId)&&Number.isSafeInteger(origin.revision)&&origin.revision>0))
    throw Error('Origem da tentativa inválida.')
  return origin.mode
@@ -294,7 +294,8 @@ function buildSession(state,contents,id,mode,level,skill,seed,legacy,origin,repl
  const size=mode==='exam'?plans[school]:Array.from({length:level},(_,i)=>i===level-1?5:0)
  if(!size||!formats.includes(format))throw Error('Perfil inválido.')
  const lesson=contents[id],items=[],seen=new Set()
- const current=origin?.edition==='0.7.0'
+ const independent=origin?.edition==='0.8.0'
+ const current=independent||origin?.edition==='0.7.0'
  const group=lesson.priorMake&&replay&&!current&&origin?.edition!=='0.6.0'?{...lesson,make:lesson.priorMake}:lesson
  const isPilot=!legacy&&id===pilot
  const bank=mode==='exam'?'exam':skill?'recovery':'practice'
@@ -310,7 +311,8 @@ function buildSession(state,contents,id,mode,level,skill,seed,legacy,origin,repl
    }
  }
  const useForms=mode==='exam'&&group.passageForm&&(!replay||replay.formCode!==undefined)
- const form=!useForms?null:current&&group.currentForm?group.currentForm(state.history,size):group.passageForm(id,state.history,size)
+ const assemble=(independent&&group.independentForm)||(current&&group.currentForm)
+ const form=!useForms?null:assemble?assemble(state.history,size):group.passageForm(id,state.history,size)
  const formCode=useForms?(form?.code||'classic'):undefined
  if(replay&&replay.formCode!==formCode)throw Error('Versão da forma incompatível com o histórico.')
  if(form){
@@ -325,6 +327,10 @@ function buildSession(state,contents,id,mode,level,skill,seed,legacy,origin,repl
        question.optionIds=question.proposal?[raw.itemId+'.true',raw.itemId+'.false']:question.options.map(v=>key(raw.options.indexOf(v)))
        if(question.proposal)question.proposalId=key(raw.options.indexOf(question.proposal))
        if(raw.stimulusIds)question.stimulusIds=raw.stimulusIds
+       if(raw.source==='reserva08'){
+         question.stimulusId=raw.stimulusId
+         question.operation=raw.operation
+       }
      }
      if(raw.reviewSections)question.review=question.options.map(o=>raw.reviewSections[raw.options.indexOf(question.proposal??o)])
      if(isPilot){

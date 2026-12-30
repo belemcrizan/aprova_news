@@ -74,8 +74,14 @@ with sync_playwright() as pw:
  click('exam:D46.M01')
  click('startExam:D46.M01')
  l('.question').wait_for()
+ # A primeira questão de nível 3 é um caso independente na edição 0.8.
  for i in range(12):
   click('next')
+ assert 'reparos por dia' in l('legend').inner_text()
+ assert l('legend .caseLine').count()==0
+ audit('prova com caso independente')
+ widths()
+ click('next')
  assert l('legend .caseLine').count()>=3
  audit('prova com casos')
  widths()

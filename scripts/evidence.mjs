@@ -38,5 +38,5 @@ export function compileEvidence(data){
  const {entries,pending}=readPairs(data)
  assert.equal(pending.size,0,'Falta reserva para '+[...pending].join(', '))
  writeFileSync('src/evidenceData.js','// Gerado por scripts/evidence.mjs a partir de content/provas/.\nexport const evidenceData = '+JSON.stringify(entries)+'\n')
- console.log(Object.keys(entries).length+' módulos com duas colunas de situações reservadas')
+ return entries
 }
