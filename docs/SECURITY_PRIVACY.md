@@ -1,5 +1,11 @@
 # Segurança e privacidade no estudo local
 
+## Dados adicionais da 0.9.1
+
+O histórico local pode conter dificuldades escolhidas, rascunhos, notas, horários, dicas e dados de editais. O resumo estatístico não é o backup. Ele omite texto livre e alternativas. Ainda assim, confira recortes e datas antes de compartilhar. As preferências de leitura não exigem diagnóstico médico. Nenhuma imagem de estudante é enviada. Os exemplos de teste usam dados sintéticos.
+
+Ocultar uma correção na interface preserva o fluxo pedagógico. O HTML contém as chaves e não serve para um exame fiscalizado. Os links externos só são necessários para consultar fontes. Preserve as validações dos IDs, intervalos e confirmações ao importar. O armazenamento local não é um cofre criptografado.
+
 As aulas, correções e revisões funcionam no navegador sem conta nem serviço de IA. A versão offline incorpora o código e os dados pedagógicos. Os links externos são opcionais. A leitura em voz alta usa as vozes disponíveis no navegador e no sistema operacional. Para uma sessão sem rede, escolha uma voz local quando houver. As preferências de leitura não exigem um diagnóstico médico.
 
 O perfil, os textos, os cartões pessoais e as respostas podem identificar o estudante. O armazenamento local e os arquivos exportados não oferecem proteção contra outras pessoas com acesso ao perfil do navegador ou ao arquivo. Em computador compartilhado, use um perfil separado. Evite colocar CPF, senha, dados de inscrição ou informações sensíveis no plano. Os links de fonte podem levar a um portal de acesso restrito. O aplicativo não coleta as credenciais.

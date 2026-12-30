@@ -16,7 +16,19 @@ Para produzir uma cópia autônoma, use `npm run build` e abra `Aprova_Concursos
 
 > **Primeiro acesso.** No painel, abra **Por onde começo?** para uma orientação curta. Use **Ajustar leitura** para escolher o tamanho do texto, o espaçamento, a fonte alternativa, a velocidade da voz, o modo foco, o contraste, o tema ou a exibição da aula inteira. Nenhuma escolha exige informar diagnóstico.
 
-## Versão 0.9.0 em avaliação
+## Versão 0.9.1 em avaliação
+
+- **Começar por onde?** Abra [Teste de habilidades](docs/TESTE_HABILIDADES_091.md) na lateral. Escolha um assunto ou edital. Ao terminar, mude a ordem das recomendações. O diagnóstico é opcional e não altera a aprovação.
+- **Entender uma resposta**. Em Tribunais, selecione a edição do TJSP de 2025. Compare sentença e acórdão no segundo item do treino inicial. As oito edições têm 150 questões autorais cada. Os cadernos são parciais. Consulte [cobertura e lacunas](docs/TRIBUNAIS_091.csv).
+- **Aprender por questões**. Em Estudo reverso, procure `D08.M07` e resolva um dos três pares de porcentagem. O conjunto inclui 93 de 594 tópicos, com 190 questões formativas.
+- **Conferir sem perder a tentativa**. Em uma nova prova, confirmar trava a resposta individual. A explicação chega na entrega. É possível ocultar o resultado imediato. Nos simulados formais, toda a correção espera a entrega. Consulte [o funcionamento de cada atividade](docs/FEEDBACK_091.md).
+- **Acompanhar o progresso**. Em [Minha evolução](docs/ESTATISTICAS_091.md), filtre atividades encerradas, compare taxas com e sem brancos e exporte o resumo. Guarde separadamente sua cópia de segurança.
+
+O baralho contém 1.571 cartões. Os acréscimos reaproveitam exemplos identificados das aulas e dos aprofundamentos. Use o filtro por tipo para separar esses cartões.
+
+O [relatório 0.9.1](docs/EXECUCAO_091.md) delimita a cobertura dos bancos e a validação pendente. O projeto continua em avaliação. Revise as fontes e o edital antes de usar uma regra em uma prova.
+
+## Entrega anterior · 0.9.0
 
 No início, escolha **Aulas**, **Estudo reverso**, **Simulados** ou **Tribunais**. O material pode ser aberto fora de ordem. A recomendação da trilha ajuda a localizar fundamentos e a aprovação continua dependendo de uma avaliação independente.
 
@@ -111,7 +123,7 @@ O corretor local usa padrões de texto. Ele pode falhar diante de paráfrases, a
 
 ## Cobertura atual
 
-O [inventário por módulo](docs/COBERTURA.md) acompanha a [matriz curricular](data/MASTER_CURRICULUM_CONCURSOS_BRASIL.md). A versão 0.9.0 permite estudar **364 de 364 módulos**, em 60 disciplinas. São 359 módulos com prova objetiva e cinco oficinas discursivas. Há 1.811 exemplos resolvidos nas partes principais e mais 1.188 nos [594 aprofundamentos](docs/SUBTOPICOS.csv), totalizando 2.999. O banco específico de simulados reúne 910 questões autorais e 594 famílias agrupadas por registro curricular. O total não inclui mudanças de ordem, formato ou banca.
+O [inventário por módulo](docs/COBERTURA.md) acompanha a [matriz curricular](data/MASTER_CURRICULUM_CONCURSOS_BRASIL.md). A versão 0.9.1 permite estudar **364 de 364 módulos**, em 60 disciplinas. São 359 módulos com prova objetiva e cinco oficinas discursivas. Há 1.811 exemplos resolvidos nas partes principais e mais 1.188 nos [594 aprofundamentos](docs/SUBTOPICOS.csv), totalizando 2.999. O banco específico de simulados reúne 910 questões autorais e 594 famílias agrupadas por registro curricular. O total não inclui mudanças de ordem, formato ou banca.
 
 Cada uma das 350 aulas da expansão anterior tem cinco partes com explicação, caso, resolução e análise de erro típico. O aquecimento com três alternativas não vale nota. Em **Questões**, escolha uma das 59 matérias objetivas. Para praticar a escrita, use a oficina.
 
@@ -138,6 +150,7 @@ node scripts/essayInventory.mjs --check
 node scripts/audit07.mjs --full --check
 node scripts/audit08.mjs --check
 node scripts/audit09.mjs --check
+node scripts/audit091.mjs --check
 npm run rehearsal
 ```
 
@@ -157,9 +170,9 @@ Para repetir a auditoria complementar, indique em `AXE_PATH` o caminho de uma c�
 
 Com `AXE_PATH` definido, execute também `python tests/experiencia07.py`, `python tests/escrita07.py`, `python tests/estudo07.py` e `python tests/reservas08.py`. Para tempos e restauração do texto longo, mantenha o servidor ativo e execute `python tests/desempenho07.py`.
 
-Rode também `python tests/reverso09.py`, `python tests/simulados09.py` e `python tests/tribunais09.py` com axe habilitado. Repita os catorze roteiros com o argumento `servidor` e `npm start` em outra sessão. Os detalhes de restauração e conferência estão em [operações](docs/OPERATIONS.md) e [migração de dados](docs/DATA_MIGRATION.md).
+Rode também `python tests/reverso09.py`, `python tests/simulados09.py` e `python tests/tribunais09.py` com axe habilitado. Acrescente `python tests/feedback091.py`, `python tests/skills091.py`, `python tests/tribunais091.py` e `python tests/stats091.py`. Repita os dezoito roteiros com o argumento `servidor` e `npm start` em outra sessão. Os detalhes de restauração e conferência estão em [operações](docs/OPERATIONS.md) e [migração de dados](docs/DATA_MIGRATION.md).
 
-Consulte [o registro da versão](docs/EXECUCAO_09.md) e [o roteiro de acessibilidade](docs/ACESSIBILIDADE.md) antes de ampliar as atividades. Mantenha a versão do gerador, o vínculo às fontes e os IDs das tentativas antigas. Teste a leitura dos backups ao modificar o esquema.
+Consulte [o registro da versão](docs/EXECUCAO_091.md) e [o roteiro de acessibilidade](docs/ACESSIBILIDADE.md) antes de ampliar as atividades. Mantenha a versão do gerador, o vínculo às fontes e os IDs das tentativas antigas. Teste a leitura dos backups ao modificar o esquema.
 
 | Área do projeto | Responsabilidade |
 | --- | --- |
