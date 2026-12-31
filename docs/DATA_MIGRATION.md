@@ -1,5 +1,15 @@
 # Migração e cópias de progresso
 
+## 0.9.4 · apostilas
+
+A chave de armazenamento continua `aprova.news.estudos.v1`. O bloco opcional `book094` tem versão interna `v: 1`. Um perfil antigo inicia sem visitas. O modo padrão é `full` e os outros são `step` e `review`. O último ponto global fica em `last`, o de cada capítulo em `positions`, as seções visitadas em `visits` e os marcadores em `marks`. O campo `issues` guarda observações locais de até 600 caracteres por seção. Não há envio automático de erratas.
+
+Os tópicos preservam as chaves `Dnn.Mnn.Tnn`. As extensões `.Lnn` designam seções explicativas do tópico. As partes `Dnn.Mnn.Pnn` seguem a ordem da aula anterior. A síntese usa `Dnn.Mnn.Z`. As anotações de até 2.000 caracteres são indexadas pela seção em `notes`. Nunca renumere uma seção já publicada. Se precisar mover ou retirar uma seção, inclua uma migração com tabela de equivalência e teste a restauração antes da publicação.
+
+A importação aceita JSON com ou sem marca de ordem de bytes UTF-8 e valida versão, modo, chaves, limites e vínculos entre seção e módulo. Consulte `tests/reader094.test.js` e `tests/reader094.py`. Tentativas de prova preservam a edição anterior. Visita, marcação e resposta formativa não criam resultados. O filtro da busca pode ser recuperado pelo histórico da aba e não faz parte da cópia de estudos.
+
+Exporte antes de trocar de origem ou de nome do arquivo. Mantenha a cópia anterior à atualização e outra do perfil mais recente em local privado. Teste a restauração em um perfil separado, confira o histórico e reabra uma seção marcada. Em um recuo, use a cópia da versão anterior com o HTML correspondente. Edições antigas podem rejeitar os novos IDs de anotação. Se a gravação estiver suspensa, exporte antes de fechar a aba.
+
 ## 0.9.3 · leitura e preferências
 
 Exporte uma cópia completa antes de trocar de navegador, dispositivo, origem ou versão. A edição acrescenta cinco opções booleanas ao perfil. São `hideCovers093`, `noVisual093`, `tables093`, `single093` e `describe093`. Ausência equivale a desativado. A aplicação mantém o formato de sessão e os IDs de prova. Experimentos são temporários. Alterar a leitura preserva os campos na mesma tela. Voltar à página em outra sessão começa com o exemplo inicial. Rascunhos do guia continuam no caderno.
