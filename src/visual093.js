@@ -162,9 +162,10 @@ export function visualUI093({getState,esc,link,icon,title,reader,subjects,byId,d
    if(!canTeach()||!Object.hasOwn(depthData,id))return ''
    return `<details class="study093" data-study093="${id}"><summary>${label}</summary><div></div></details>`
  }
- function extra(id){
+ function extra(id,inBook=true){
    if(!canTeach())return ''
    const rows=[]
+   if(!inBook&&Object.hasOwn(depthData,id))rows.push(link('apostila/'+id,'Ler na apostila','inline'))
    if(scenes093[id])rows.push(link('quadro/'+id,'Explorar comparação','inline'))
    if(isLab(id)||id===percent093)rows.push(link('laboratorios/'+id,'Experimentar no laboratório','inline'))
    return rows.length?'<div class="actions">'+rows.join('')+'</div>':''
@@ -204,7 +205,7 @@ export function visualUI093({getState,esc,link,icon,title,reader,subjects,byId,d
      const div=d.lastElementChild
      if(div.childElementCount)return
      const id=d.dataset.study093
-     div.innerHTML=(scenes093[id]?scene(id):compare(id))+extra(id)
+     div.innerHTML=(scenes093[id]?scene(id):compare(id))+extra(id,false)
      humanize(div)
    },true)
    root.addEventListener('click',e=>{

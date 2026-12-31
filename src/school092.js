@@ -134,7 +134,7 @@ export function schoolUI({visual,getState,save,esc,link,button,title,icon,byId,s
    const m=byId[id.slice(0,7)],t=depthData[id],p=record(id)
    const chosen=flag=>' aria-pressed="'+p[flag]+'" data-keep="'+flag+'"'
    return link('aula/'+m.id,icon('ArrowLeft',16)+esc(m.title),'back')+
-     title(t.goal,'Guia de estudo · '+id+' · material local 0.9.3')+
+     title(t.goal,'Guia de estudo · '+id+' · material local 0.9.4',link('apostila/'+id,'Ler na apostila','btn ghost'))+
      `<div id="school092" class="reading" data-topic="${id}"><div class="main092">
      <div role="group" aria-label="Caminhos de estudo" class="switch092">${levels.map((name,i)=>'<button data-layer="'+i+'" aria-pressed="'+(p.layer===i)+'">'+name+'</button>').join('')}</div>
      <div id="panel092">${panel(id,p.layer)}</div>

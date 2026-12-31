@@ -36,7 +36,7 @@ function setupGuide(enabled){
     last=null
   }
   function point(event){
-    const el=event.target.closest('main :is(.prose,.question,.studybox,.lesson) :is(p,li,dd,legend), main .option')
+    const el=event.target.closest('main :is(.prose,.question,.studybox,.lesson,.paper094) :is(p,li,dd,legend), main .option, main .paper094 :is(td,th,label)')
     if(el!==last)clear()
     if(!el)return
     last=el

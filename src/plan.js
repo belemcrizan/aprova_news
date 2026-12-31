@@ -1,5 +1,5 @@
 // Navegação e planejamento. Nenhuma destas ações grava uma nota ou libera uma prova.
-export function focusUI({mappingTools,bindMapping,filterDocuments,catalog,corpus,depthData,model,latestFocus,focusList,coverageOf,planFor,mappingLabels,safeReference,
+export function focusUI({maps094={},mappingTools,bindMapping,filterDocuments,catalog,corpus,depthData,model,latestFocus,focusList,coverageOf,planFor,mappingLabels,safeReference,
   getState,getReview,formModules,subjects,byId,content,blueprints,plans,studyModes,studyMode,mastery,day,uid,
   title,link,row,badge,button,back,dt,pct,esc,icon,go,render,save,notify,download}){
  const $=s=>document.querySelector(s)
@@ -60,8 +60,12 @@ export function focusUI({mappingTools,bindMapping,filterDocuments,catalog,corpus
     ${req.length?`<p>${cov.total} exigências no recorte. ${cov.inScope} no escopo e ${cov.counts.excluded} específicas excluídas. Vínculo integral · ${cov.inScope?pct(cov.mapped,cov.inScope):'não calculado'} (${cov.mapped} de ${cov.inScope}).</p>
      <p>${Object.entries(cov.counts).filter(([,n])=>n).map(([label,n])=>esc(mappingLabels[label])+' · '+n).join(' / ')}</p>
      <details><summary>Conferir exigências e lacunas</summary><label class="check"><input type="checkbox" id="onlyPending"> Apenas pendências</label>
-     <ol>${req.map(r=>`<li data-map="${esc(r.status)}"><b>${esc(r.title)}</b><br>${esc(mappingLabels[r.status])} · ${esc(r.locator||'localização pendente')}<p>${esc(r.note)}</p>${r.topics.map(t=>link('topico/'+t,t,'inline')).join(' ')}</li>`).join('')}</ol>
+     <ol>${req.map(r=>`<li data-map="${esc(r.status)}"><b>${esc(r.title)}</b><br>${esc(mappingLabels[r.status])} · ${esc(r.locator||'localização pendente')}<p>${esc(r.note)}</p>${r.topics.map(t=>link('topico/'+t,t,'inline')+' '+link('apostila/'+t+'/editais','Ler na apostila · '+esc(depthData[t].goal),'inline')).join(' ')}</li>`).join('')}</ol>
      ${f.digest?`<small>Identificação SHA-256 do texto · ${esc(f.digest)}</small>`:''}</details>`:''}
+    ${doc&&maps094[doc.id]?`<details class="map094"><summary>Leitura complementar do programa · ${maps094[doc.id].length} itens</summary>
+     <p>Recorte de 30/12/2026, com cobertura parcial. Estes links adicionais não alteram o plano salvo ou os indicadores acima.</p>
+     <ol>${maps094[doc.id].map(r=>`<li><b>${esc(r.title)}</b> · ${esc(r.locator)}
+      <p>${esc(r.note)}</p>${r.topics.map(id=>link('apostila/'+id+'/editais',esc(depthData[id].goal),'inline')).join(' · ')}</li>`).join('')}</ol></details>`:''}
     <p>${cov.linked} assuntos associados, incluindo eventuais escolhas adicionais. ${cov.withForm} de ${detail.modules.length} módulos com formas adicionais de avaliação em piloto.</p>
     <small>O progresso conta módulos aprovados na matriz compatível. Uma prova de módulo não comprova cada objetivo isolado. Cobertura pedagógica e de avaliações independentes ainda sem validação editorial.</small>
    </section>`
@@ -90,7 +94,7 @@ export function focusUI({mappingTools,bindMapping,filterDocuments,catalog,corpus
     <p>${p.active?`${p.total} de ${p.budget} minutos planejados. ${p.remaining} assuntos fora da sessão.${p.remaining?' Troque a prioridade ou reserve outro dia.':''}`:'Dia de descanso. Pode escolher qualquer assunto abaixo.'}</p>
     <small>Estimativa por bloco de ${p.length} minutos. O plano prioriza suas escolhas, revisões vencidas e dificuldades registradas. Nenhum peso da banca foi presumido.</small>
     ${p.fit.map(task=>`<article class="planTask"><h3>${esc(task.action)} · ${esc(depthData[task.topic].goal)}</h3><p>${task.minutes} min · ${esc(task.reasons)}</p>
-    <div class="actions">${link('topico/'+task.topic,'Estudar agora')}${link('diagnostico/'+task.id,'Diagnóstico','inline')}
+    <div class="actions">${link('topico/'+task.topic,'Estudar agora')}${link('apostila/'+task.topic+'/editais','Estudar na apostila','inline')}${link('diagnostico/'+task.id,'Diagnóstico','inline')}
     ${button('pin:'+task.topic,'Colocar no início','inline')}${button('later:'+task.topic,'Deixar para depois','inline')}</div></article>`).join('')}
     ${button('planReset','Restaurar ordem e adiamentos','inline')}
     <details><summary>Todos os assuntos do plano (${p.candidates.length})</summary>
