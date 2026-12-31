@@ -1,5 +1,13 @@
 # Histórico de versões do Aprova Concursos
 
+## 0.9.4 · proposta para revisão em 30/12/2026
+
+- Uma apostila por disciplina, com sumário, pesquisa offline, filtros, três modos de leitura, retomada por seção, impressão do capítulo e proteção durante a prova.
+- 274 seções explicativas novas distribuídas por 82 tópicos nas 60 disciplinas. Inclui 181 exemplos, 82 tabelas, 20 gráficos e 82 exercícios de estudo com 328 comentários. Os 512 tópicos restantes usam a base reorganizada.
+- 23 correspondências adicionais com anexos de dois editais. Inventários e estado de revisão separados do resultado de desempenho.
+- Atualização opcional do perfil para leitura. Nenhuma mudança na versão das avaliações, no corte de 80% ou no banco de questões formais.
+- [Execução e pendências](docs/EXECUCAO_094.md) · [Guia de uso](docs/APOSTILAS_094.md) · [Comparativo](docs/COMPARATIVO_094.md)
+
 ## 0.9.3 · proposta para revisão em 30/12/2026
 
 - Identidade visual para 60 disciplinas, dez eixos e 14 destinos. As imagens são locais e dispensáveis para a navegação.

@@ -1,14 +1,14 @@
 {
   "date": "2026-12-30",
-  "baselineCommit": "e1afe63993fa41f7d61494b965b36d12e2c418c7",
-  "implementationCommit": "a3d0fe16a8512541e63af2665d8061f027cd1466",
-  "releaseTarget": "0.9.3",
+  "baselineCommit": "ee0c75f00c713e0708087085910247097bb36f98",
+  "implementationCommit": "2933c35056f2eab1f734cf6ec27eda6930e95b0a",
+  "releaseTarget": "0.9.4",
   "delivery": "review",
-  "baseline": "reports/progress092.json",
+  "baseline": "reports/progress093.json",
   "inventory": "reports/coverage092.json",
-  "checks": "reports/qa093.json",
-  "trace": "docs/RASTREABILIDADE_093.csv",
-  "performance": "reports/performance093.json",
+  "checks": "reports/qa094.json",
+  "trace": "docs/RASTREABILIDADE_094.csv",
+  "performance": "reports/performance094.json",
   "examples": "reports/examples092.json",
   "remaining": {
     "fullCourtPapers": 8,
@@ -17,15 +17,22 @@
     "skillsTopics": 0,
     "skillsWithOnlyOneItem": 589,
     "recurringContextModules": 346,
-    "mainExamplesTo6000": 2881,
+    "mainExamplesTo6000": 2700,
     "essaysTo180": 78,
     "pairsToReview": 57,
     "cardsTo5940": 2932,
     "withoutSpecificBoardOrLab": 524,
-    "withoutExternalVisualReview": 594
+    "withoutExternalVisualReview": 594,
+    "chaptersWithoutNewTheory": 282,
+    "topicsWithoutNewTheory": 512,
+    "topicsWithoutDocumentMapping": 458,
+    "chaptersBelow2000Words": 364,
+    "topicsWithoutIndependentEditorialReview": 594
   },
   "externalReview": false,
   "deployed": false,
   "visual": "reports/coverage093.json",
-  "visualPerformance": "reports/visualPerformance093.json"
+  "visualPerformance": "reports/visualPerformance094.json",
+  "readerPerformance": "reports/readerPerformance094.json",
+  "reader": "reports/coverage094.json"
 }

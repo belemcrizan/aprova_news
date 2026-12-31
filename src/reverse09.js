@@ -220,7 +220,7 @@ export function reverseUI({visual,bank,depthData={},getState,esc,link,back,butto
     <p><b>O que a questão avalia</b> · ${esc(detail(u)?.goal||u.title)}</p>
     <details class="rvWhy" ${current(u)&&!getState().profile.quietScreen?'open':''}><summary>Comparar todas as opções</summary><ol type="A">${q.options.map((opt,i)=>`<li><b>${esc(opt)}</b> · ${i===q.answer?'Correta':'Incorreta'}${i===a.pick?' · sua escolha':''}<p>${esc(q.why[i])}</p></li>`).join('')}</ol></details>
     <details><summary>Ver o caminho em etapas</summary>${steps(u)}<p>${esc(u.example)}</p></details>
-    ${visual?.disclosure(u.topic)||''}${link('guia/'+u.topic,'Rever o fundamento desta questão','inline')}
+    ${visual?.disclosure(u.topic)||''}${link('apostila/'+u.topic+'/reverso','Abrir teoria na apostila','inline')} ${link('guia/'+u.topic,'Rever o fundamento desta questão','inline')}
     ${a.notes?'<details><summary>Reler meu raciocínio</summary><p class="preserve">'+esc(a.notes)+'</p></details>':''}`
  }
  function learn(c,u){
@@ -229,7 +229,7 @@ export function reverseUI({visual,bank,depthData={},getState,esc,link,back,butto
     <div class="actions rvModes">${modes.map((v,i)=>choice('view-'+v,['Ideia central','Por etapas','Outro exemplo'][i],'btn ghost','aria-pressed="'+(c.view===v)+'"')).join('')}</div>
     <div class="worked" id="rvExplanation">${c.view==='simples'?'<strong>Uma pista para lembrar</strong><p>'+esc(u.tip)+'</p>':c.view==='passos'?steps(u):'<strong>Exemplo resolvido</strong><p>'+esc(u.example)+'</p>'+example2(u)}</div>
     <details><summary>Onde posso me confundir?</summary><p>${esc(u.trap)}</p></details>
-    <p>${scope()?.has(u.topic)?'Este tópico faz parte do seu recorte ativo. ':''}${link('guia/'+u.topic,'Ler o guia desta habilidade','inline')}</p>
+    <p>${scope()?.has(u.topic)?'Este tópico faz parte do seu recorte ativo. ':''}${link('guia/'+u.topic,'Ler o guia desta habilidade','inline')} · ${link('apostila/'+u.topic+'/reverso','Estudar na apostila','inline')}</p>
     ${sources(u)}<label>Como você explicaria essa ideia sem olhar o exemplo? (opcional)<textarea id="rvRecall" maxlength="800" rows="2">${esc(c.recall)}</textarea></label>
     <div class="actions">${choice('apply','Testar em outro caso','btn')}${link('topico/'+u.topic,'Aprofundar na aula','inline')}</div>`
  }

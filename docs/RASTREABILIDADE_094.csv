@@ -1,0 +1,33 @@
+id,verificação,estado,evidência,limite ou próxima etapa
+A01,Origem e continuidade,verificado no lote,progress.json e performance094.json,Comparação entre 0.9.3 e 0.9.4 no mesmo ambiente
+A02,Inventário e granularidade,parcial,CAPITULOS_094.csv e TOPICOS_094.csv e SECOES_094.csv,594 tópicos preservados e 274 novas seções sem equivalência automática a objetivo atômico
+A03,Vínculos documentais,parcial,EDITAIS_094.csv e maps094.js,Conferir retificações e incluir exigências descobertas nos demais anexos
+A04,Leitura contínua e profundidade,parcial,reader094.js e DISCIPLINAS_094.md,282 capítulos com material anterior e 512 tópicos sem ampliação
+A05,Modos e âncoras,verificado no lote,reader094.py e reader094.test.js,Validar usabilidade em outras tecnologias assistivas
+A06,Exemplos e fontes,parcial,EXEMPLOS_094.csv e FONTES_094.csv e audit094.mjs,Revisar equivalência semântica e direitos por fonte
+A07,Matemática e idioma,parcial,reader094.test.js e booksExtra094.js e reader094.js,Ampliar a conferência de cálculos e revisar pronúncia e unidades
+A08,Vigência jurídica,parcial,FONTES_094.csv e booksB094.js e booksC094.js,Conferir versões e exceções com especialista antes de homologar
+A09,Dados e atualidade,parcial,panels094.js e reader094.test.js,Séries didáticas hipotéticas sem homologação de atualidades
+A10,Necessidade visual,parcial,TOPICOS_094.csv e VISUAIS_094.csv,Discutir a representação dos tópicos sem figura própria
+A11,Inventário de recursos,parcial,VISUAIS_094.csv e coverage093.json,Falta revisão independente de direitos e descrição
+A12,Leitura dos gráficos,parcial,reader094.test.js e edition094.py e COMPARATIVO_094.md,Testar interpretação com voluntários
+A13,Laboratórios anteriores,regressão automatizada,labs093.py e quadros093.py,Sem laboratório novo
+A14,Acesso e retomada,verificado no lote,autonomia.py e reader094.py e percursos092.py,Perfil local e histórico desta aba
+A15,Domínio e anulações,regressão automatizada,qa094.json e provas06.py,80% nos válidos com critérios críticos preservados
+A16,Comentários de alternativas,verificado no lote,edition094.py e feedback091.py e simulados092.py,Novos exercícios apenas formativos
+A17,Independência das provas,parcial,progress.json e TOPICOS_094.csv e audit094.mjs,346 módulos ainda exigem revisão de contextos recorrentes
+A18,Origem e cobertura,parcial,tribunais092.py e simulados092.py e coverage092.json,Sem nova prova oficial integral
+A19,Estudo reverso,parcial,reader094.py e reverse092.py,429 tópicos ainda sem ciclo específico
+A20,Diagnóstico,regressão automatizada,skills092.py e progress.json,589 tópicos ainda com um único item de diagnóstico
+A21,Discursivas,regressão automatizada,escrita07.py e essayInventory.mjs,Sem nova proposta discursiva nesta edição
+A22,Estatísticas,regressão automatizada,stats091.py e edition094.py,Sem inferência psicométrica sobre as visitas
+A23,Rotas e organização,regressão automatizada,navegacao.py e visual093.py e reader094.py,Validar compreensão dos rótulos em campo
+A24,Acessibilidade,parcial,qa094.json e COMPARATIVO_094.md,Sem validação manual com leitor de tela em dispositivo físico
+A25,Impressão,parcial,reader094.py e APOSTILAS_094.md,Conferência de texto A4 em Chromium sem certificação de PDF acessível
+A26,Busca e proteção,verificado no lote,reader094.test.js e reader094.py,Proteção na interface local sem garantia antifraude
+A27,Testes e migração,verificado no lote,qa094.json e DATA_MIGRATION.md,Perfis sintéticos de 11 versões
+A28,Navegadores e falhas,parcial,edition094.py e visual093.py e reader094.py,Sem matriz física de navegadores ou ensaio prolongado de queda de energia
+A29,Custo do aplicativo,medido localmente,performance094.json e visualPerformance094.json e readerPerformance094.json,Repetir em aparelhos de entrada
+A30,Transparência editorial,parcial,TOPICOS_094.csv e APOSTILAS_094.md e progress.json,Validar vigência e fluxo completo de revisão e retirada
+A31,Observação humana,não executado,APOSTILAS_094.md,Protocolo descrito sem participantes ou revisores independentes
+A32,Reprodução e publicação,parcial,OPERATIONS.md e progress.json e CHANGELOG.md,Compilação reproduzida sem prévia Firebase nem produção

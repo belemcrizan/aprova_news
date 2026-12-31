@@ -16,7 +16,20 @@ Para produzir uma cópia autônoma, use `npm run build` e abra `Aprova_Concursos
 
 > **Primeiro acesso.** No painel, abra **Por onde começo?** para uma orientação curta. Use **Ajustar leitura** para escolher o tamanho do texto, o espaçamento, a fonte alternativa, a velocidade da voz, o modo foco, o contraste, o tema ou a exibição da aula inteira. Nenhuma escolha exige informar diagnóstico.
 
-## Versão 0.9.3 em avaliação
+## Versão 0.9.4 em avaliação
+
+Abra **Matérias → Buscar nas apostilas**. Busque por `D08.M07.T01`, escolha **Atualizações sucessivas e operação inversa** no sumário e compare duas taxas de 10% sobre bases distintas. Para um passo por vez, use **Estudo guiado**. Para retomar o que já estudou, use **Revisão rápida** ou filtre pelas suas marcações.
+
+![Capítulo com sumário, título da seção, texto e ferramentas de leitura](docs/visual094/apostila-094.jpg)
+
+- As 60 disciplinas agora têm leitura contínua. Dos 364 capítulos, 82 receberam aprofundamentos em tópicos selecionados e 282 reúnem o material anterior. A abertura indica a situação de cada capítulo.
+- O lote incorpora 181 exemplos resolvidos, 82 tabelas, 20 gráficos com alternativa textual e 82 questões de estudo. A revisão especializada está pendente e o vínculo a um edital pode ser parcial.
+- As provas de passagem mantêm os 80% sobre itens válidos e os requisitos críticos aplicáveis. Visitas, marcações e exercícios de leitura ficam separados da nota.
+- Para mudar de arquivo ou dispositivo, exporte o progresso antes. A impressão permite incluir separadamente notas pessoais e gabarito.
+
+Consulte o [guia das apostilas](docs/APOSTILAS_094.md), as [19 capturas comparadas](docs/COMPARATIVO_094.md), o [relatório e os limites](docs/EXECUCAO_094.md), a [cobertura por disciplina](docs/DISCIPLINAS_094.md) e as [instruções de operação](docs/OPERATIONS.md).
+
+## Recursos introduzidos em 0.9.3
 
 [Ver as telas antes e depois](docs/COMPARATIVO_093.md) · [Conferir a execução](docs/EXECUCAO_093.md) · [Entender os recursos de leitura](docs/IMAGENS_093.md)
 

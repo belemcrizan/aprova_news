@@ -1,7 +1,14 @@
 import {essayBank,writing092} from './essayBank.js'
 import {createEssayLab} from './essayLab.js'
 import {focusModel,latestFocus,focusList,coverageOf,planFor,mappingLabels,safeReference} from './focus.js'
-import {courseIndex,searchCourses} from './experience.js'
+import {booksA094} from './booksA094.js'
+import {booksB094} from './booksB094.js'
+import {booksC094} from './booksC094.js'
+import {booksExtra094} from './booksExtra094.js'
+import {maps094} from './maps094.js'
+import {panels094} from './panels094.js'
+import {validateReader094,bookUI094} from './reader094.js'
+import {courseIndex,searchCourses,searchText,searchTerms} from './experience.js'
 import {mappingTools,bindMapping,filterDocuments} from './mapping.js'
 import {budgetLab,bindBudget} from './budget.js'
 import {focusUI} from './plan.js'
@@ -122,7 +129,7 @@ const visual=visualUI093({getState:()=>state,esc,link,icon,title,reader,subjects
 visual.watch(root)
 const documents=[...corpus,...additionalCorpus.map(c=>({...c,mockRequirements:extraLinks[c.id]}))]
 const model=focusModel(catalog,documents,plans)
-const planner=focusUI({mappingTools,bindMapping,filterDocuments,catalog,corpus:documents,depthData,model,latestFocus,focusList,coverageOf,planFor,mappingLabels,safeReference,
+const planner=focusUI({maps094,mappingTools,bindMapping,filterDocuments,catalog,corpus:documents,depthData,model,latestFocus,focusList,coverageOf,planFor,mappingLabels,safeReference,
  getState:()=>state,getReview:()=>({rows,due}),formModules:objectiveIds,subjects,byId,content,blueprints,plans,studyModes,studyMode,mastery,day,uid,
  title,link,row,badge,button,back,dt,pct,esc,icon,go,render,save,notify,download})
 const memory=memoryUI({moreCases:true,catalog,depthData,lessonCases:Object.fromEntries(Object.entries(content).map(([id,l])=>[id,lessons091(id,l)])),esc,link,button,title,back,icon,uid,save,render,go,pop,notify,reader,download,
@@ -140,6 +147,11 @@ const reverse=reverseUI({visual,bank:units,depthData,getState:()=>state,esc,link
  scope:()=>{const f=latestFocus(state);return f?new Set(model.detail(f).selected):null},
  errors:()=>rows.filter(r=>!r.correct).map(r=>r.s.module)})
 const school=schoolUI({visual,getState:()=>state,rows:()=>rows,save,esc,link,button,title,icon,byId,subjects,depthData,cases092,units,lessonView,readingList,reader,download,humanize,dt,documents})
+const articles={...booksA094,...booksB094,...booksC094,...booksExtra094}
+const books=bookUI094({catalog,byId,subjects,lessons,lessonView,articles,depthData,visual,cases092,
+ documents,maps094,mappingLabels,scope:planner.scope,activePlan:planner.active,link,esc,icon,button,go,getState:()=>state,save,title,reader,notify,download,
+ tutorGuard,searchTerms,searchText,readingList,panels:panels094,
+ reversePath:id=>units[id]?id:units[id.slice(0,7)]?.topic===id?id.slice(0,7):null})
 let partToFocus=0
 function validData(x){
  const cleanId=id=>typeof id==='string'&&/^[a-z0-9-]{8,80}$/i.test(id)
@@ -205,6 +217,7 @@ function validData(x){
  model.validate(x)
  for(const f of x.focuses||[])if(f.sourceId)requireValid(f.board===blueprints.find(b=>b.id===model.detail(f).doc.board)?.name)
  validateSchool(x,depthData)
+ validateReader094(x.book094,byId,lessons,articles)
  memory.validate(x)
  essayLab.validate(x)
  validateReverse(x,units)
@@ -212,7 +225,7 @@ function validData(x){
  tribunals.validate(x)
  return x
 }
-try{stored=localStorage.getItem(storageKey)||'';if(stored)state=validData(JSON.parse(stored))}catch{blocked=true}
+try{stored=localStorage.getItem(storageKey)||'';if(stored)state=validData(JSON.parse(stored.replace(/^\uFEFF/,'')))}catch{blocked=true}
 function save(){
  try{
    if(blocked || (localStorage.getItem(storageKey)||'')!==stored)throw Error()
@@ -232,7 +245,7 @@ function pop(heading,body){
 }
 const pages=[['inicio','Início'],['materias','Matérias'],['reverso','Estudo reverso'],['praticar','Questões'],['habilidades','Teste de habilidades'],['editais','Meus editais'],['tribunais','Tribunais'],['simulados','Simulados'],['redacao','Discursivas'],['evolucao','Minha evolução'],['flashcards','Cartões'],['erros','Caderno de erros'],['caderno','Meu caderno'],['fontes','Editais e fontes']]
 function nav(page){
- const active=({quadro:'materias',laboratorios:'materias',guia:'caderno',foco:'editais',diagnostico:'materias',ajuda:'materias',topico:'materias',simulado:'simulados',balanco:'simulados',aula:'materias',materia:'materias',prova:'praticar',treino:'praticar',resultado:'evolucao',escrita:'redacao',correcao:'redacao',texto:'redacao'})[page]||page
+ const active=({apostila:'materias',biblioteca:'materias',quadro:'materias',laboratorios:'materias',guia:'caderno',foco:'editais',diagnostico:'materias',ajuda:'materias',topico:'materias',simulado:'simulados',balanco:'simulados',aula:'materias',materia:'materias',prova:'praticar',treino:'praticar',resultado:'evolucao',escrita:'redacao',correcao:'redacao',texto:'redacao'})[page]||page
  return `<div class="brand">${link('inicio','<span class="mark">'+icon('BookOpenCheck',25)+'</span>Aprova','logo')}<small>CONCURSOS</small></div>
  <nav aria-label="Áreas de estudo">${pages.map(([url,name],i)=>`${i===0?'<small>Aprender</small>':url==='editais'?'<small>Preparar concurso</small>':url==='evolucao'?'<small>Evoluir</small>':''}<a href="#${url}" ${active===url?'aria-current="page"':''}>${nav093(url)}${name}${url==='erros'&&rows.some(r=>!r.correct)?'<em>'+(rows.filter(r=>!r.correct).length>99?'99+':rows.filter(r=>!r.correct).length)+'</em>':''}</a>`).join('')}</nav>
  <div class="sidefoot">${button('settings',icon('Settings2')+'Preferências','navbtn')}${button('profile',row('<span class="avatar">'+(esc(state.profile.name[0]?.toUpperCase())||icon('UserRound'))+'</span>',state.profile.name||'Meu perfil','Nível '+state.profile.school.toLowerCase(),icon('ChevronRight',17)),'profile')}</div>`
@@ -284,7 +297,7 @@ function home(){
  <span>${button('settings',icon('Type',18)+'Ajustar leitura','inline')+button('focus',icon('Focus',17)+(state.profile.focusMode?'Sair do modo foco':'Modo foco'),'inline','aria-pressed="'+!!state.profile.focusMode+'"')}</span></div>
  ${mock?link('simulado',icon('Target',17)+'Continuar simulado','btn ghost draftLink'):''}
  ${Object.keys(state.drafts).some(id=>state.drafts[id]?.trim()&&openable(id)&&state.drafts[id]?.trim()!==state.essays.filter(e=>e.module===id).at(-1)?.text)?link('redacao',icon('NotebookPen',17)+'Continuar uma resposta em rascunho','btn ghost draftLink'):''}
- ${essayLab.resume()}${planner.switcher()}${planner.now()}
+ ${books.resume()||(!session&&!mock&&visual.canTeach()?'<div class="resume094">'+icon('BookOpen',19)+'<span>Apostilas digitais</span>'+link('biblioteca','Buscar por capítulo ou assunto '+icon('ArrowRight',16),'inline')+'</div>':'')}${essayLab.resume()}${planner.switcher()}${planner.now()}
  ${waiting.length?`<div class="card rows priority">${link('erros',row(badge('History','orange'),'Revisar hoje · '+waiting.length+(waiting.length===1?' habilidade':' habilidades'),waiting[0].q.objective||waiting[0].q.skill),'row')}</div>`:''}
  <section class="block">${cardhead('Matérias em destaque',link('materias','Ver todas as 60 '+icon('ArrowRight',16),'inline'))}
  <div class="cards subjects">${interests.map(subjectCard).join('')}</div></section>
@@ -373,7 +386,7 @@ function library(){
      item?.focus({preventScroll:true});item?.scrollIntoView({block:'center'})
    })
  }
- return `${title('Matérias','10 eixos · 60 matérias · 364 módulos no catálogo nacional',visual.canTeach()?'<div class="actions">'+link('quadro','Comparar conceitos','inline')+link('laboratorios','Laboratórios '+icon('ArrowUpRight',17),'btn ghost')+'</div>':'')}
+ return `${title('Matérias','10 eixos · 60 matérias · 364 módulos no catálogo nacional',visual.canTeach()?'<div class="actions">'+link('biblioteca','Buscar nas apostilas','inline')+link('quadro','Comparar conceitos','inline')+link('laboratorios','Laboratórios '+icon('ArrowUpRight',17),'btn ghost')+'</div>':'')}
  <form id="catalogSearch" class="card catalogSearch" role="search" aria-label="Pesquisar no catálogo">
  <div class="searchLine"><label class="search">${icon('Search')}<input aria-label="Buscar matéria ou assunto" type="search" id="query" maxlength="120" placeholder="Assunto ou edital" value="${esc(filter.text)}" aria-controls="results"></label>
  <button class="btn">Ver resultados</button>
@@ -394,7 +407,7 @@ function discipline(d){
  const approved=ms.filter(m=>progress.mastered.has(m.id)).length
  const next=ms.find(m=>!progress.mastered.has(m.id)&&openable(m.id))
  const recommended=next?link('aula/'+next.id,(state.studied[next.id]?'Continuar':'Começar')+' módulo '+next.id.slice(-2)+' '+icon('ArrowRight',17),'btn'):''
- return back('materias','Matérias')+visual.intro(d,interest)+planner.switcher()+`<section class="trail">
+ return back('materias','Matérias')+visual.intro(d,interest)+books.course(d)+planner.switcher()+`<section class="trail">
  <div class="spread gap"><div><h2>Trilha de estudo</h2><small>${approved} de ${ms.length} com aprovação · Abra cada módulo para ver os assuntos.</small></div>${recommended}</div>
  <div class="card rows">${ms.map((m,i)=>{
  const allowed=openable(m.id),done=progress.mastered.has(m.id),inFocus=m.topics.some(t=>progress.selected.has(t.id))
@@ -469,6 +482,7 @@ function lesson(id){
  `<div class="reading lesson">
  <article class="card prose" id="listen">
    <p class="lead">${esc(g?.goal||l.objective)}</p>
+   ${visual.canTeach()?'<div class="entry094">'+link('apostila/'+id,icon('BookOpen',18)+' Ler apostila','btn ghost')+'<span>Capítulo completo, exemplos e revisão</span></div>':''}
    ${school.lesson(m)}
    ${id==='D60.M01'?'<p class="callout">Confira a data indicada pela questão. A <a class="inline" href="https://planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc142.htm" target="_blank" rel="noreferrer">EC 142/2026 (abre em outra aba)</a> mudou a competência ferroviária. Compare o texto anterior com o atual na parte 3.</p>':''}
    <div class="sectionNav">${index}${button('whole',whole?'Uma parte por vez':'Ver aula inteira','inline')}</div>
@@ -889,7 +903,7 @@ function examNotice(){
 function protectedByExam(view,id){
  const exam=state.sessions.exam
  if(!independentExam())return false
- if(['laboratorios','quadro','guia','caderno','habilidades','diagnostico','ajuda','erros','balanco','simulados','simulado','flashcards','reverso','tribunais'].includes(view))return true
+ if(['apostila','biblioteca','laboratorios','quadro','guia','caderno','habilidades','diagnostico','ajuda','erros','balanco','simulados','simulado','flashcards','reverso','tribunais'].includes(view))return true
  if(['aula','topico'].includes(view))return id?.slice(0,7)===exam.module
  if(view==='treino')return state.sessions.practice?.module===exam.module
  if(view==='resultado')return state.history.some(s=>s.id===id&&s.module===exam.module)
@@ -926,12 +940,14 @@ function render(keep=false){
  const known=Object.hasOwn(byId,id)
  const m=known?byId[id]:null
  let body
- if(['laboratorios','quadro','guia','caderno','aula','topico','treino','resultado','balanco','erros','simulados','simulado','tribunais','reverso','flashcards','diagnostico','ajuda','escrita'].includes(view)&&!protectedByExam(view,id))skills.consult()
+ if(['apostila','biblioteca','laboratorios','quadro','guia','caderno','aula','topico','treino','resultado','balanco','erros','simulados','simulado','tribunais','reverso','flashcards','diagnostico','ajuda','escrita'].includes(view)&&!protectedByExam(view,id))skills.consult()
  if(protectedByExam(view,id))body=title('Prova em andamento')+'<section class="card prose">'+examNotice()+'</section>'
+ else if(view==='apostila')body=books.page(id,route()[2],route()[3])
+ else if(view==='biblioteca')body=books.library(id)
  else if(view==='laboratorios'&&id==='D08.M07.T01')body=school.page(id)
  else if(view==='laboratorios'||view==='quadro')body=visual.studio(id,view)
  else if(view==='guia')body=school.page(id)
- else if(view==='caderno')body=school.notebook()
+ else if(view==='caderno')body=school.notebook()+books.notes()
  else if(view==='habilidades')body=skills.page(id)
  else if(view==='tribunais')body=tribunals.page()
  else if(view==='reverso')body=reverse.page(id)
@@ -951,7 +967,7 @@ function render(keep=false){
  }
  else if(view==='topico'&&Object.hasOwn(depthData,id)){
    const mid=id.slice(0,7)
-   body=study.topic(id)+'<div class="actions">'+school.launch(id,'Abrir guia de estudo','btn ghost')+(units[id]||units[mid]?.topic===id?reverse.shortcut(units[id]?id:mid,'btn ghost'):'')+'</div>'
+   body=study.topic(id)+'<div class="actions">'+(visual.canTeach()?link('apostila/'+id,'Abrir na apostila'):'')+school.launch(id,'Abrir guia de estudo','btn ghost')+(units[id]||units[mid]?.topic===id?reverse.shortcut(units[id]?id:mid,'btn ghost'):'')+'</div>'
  }
  else if(view==='simulados')body=study.hub(Object.hasOwn(depthData,id)&&openable(id.slice(0,7))?id:'',id==='edital',id)
  else if(view==='simulado')body=study.running()
@@ -974,7 +990,7 @@ function render(keep=false){
  <div class="actions">${button('search',icon('Search',19)+'<span>Buscar matéria</span>','searchBtn','aria-label="Buscar matéria"')}${button('theme',icon(p.dark?'Sun':'Moon',19),'icon','aria-label="Alternar tema" title="Alternar tema"')}
  ${button('settings',icon('Type',19)+'<span>Leitura</span>','icon readButton','aria-label="Leitura e preferências" title="Leitura e preferências"')}</div></header>
  <main id="main" tabindex="-1"><div id="storage" class="callout amber" ${blocked?'':'hidden'}>Gravação local suspensa. Se houver outra aba, reabra a versão mais recente. Exporte antes de sair. ${button('backup','Exportar','inline')}</div>
- ${body}<footer>${button('tour',icon('CircleHelp',16)+'Como estudar','inline')}<br>Aprova 0.9.3 · Estudo individual · Dados neste dispositivo</footer></main></div>`
+ ${body}<footer>${button('tour',icon('CircleHelp',16)+'Como estudar','inline')}<br>Aprova 0.9.4 · Estudo individual · Dados neste dispositivo</footer></main></div>`
  humanize(root)
  visual.bind(root)
  if(view==='escrita')essayLab.bind()
@@ -1001,6 +1017,7 @@ function render(keep=false){
    if(view!=='inicio')$('#main').focus({preventScroll:true})
    else if(location.hash)$('#main').focus({preventScroll:true})
  }
+ books.bind(root)
  if(partToFocus){focusPart(partToFocus);partToFocus=0}
  if(keep&&restoreAction){
    const targets=Array.from(root.querySelectorAll('[data-do]')).filter(x=>x.dataset.do===restoreAction&&x.getClientRects().length)
@@ -1174,7 +1191,7 @@ document.addEventListener('change',async e=>{
    filter.axis=$('#axis').value;filter.ready=$('#ready').checked;filter.status=$('#progressFilter').value;refreshResults()
  }
  if(el.id==='errFilter')for(const x of document.querySelectorAll('[data-module]'))x.hidden=!!el.value&&x.dataset.module!==el.value
- if(el.name==='choice'){
+ if(el.name==='choice'&&el.closest('.question')&&session()){
    const s=session(),id=s.items[s.pos].id
    if(s.checked[id]||s.confirmations?.[id])return
    s.answers[id]=Number(el.value);save()
@@ -1189,7 +1206,7 @@ document.addEventListener('change',async e=>{
  if(el.id==='backupFile'&&el.files[0])try{
    candidate=null
    if(el.files[0].size>12000000)throw Error('Arquivo muito grande.')
-   candidate=validData(JSON.parse(await el.files[0].text()))
+   candidate=validData(JSON.parse((await el.files[0].text()).replace(/^\uFEFF/,'')))
    pop('Restaurar cópia?',`<p>Esta cópia contém ${candidate.history.length} tentativas, ${candidate.essays.length} textos das oficinas, ${candidate.writingLab?.history?.length||0} entregas de escrita, ${candidate.mocks?.length||0} simulados e ${focusList(candidate).length} planos. O histórico local será substituído.</p><div class="actions">${button('backup','Salvar cópia atual','btn ghost')+button('applyBackup','Restaurar')}</div>`)
  }catch{candidate=null;el.value='';notify('Arquivo inválido ou incompatível. Nenhum dado alterado.')}
 })
